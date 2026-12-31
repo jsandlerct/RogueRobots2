@@ -27,7 +27,6 @@ export default class TrapScene extends Phaser.Scene {
   init({ run }) {
     this.rng = new Rng(Date.now());
     this.run = run ?? profile.applyTo(new RunState(Object.keys(layouts), waves.length, this.rng));
-    this.rerolls = this.run.rerolls;
   }
 
   create() {
@@ -40,9 +39,7 @@ export default class TrapScene extends Phaser.Scene {
     this.cards = [0, 1, 2].map(i => new PromptCard(this,
       { x: PAD, y: CARDS_Y + i * (CARD_H + GAP), w: CANVAS_W - PAD * 2, h: CARD_H }, c => this.select(c)));
     this.composer = new Composer(this, COMPOSER_Y, COMPOSER_H);
-    const side = this.rerolls ? 270 : 0;
-    this.sendButton = new Button(this, PAD, BUTTONS_Y, CANVAS_W - PAD * 2 - side, BUTTON_H, 'Send', () => this.send());
-    if (side) this.again = new Button(this, CANVAS_W - PAD - side + GAP, BUTTONS_Y, side - GAP, BUTTON_H, `Regenerate (${this.rerolls})`, () => this.regenerate());
+    this.sendButton = new Button(this, PAD, BUTTONS_Y, CANVAS_W - PAD * 2, BUTTON_H, 'Send', () => this.send());
     label(this, CANVAS_W / 2, 938, 'Promptimus can make mistakes. Check important punches.', MIN_TEXT, COLOR.dim).setOrigin(0.5);
     this.input.keyboard.on('keydown-ENTER', e => { if (!e.repeat) this.send(); });
     this.input.keyboard.on('keydown', e => { const card = this.cards[Number(e.key) - 1]; if (card) this.select(card); });
@@ -94,16 +91,6 @@ export default class TrapScene extends Phaser.Scene {
     this.promptimus.say(traps.replies.picked, traps.replies.traps[type]);
     if (emptySlots(this.run, stats) > 0) this.#offer();
     else this.#showFull();
-  }
-
-  // Swaps this slot's three traps for new ones. From the Regenerate Response upgrade.
-  regenerate() {
-    if (this.full || !this.rerolls) return;
-    this.rerolls--;
-    this.again.setText(`Regenerate (${this.rerolls})`);
-    if (!this.rerolls) [this.again.box, this.again.text].forEach(p => p.setAlpha(0.4));
-    this.promptimus.say(traps.replies.again);
-    this.#offer();
   }
 
   // Stays on screen after the last pick, so that its reply can be read.

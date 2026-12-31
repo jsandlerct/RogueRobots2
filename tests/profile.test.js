@@ -48,7 +48,7 @@ test('every upgrade changes how a run starts', () => {
   for (const t of tuning) profile.levels[t.id] = t.costs.length;
   const run = profile.applyTo(newRun());
   assert.deepEqual(run.ranks, { attackPower: 2, attackSpeed: 2, moveSpeed: 2, trapCapacity: 0, trapPower: 0 });
-  assert.deepEqual([run.health, run.maxHealth, run.rerolls], [150, 150, 1]);
+  assert.deepEqual([run.health, run.maxHealth], [150, 150]);
   assert.equal(emptySlots(run, stats), 3);
   assert.deepEqual(run.unlocked.sort(), Object.keys(types).filter(id => !types[id].start).sort());
 });
@@ -68,4 +68,12 @@ test('without storage, upgrades still work until the page closes', () => {
   for (; run.wave < 7; run.advance()) profile.waveCleared(run);
   assert.ok(profile.buy('power'));
   assert.deepEqual([profile.kept, profile.tokens, profile.applyTo(newRun()).ranks.attackPower], [false, 1, 1]);
+});
+
+test('the retired Regenerate Response is paid back once', () => {
+  const storage = memory({ rr2_profile: '{"tokens":2,"levels":{"reroll":1,"power":1}}' }), profile = new Profile(tuning, storage);
+  profile.refresh();
+  assert.equal(profile.tokens, 8);
+  assert.ok(profile.buy('hallucination'));
+  assert.deepEqual([new Profile(tuning, storage).tokens, profile.levels.power], [2, 1]);
 });

@@ -102,6 +102,7 @@ export default class ActorView {
   #colorOf(e) {
     if (e.state === 'wreck') return COLOR.wreck;
     if (e.state === 'stunned') return COLOR.stunned;
+    if (e.deluded > 0) return COLOR.deluded;
     return e.slow < 1 ? COLOR.slowed : Number(e.stats.tint ?? COLOR.untinted);
   }
 

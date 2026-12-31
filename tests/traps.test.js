@@ -202,13 +202,13 @@ test('a Scavenger carries a trap out of a door, and drops it armed when destroye
 });
 
 test('whole runs with random traps end, and traps help', () => {
-  const total = traps => [1, 2, 3, 4, 5, 6, 7, 8].reduce((sum, seed) => {
+  const total = traps => Array.from({ length: 24 }, (_, i) => i + 1).reduce((sum, seed) => {     // fewer runs are mostly luck
     const r = autoPlay(data, seed, 'chase', [], traps, { waves: 5 });
     assert.ok(!r.stalled);
     return sum + r.waves.reduce((a, w) => a + w.hurt, 0);
   }, 0);
   const without = total(false), withTraps = total(true);
-  console.log(`server damage over 8 runs: ${without} without traps, ${withTraps} with`);
+  console.log(`server damage over 24 runs: ${without} without traps, ${withTraps} with`);
   assert.ok(withTraps < without);
 });
 
@@ -219,4 +219,22 @@ test('a trap right beside the server still fires', () => {
     t.go(3);
     assert.ok(t.events.some(e => e.type === 'trap' && e.trap === type), type);
   }
+});
+
+test('Hallucination: robots within 3 tiles fight each other for 5 s, then go on', () => {
+  const t = setup('hallucination'), near = [[5.5, 5.5], [6.5, 5.5], [5.5, 6.7]].map(([x, y]) => t.add('bug', x, y, TOUGH));
+  const far = t.add('bug', 12.5, 12.5, TOUGH);
+  t.battle.enemies.stun(far, 30);
+  t.go(4.8);
+  assert.equal(t.run.health, 100);
+  assert.ok(near.every(b => b.deluded > 0) && near.reduce((sum, b) => sum + 500 - b.hp, 0) >= 9);
+  assert.equal(far.hp, 500);
+  t.go(12);
+  assert.ok(near.every(b => b.deluded <= 0) && t.run.health < 100);
+});
+
+test('a Boombot that sees things blows up its neighbours', () => {
+  const t = setup('hallucination'), bomb = t.add('boombot', 5.5, 5.5), bug = t.add('bug', 6.2, 5.5);
+  t.go(2);
+  assert.deepEqual([bomb.state, bug.state, t.battle.kills, t.run.health], ['gone', 'gone', 2, 100]);
 });

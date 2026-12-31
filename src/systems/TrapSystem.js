@@ -31,7 +31,7 @@ export default class TrapSystem {
   }
 
   #stepsOn(e, trap) {
-    if (e.state !== 'walking' || e.floats || e.leaving) return false;
+    if (e.state !== 'walking' || e.floats || e.leaving || e.deluded > 0) return false;
     if (e.stats.behavior === 'steal' && !e.loot) return false;        // it picks the trap up instead
     return Math.floor(e.x) === trap.x && Math.floor(e.y) === trap.y;
   }
@@ -62,6 +62,10 @@ export default class TrapSystem {
 
   kernelPanic(at, effect) {
     for (const e of this.#near({ ...at, effect })) this.enemies.stun(e, effect.duration);
+  }
+
+  hallucination(at, effect) {
+    for (const e of this.#near({ ...at, effect })) this.enemies.delude(e, effect.duration);
   }
 
   promptInjection(at, effect, robot) {

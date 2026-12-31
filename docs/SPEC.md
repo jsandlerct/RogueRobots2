@@ -95,8 +95,8 @@ Each cleared wave earns 1 **token**, and clearing wave 15 earns 5 more. Tokens a
 | Pretrained Legs | Start with +1 move speed rank, up to +2 | 5, then 10 |
 | Redundant Storage | +25 maximum server health, up to +50 | 6, then 12 |
 | Extra Context | Start with 1 more trap slot | 8 |
-| Regenerate Response | Redraw one trap offer per round | 6 |
 | New training data | Adds Firewall, Honeypot or Prompt Injection to the trap offers | 4 each |
+| New training data: Hallucination | Adds Hallucination to the trap offers | 6 |
 
 Buying everything costs 89 tokens, which is about 7 runs that clear 13 waves. The run itself stays the main source of power: a full run gives 28 skill points, while permanent upgrades give at most 7 ranks.
 
@@ -411,6 +411,7 @@ Traps cannot go on door tiles. They can go next to the server. Punchbot does not
 | Firewall | Permanent upgrade | Burns a 3-tile line for 3 s, 3 damage per second | Holds one route |
 | Honeypot | Permanent upgrade | Robots within 4 tiles attack it instead of the server for 4 s | Protects a weak server, distracts Scavengers |
 | Prompt Injection | Permanent upgrade | The robot turns and walks back out, shoving others for 1 damage each. “Ignore all previous instructions and leave.” | Breaks up a squad |
+| Hallucination | Permanent upgrade | Robots within 3 tiles attack each other instead of the server for 5 s. “That one is the server! Get it!” | Turns a squad on itself |
 
 For instant traps with no damage or duration, trap power raises launch speed instead: Ctrl+Z gains 1 speed per rank. Prompt Injection’s shove damage is multiplied.
 

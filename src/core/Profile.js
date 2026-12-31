@@ -1,5 +1,5 @@
 // What lasts between runs: tokens, permanent upgrades and records. Kept in the browser.
-import { PROFILE_KEY, RUN } from '../data/constants.js';
+import { PROFILE_KEY, RETIRED, RUN } from '../data/constants.js';
 
 export default class Profile {
   // storage is localStorage in the game. Without one, or when it is blocked, nothing is kept.
@@ -10,7 +10,7 @@ export default class Profile {
   }
 
   #adopt(saved) {
-    this.tokens = whole(saved.tokens);
+    this.tokens = whole(saved.tokens) + refund(saved.levels);
     this.bestWave = whole(saved.bestWave);
     this.bestChain = whole(saved.bestChain);
     this.seenIntro = saved.seenIntro === true;
@@ -88,7 +88,6 @@ export default class Profile {
       if (t.rank) run.ranks[t.rank] += level;
       if (t.health) { run.maxHealth += t.health * level; run.health = run.maxHealth; }
       if (t.slots) run.extraSlots += t.slots * level;
-      if (t.rerolls) run.rerolls += t.rerolls * level;
       if (t.trap) run.unlocked.push(t.trap);
     }
     return run;
@@ -96,3 +95,6 @@ export default class Profile {
 }
 
 const whole = value => (Number.isInteger(value) && value > 0 ? value : 0);
+
+const refund = levels => Object.entries(RETIRED)
+  .reduce((sum, [id, costs]) => sum + costs.slice(0, whole(levels?.[id])).reduce((a, b) => a + b, 0), 0);

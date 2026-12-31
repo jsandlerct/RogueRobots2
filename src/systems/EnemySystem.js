@@ -94,8 +94,11 @@ export default class EnemySystem {
         this.#walkOn(e);
         e.chain = null;
       }
-      if (e.state === 'attacking') this.#attack(e, dt);
-      if (e.state === 'walking') this.#walk(e, dt);
+      if (e.deluded > 0) this.#brawl(e, dt);
+      else {
+        if (e.state === 'attacking') this.#attack(e, dt);
+        if (e.state === 'walking') this.#walk(e, dt);
+      }
     }
     this.#separate(dt);
     this.physics.step(this.list, dt);
@@ -111,6 +114,40 @@ export default class EnemySystem {
     e.timer = e.state === 'stunned' ? Math.max(e.timer, seconds) : seconds;
     e.state = 'stunned';
     e.lure = null;
+  }
+
+  // For a while the robot takes every other robot for the server.
+  delude(e, seconds) {
+    e.deluded = Math.max(e.deluded, seconds);
+    e.timer = e.state === 'stunned' || e.state === 'recovering' ? e.timer : ENEMY.windup;
+    e.lure = null;
+  }
+
+  #brawl(e, dt) {
+    e.deluded -= dt;
+    if (e.state !== 'walking' && e.state !== 'attacking') return;
+    if (e.deluded <= 0) { this.#walkOn(e); return; }
+    let foe = null, near = ENEMY.brawlSight;
+    for (const o of this.list) {
+      const gap = Math.hypot(o.x - e.x, o.y - e.y);
+      if (o !== e && gap < near && !isFlying(o) && o.state !== 'gone') { foe = o; near = gap; }
+    }
+    e.state = foe && near <= e.radius + foe.radius + ENEMY.attackGap * 2 ? 'attacking' : 'walking';
+    if (!foe) return;
+    const dx = foe.x - e.x, dy = foe.y - e.y;
+    if (Math.abs(dx) > ENEMY.arrive) e.faceLeft = dx < 0;
+    if (e.state === 'walking') {
+      const move = e.stats.speed * e.slow * dt;
+      e.x += dx / near * move;
+      e.y += dy / near * move;
+      return;
+    }
+    e.timer -= dt;
+    if (e.timer > 0) return;
+    e.timer = ENEMY.brawlEvery;
+    if (e.stats.blast) { this.physics.damage(e, e.hp + e.armor); return; }     // it blows up among its friends
+    this.emit({ type: 'shove', body: foe });
+    this.physics.damage(foe, e.stats.dmg);
   }
 
   #walk(e, dt) {

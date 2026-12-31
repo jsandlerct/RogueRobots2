@@ -49,6 +49,7 @@ export const ENEMY = {
   dropWarn: 1, dropSteps: 4,          // a Commando's shadow, and how far from the server it lands
   hatchWarn: 0.7,                     // a Spawnbot opens this long before it bursts
   windup: 0.4,                        // from arriving to the first hit
+  brawlEvery: 0.8, brawlSight: 4,     // seeing things: time between blows, and how far they look for a victim
   separation: 3,                      // tiles/s that overlapping walkers push apart
   maxOnScreen: 80,
 };
@@ -102,7 +103,7 @@ export const COLOR = {
   button: 0x1b2438, buttonOn: 0x2c4a7a, buttonEdge: 0x4a5a7c,
   hit: 0xfff3c4, spark: 0xffd23e, ember: 0xff6a2b, smoke: 0x9aa4b8, scrap: 0xa9b4c8, aim: 0xffd23e,
   health: 0x5dffb0, healthLow: 0xffb52e, healthDire: 0xff4a4a, scrim: 0x070910,
-  stunned: 0x7fb4ff, slowed: 0xb8c4d8, lit: 0xffd23e, route: 0xffb52e,
+  stunned: 0x7fb4ff, deluded: 0xff7ad9, slowed: 0xb8c4d8, lit: 0xffd23e, route: 0xffb52e,
   untinted: 0xffffff, enemy: 0xffa07c, wreck: 0x6a5a55,
   shadow: 0x000000, scorch: 0x0a0c12,
 };
@@ -145,5 +146,6 @@ export const MUSIC = {
 export const CLEAR_NAMES = { C: 'Context', L: 'Limits', E: 'Example', A: 'Action', R: 'Result' };
 export const SAVE_KEY = 'rr2_settings';
 export const PROFILE_KEY = 'rr2_profile';
+export const RETIRED = { reroll: [6] };                    // upgrades that are gone: what they cost is paid back
 export const RUN_KEY = 'rr2_run';
 export const RUN_VERSION = 1;          // raise it when an old saved run would no longer work

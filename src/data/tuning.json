@@ -9,12 +9,12 @@
     "note": "A second copy of everything, including the mistakes." },
   { "id": "context", "name": "Extra Context", "costs": [8], "slots": 1, "what": "Start with 1 more trap slot",
     "note": "He can now remember one more thing to step around." },
-  { "id": "reroll", "name": "Regenerate Response", "costs": [6], "rerolls": 1, "what": "Redraw 1 trap offer a round",
-    "note": "Same question, different answer. A classic." },
   { "id": "firewall", "name": "New Data: Firewall", "costs": [4], "trap": "firewall", "what": "Adds Firewall to trap offers",
     "note": "Source: a manual, slightly on fire." },
   { "id": "honeypot", "name": "New Data: Honeypot", "costs": [4], "trap": "honeypot", "what": "Adds Honeypot to trap offers",
     "note": "Source: every online ad since 1996." },
   { "id": "injection", "name": "New Data: Prompt Injection", "costs": [4], "trap": "promptInjection", "what": "Adds Prompt Injection to offers",
-    "note": "Ignore the previous note and buy this one." }
+    "note": "Ignore the previous note and buy this one." },
+  { "id": "hallucination", "name": "New Data: Hallucination", "costs": [6], "trap": "hallucination", "what": "Adds Hallucination to trap offers",
+    "note": "Source: trust me. It cites a paper that does not exist." }
 ]
