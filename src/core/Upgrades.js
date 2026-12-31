@@ -1,5 +1,5 @@
 // Which upgrade prompts are on offer, and what sending one does to the run.
-import { UPGRADE as U } from '../data/constants.js';
+import { UPGRADE as U, VAGUE } from '../data/constants.js';
 
 // Why a prompt can't be sent: 'max', 'floor' or 'points'. Null when it can.
 export function obstacle(run, stats, { effect }) {
@@ -11,11 +11,23 @@ export function obstacle(run, stats, { effect }) {
   return run.points < U.cost ? 'points' : null;
 }
 
-export function send(run, stats, prompt) {
-  if (obstacle(run, stats, prompt)) return false;
+// Spends the point. Returns { outcome, effect } with what really happened, or null if it can't be sent.
+// Outcomes are 'worked', and for vague prompts also 'bonus' and 'misread'.
+export function send(run, stats, prompt, rng) {
+  if (obstacle(run, stats, prompt)) return null;
+  const result = prompt.style === 'vague' ? gamble(run, stats, prompt, rng) : { outcome: 'worked', effect: prompt.effect };
   run.points -= U.cost;
-  for (const [stat, by] of Object.entries(prompt.effect)) run.ranks[stat] += by;
-  return true;
+  for (const [stat, by] of Object.entries(result.effect)) run.ranks[stat] += by;
+  return result;
+}
+
+// A vague prompt may give 2 ranks, or 1 rank in another stat. A point is never lost.
+function gamble(run, stats, { stat, effect }, rng) {
+  const roll = rng.next(), room = id => stats[id].maxRank - run.ranks[id];
+  if (roll < VAGUE.bonus && room(stat) >= 2) return { outcome: 'bonus', effect: { [stat]: 2 } };
+  const others = Object.keys(stats).filter(id => id !== stat && room(id) >= 1);
+  if (roll >= 1 - VAGUE.misread && others.length) return { outcome: 'misread', effect: { [rng.pick(others)]: 1 } };
+  return { outcome: 'worked', effect };
 }
 
 // A CLEAR prompt 3 times in 4, otherwise a vague one.

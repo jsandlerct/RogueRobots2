@@ -16,6 +16,8 @@ export default class Composer {
     scene.add.rectangle(mid, stripY + STRIP_H / 2, w - 4, STRIP_H - 4, COLOR.button);
     this.text = label(scene, PAD + INNER, y + 12, HINT, MIN_TEXT, COLOR.dim).setAlign('left')
       .setWordWrapWidth(w - INNER * 2).setLineSpacing(4);
+    Object.assign(this, { scene, top: y });
+    this.title = label(scene, PAD + INNER, y + 38, '', 38).setOrigin(0, 0.5);
     this.names = label(scene, PAD + INNER, y + 12, '', MIN_TEXT, COLOR.accent).setAlign('left').setLineSpacing(4);
     this.gain = label(scene, PAD + INNER, stripY + 9, '', MIN_TEXT, COLOR.good);
     this.loss = label(scene, PAD + INNER, stripY + 37, '', MIN_TEXT, COLOR.bad);
@@ -24,19 +26,30 @@ export default class Composer {
     this.shown = 0;
   }
 
-  // strip is { gain, loss, cost }, all plain text.
+  // strip is { gain, loss, cost, odds }, all plain text. Odds take the place of a loss.
   show(prompt, strip) {
+    this.clear();
     this.full = promptText(prompt);
     this.shown = 0;
     this.names.setText(prompt.lines ? NAMES : '');
     this.text.setX(PAD + INNER + (prompt.lines ? NAMES_W : 0));
     this.text.setText('').setColor(prompt.style === 'jailbreak' ? COLOR.bad : COLOR.text);
     this.gain.setText(strip.gain);
-    this.loss.setText(strip.loss);
+    this.loss.setText(strip.odds ?? strip.loss).setColor(strip.odds ? COLOR.accent : COLOR.bad);
     this.cost.setText(strip.cost);
   }
 
+  // The outcome of a prompt, large, until the next one is chosen.
+  result(title, line, color) {
+    this.clear(line);
+    this.text.setColor(COLOR.text).setY(this.top + 70);
+    this.title.setText(title).setColor(color).setScale(1.5);
+    this.scene.tweens.add({ targets: this.title, scale: 1, duration: 220, ease: 'Back.easeOut' });
+  }
+
   clear(hint = HINT) {
+    this.title.setText('');
+    this.text.setY(this.top + 12);
     this.full = '';
     this.shown = 0;
     this.names.setText('');

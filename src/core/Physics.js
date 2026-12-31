@@ -49,7 +49,7 @@ export default class Physics {
   // Push a circle out of walls and the server. Returns the last surface normal, or null.
   pushOut(body, solidDoors = false) {
     let hit = null;
-    const r = body.radius;
+    const r = Math.min(body.radius, P.gapRadius);
     for (let ty = Math.floor(body.y - r); ty <= Math.floor(body.y + r); ty++) {
       for (let tx = Math.floor(body.x - r); tx <= Math.floor(body.x + r); tx++) {
         if (!this.#solid(tx, ty, solidDoors) || (body.overWalls && this.#innerWall(tx, ty))) continue;
@@ -66,6 +66,12 @@ export default class Physics {
       }
     }
     return hit;
+  }
+
+  // Keeps a robot that is on its feet from being shoved out through a door.
+  keepInside(body) {
+    body.x = Math.max(0.5, Math.min(COLS - 0.5, body.x));
+    body.y = Math.max(0.5, Math.min(ROWS - 0.5, body.y));
   }
 
   #solid(tx, ty, solidDoors) {

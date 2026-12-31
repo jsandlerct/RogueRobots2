@@ -9,6 +9,7 @@ import traps from '../data/traps.json';
 import story from '../data/story.json';
 import Rng from '../core/Rng.js';
 import { loadSettings, saveSettings } from '../core/Settings.js';
+import { profile } from '../systems/profile.js';
 import Battle from '../systems/Battle.js';
 import ActorView from '../systems/ActorView.js';
 import TrapView from '../systems/TrapView.js';
@@ -59,7 +60,7 @@ export default class WaveScene extends Phaser.Scene {
     if (this.menu && !this.over) return;           // paused
     const ms = Math.min(delta, MAX_FRAME_MS);
     this.#simulate(ms);
-    this.actors.draw(this.battle.enemies.list, this.lag / STEP, ms);
+    this.actors.draw(this.battle.enemies.list, this.lag / STEP, ms, this.battle.enemies.landing);
     this.traps.draw(this.battle.traps);
     this.fx.update(ms, this.battle.enemies.list);
     this.chains.update(ms);
@@ -103,16 +104,21 @@ export default class WaveScene extends Phaser.Scene {
 
   #results() {
     const { run, battle } = this;
+    if (run.lost) profile.record(run);
+    else profile.waveCleared(run);
+    const tokens = `Tokens earned: ${run.tokens} (you have ${profile.tokens})`;
+    const again = (text, main) => ({ text, main, onTap: () => this.scene.start('TrapScene', {}) });
+    const tune = { text: 'Fine-Tuning: spend tokens', main: true, onTap: () => this.scene.start('FineTuningScene') };
     if (run.lost) return {
       title: 'SERVER DESTROYED', color: COLOR.bad,
-      lines: [`You reached wave ${run.wave}`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`],
-      buttons: [{ text: 'Try again from wave 1', main: true, onTap: () => this.scene.start('TrapScene', {}) }],
+      lines: [`You reached wave ${run.wave}`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`, tokens],
+      buttons: [tune, again('Try again from wave 1')],
     };
     if (run.isLastWave) return {
       title: 'THE SERVER HOLDS', color: COLOR.good,
       lines: [`You cleared all ${run.lastWave} waves`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`,
-        `Server health: ${run.health}`],
-      buttons: [{ text: 'Play again', main: true, onTap: () => this.scene.start('TrapScene', {}) }],
+        `Server health: ${run.health}`, tokens],
+      buttons: [tune, again('Play again')],
     };
     const before = run.health, title = `WAVE ${run.wave} CLEARED`, repaired = run.advance();
     const next = story[waves[run.wave - 1].ai].name;
@@ -120,7 +126,7 @@ export default class WaveScene extends Phaser.Scene {
       title,
       lines: [`Robots destroyed: ${battle.kills}`, `Longest chain: ${battle.bestChain}`,
         `Server health: ${before}${repaired ? ` + ${repaired} repaired` : ''}`,
-        `Skill points: +${RUN.pointsPerWave}`],
+        `Skill points: +${RUN.pointsPerWave}   Tokens: +${RUN.tokensPerWave}`],
       note: `${story.partner.name}: “${story.partner.nextWave.replace('{wave}', run.wave).replace('{ai}', next)}”`,
       buttons: [{ text: 'Upgrade Punchbot', main: true, onTap: () => this.scene.start('PromptScene', { run }) }],
     };

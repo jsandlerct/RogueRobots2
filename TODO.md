@@ -5,8 +5,15 @@
 - [x] Sprint 3, Waves: server health, wave director, waves 1 to 5, win, lose and restart
 - [x] Sprint 4, Prompts: stats, skill points, chat screen, upgrade prompts, results
 - [x] Sprint 5, Traps: slots, 1-of-3 offers, placement, 8 traps, Scavenger theft
-- [ ] Sprint 6, Full run: remaining enemies, waves 6 to 15, tokens and Fine-Tuning
+- [x] Sprint 6, Full run: remaining enemies, waves 6 to 15, tokens and Fine-Tuning
 - [ ] Sprint 7, Story and polish
+
+Notes from sprint 6:
+
+- Vague prompts are a gamble (Jeff's request). The odds are in `VAGUE` in `constants.js`; the outcome is decided in `Upgrades.send`.
+- Simulated full runs, 12 of each: no upgrades won 0 and died in waves 5 to 8; attack upgrades won 10; attack upgrades with traps won 11; upgrades spread over all stats with traps won 8; every permanent upgrade with traps won 12. A person will play differently.
+- `gapRadius` lets wide robots such as the Juggernaut fit through one-tile doors. Without it wave 15 could stall.
+- Not tested on a real phone.
 
 Notes from sprint 5:
 

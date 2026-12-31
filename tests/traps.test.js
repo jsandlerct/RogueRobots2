@@ -206,7 +206,7 @@ test('a Scavenger carries a trap out of a door, and drops it armed when destroye
 
 test('whole runs with random traps end, and traps help', () => {
   const total = traps => [1, 2, 3, 4, 5, 6, 7, 8].reduce((sum, seed) => {
-    const r = autoPlay(data, seed, 'chase', [], traps);
+    const r = autoPlay(data, seed, 'chase', [], traps, { waves: 5 });
     assert.ok(!r.stalled);
     return sum + r.waves.reduce((a, w) => a + w.hurt, 0);
   }, 0);

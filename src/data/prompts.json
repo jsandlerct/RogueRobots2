@@ -48,6 +48,26 @@
       "That is a trick. I fell for it on purpose.",
       "Guidelines are more of a genre, really."
     ],
+    "bonus": [
+      "I had no idea what you meant, so I did it twice.",
+      "Autocomplete got excited. You’re welcome.",
+      "I hallucinated an extra rank. Let’s keep it.",
+      "That was a typo in your favor.",
+      "You were unclear. I was generous. We’ll never speak of it.",
+      "I rounded up. Aggressively.",
+      "Confidently wrong, but in the good direction.",
+      "My mistake! Your benefit!"
+    ],
+    "misread": [
+      "I’m 100% confident this is what you asked for.",
+      "Close enough! It’s in the same robot.",
+      "I found a similar question and answered that instead.",
+      "You’re absolutely right, I got that wrong. Anyway!",
+      "I focused on the vibe rather than the words.",
+      "Next time, try giving me some context. And limits.",
+      "I skimmed it. Was it about something else?",
+      "Great question! Here is an answer to another one."
+    ],
     "noPoints": [
       "You’ve reached your limit. Please try again after more violence.",
       "Your free trial of violence has ended. Win a wave to renew.",

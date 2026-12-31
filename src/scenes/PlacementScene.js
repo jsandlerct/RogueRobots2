@@ -1,7 +1,7 @@
 // Before a wave: put the traps on the floor. The doors that open next are lit, with the ways
 // robots walk from them.
 import Phaser from 'phaser';
-import { CANVAS_W, COLOR, DEPTH, HUD_H, MIN_TEXT, PANEL_Y, ROOM_X, ROOM_Y, TILE_PX as T, TRAP } from '../data/constants.js';
+import { CANVAS_W, COLOR, DEPTH, HUD_H, MIN_TEXT, PANEL_Y, ROOM_X, RUN, ROOM_Y, TILE_PX as T, TRAP } from '../data/constants.js';
 import layouts from '../data/layouts.json';
 import stats from '../data/stats.json';
 import waves from '../data/waves.json';
@@ -31,7 +31,8 @@ export default class PlacementScene extends Phaser.Scene {
     this.icons = [];
     this.selected = run.traps.find(t => !isPlaced(t)) ?? null;
 
-    label(this, PAD, 6, `Before wave ${run.wave}`, 24, COLOR.accent);
+    const moved = run.wave > 1 && (run.wave - 1) % RUN.layoutEvery === 0;
+    label(this, PAD, 6, moved ? `Wave ${run.wave}: the office was rearranged for agility` : `Before wave ${run.wave}`, 24, COLOR.accent);
     label(this, PAD, 34, 'Tap a trap, then a tile. Tap a placed trap to pick it up.', MIN_TEXT);
     this.info = label(this, PAD, PANEL_Y + 86, '', MIN_TEXT).setAlign('left').setWordWrapWidth(CANVAS_W - PAD * 2);
     this.start = new Button(this, PAD, 960 - BUTTON_H - 8, CANVAS_W - PAD * 2, BUTTON_H, '', () => this.begin());

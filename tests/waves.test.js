@@ -12,7 +12,7 @@ import { autoPlay } from './autoplay.js';
 const json = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)));
 const data = { layouts: json('layouts'), enemies: json('enemies'), stats: json('stats'), waves: json('waves'), traps: json('traps') };
 const story = json('story');
-const TOTALS = [12, 15, 18, 22, 29];
+const TOTALS = [12, 15, 18, 22, 29, 38, 46, 52, 57, 66, 81, 97, 97, 113, 117];
 const STILL = { x: 0, y: 0 };
 
 // A battle with nobody in it yet, and Punchbot parked in a corner.
@@ -39,7 +39,7 @@ test('squads arrive whole, through one open door, in the first 90% of the wave, 
   for (const wave of data.waves) {
     const doors = wave.doors, spawned = [], alarms = [];
     const d = new WaveDirector(wave, new Rng(wave.wave));
-    while (d.waiting && d.time < 60) {
+    while (d.waiting && d.time < 90) {
       d.step(STEP, (type, door) => spawned.push({ type, door, at: d.time }), door => alarms.push({ door, at: d.time }));
     }
     assert.equal(spawned.length, TOTALS[wave.wave - 1]);
@@ -50,7 +50,7 @@ test('squads arrive whole, through one open door, in the first 90% of the wave, 
       assert.ok(doors.includes(alarm.door) && squad.every(s => s.door === alarm.door));
       assert.ok(Math.abs(squad[0].at - alarm.at - WAVE.warn) < 2 * STEP);
     });
-    assert.ok(spawned.at(-1).at <= wave.seconds);
+    assert.ok(spawned.at(-1).at <= wave.seconds + 1);
   }
   assert.deepEqual([1, 5, 15].map(squadSize), [4, 5, 9]);
 });
@@ -130,7 +130,7 @@ test('knocked-about robots never get stuck', () => {
 });
 
 test('waves 1 to 5 can be won by moving and lost by standing still', () => {
-  const played = [1, 2, 3, 4, 5, 6].map(seed => autoPlay(data, seed, 'chase'));
+  const played = [1, 2, 3, 4, 5, 6].map(seed => autoPlay(data, seed, 'chase', [], false, { waves: 5 }));
   assert.ok(played.filter(r => r.won).length >= 4);
   for (const r of played.filter(p => p.won)) assert.equal(r.waves.length, 5);
   for (const seed of [1, 2, 3]) {

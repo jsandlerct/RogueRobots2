@@ -1,12 +1,17 @@
 [
-  { "wave": 1, "ai": "clippy", "seconds": 30, "doors": ["N"],
-    "robots": { "bug": 8, "spambot": 4 } },
-  { "wave": 2, "ai": "eliza", "seconds": 30, "doors": ["N", "E"],
-    "robots": { "bug": 9, "spambot": 4, "scavenger": 2 } },
-  { "wave": 3, "ai": "alyssa", "seconds": 30, "doors": ["N", "E", "S", "W"],
-    "robots": { "bug": 9, "spambot": 4, "scavenger": 1, "boombot": 4 } },
-  { "wave": 4, "ai": "sherlock", "seconds": 30, "doors": ["N", "E", "S", "W"],
-    "robots": { "bug": 10, "spambot": 5, "boombot": 2, "punchbot": 5 } },
-  { "wave": 5, "ai": "risi", "seconds": 30, "doors": ["N", "E", "S", "W"],
-    "robots": { "bug": 12, "spambot": 7, "boombot": 2, "punchbot": 3, "floatbot": 5 } }
+  {"wave": 1, "ai": "clippy", "seconds": 30, "doors": ["N"], "robots": {"bug": 8, "spambot": 4}},
+  {"wave": 2, "ai": "eliza", "seconds": 30, "doors": ["N", "E"], "robots": {"bug": 9, "spambot": 4, "scavenger": 2}},
+  {"wave": 3, "ai": "alyssa", "seconds": 30, "doors": ["N", "E", "S", "W"], "robots": {"bug": 9, "spambot": 4, "scavenger": 1, "boombot": 4}},
+  {"wave": 4, "ai": "sherlock", "seconds": 30, "doors": ["N", "E", "S", "W"], "robots": {"bug": 10, "spambot": 5, "boombot": 2, "punchbot": 5}},
+  {"wave": 5, "ai": "risi", "seconds": 30, "doors": ["N", "E", "S", "W"], "robots": {"bug": 12, "spambot": 7, "boombot": 2, "punchbot": 3, "floatbot": 5}},
+  {"wave": 6, "ai": "tarvis", "seconds": 45, "doors": ["N", "E", "S", "W"], "robots": {"bug": 14, "spambot": 9, "scavenger": 2, "boombot": 3, "punchbot": 4, "floatbot": 2, "spawnbot": 4}},
+  {"wave": 7, "ai": "hal", "seconds": 45, "doors": ["N", "E", "S", "W"], "robots": {"bug": 16, "spambot": 11, "boombot": 4, "punchbot": 4, "floatbot": 3, "spawnbot": 2, "zapbot": 6}},
+  {"wave": 8, "ai": "deepThink", "seconds": 45, "doors": ["N", "E", "S", "W"], "robots": {"bug": 16, "spambot": 11, "scavenger": 2, "boombot": 4, "punchbot": 4, "floatbot": 3, "spawnbot": 2, "zapbot": 10}},
+  {"wave": 9, "ai": "gronk", "seconds": 45, "doors": ["N", "E", "S", "W"], "robots": {"bug": 17, "spambot": 13, "boombot": 4, "punchbot": 4, "floatbot": 4, "spawnbot": 3, "zapbot": 5, "commando": 7}},
+  {"wave": 10, "ai": "ares", "seconds": 45, "doors": ["N", "E", "S", "W"], "robots": {"bug": 19, "spambot": 14, "scavenger": 2, "boombot": 5, "punchbot": 5, "floatbot": 4, "spawnbot": 3, "zapbot": 6, "commando": 3, "medibot": 5}},
+  {"wave": 11, "ai": "chatPdq", "seconds": 60, "doors": ["N", "E", "S", "W"], "robots": {"bug": 22, "spambot": 17, "boombot": 6, "punchbot": 6, "floatbot": 5, "spawnbot": 4, "zapbot": 6, "commando": 4, "medibot": 3, "tankbot": 8}},
+  {"wave": 12, "ai": "sados", "seconds": 60, "doors": ["N", "E", "S", "W"], "robots": {"bug": 30, "spambot": 19, "scavenger": 3, "boombot": 6, "punchbot": 6, "floatbot": 6, "spawnbot": 10, "zapbot": 6, "commando": 4, "medibot": 3, "tankbot": 4}},
+  {"wave": 13, "ai": "smyth", "seconds": 60, "doors": ["N", "E", "S", "W"], "robots": {"bug": 24, "spambot": 20, "boombot": 7, "punchbot": 7, "floatbot": 7, "spawnbot": 5, "zapbot": 7, "commando": 5, "medibot": 4, "tankbot": 5, "snipebot": 6}},
+  {"wave": 14, "ai": "spaceNet", "seconds": 60, "doors": ["N", "E", "S", "W"], "robots": {"bug": 26, "spambot": 23, "scavenger": 3, "boombot": 8, "punchbot": 8, "floatbot": 8, "spawnbot": 5, "zapbot": 8, "commando": 5, "medibot": 4, "tankbot": 6, "snipebot": 3, "cannonbot": 6}},
+  {"wave": 15, "ai": "sauron", "seconds": 60, "doors": ["N", "E", "S", "W"], "robots": {"bug": 28, "spambot": 25, "boombot": 8, "punchbot": 8, "floatbot": 8, "spawnbot": 5, "zapbot": 8, "commando": 5, "medibot": 4, "tankbot": 6, "snipebot": 3, "cannonbot": 4, "carrierbot": 4, "juggernaut": 1}}
 ]

@@ -29,7 +29,7 @@ function chase({ bot, enemies, field }) {
   let target = null, best = Infinity;
   for (const e of enemies.list) {
     if (e.state === 'wreck' || e.state === 'flying') continue;
-    const cost = serverGap(e) / e.stats.speed + Math.hypot(e.x - bot.x, e.y - bot.y) * 0.3;
+    const cost = Math.max(0, serverGap(e) - e.stats.range) / e.stats.speed - e.stats.dmg * 0.2 + Math.hypot(e.x - bot.x, e.y - bot.y) * 0.3;
     if (cost < best) { best = cost; target = e; }
   }
   if (!target) return { x: 0, y: 0 };
@@ -54,9 +54,11 @@ function setTraps(data, run, rng) {
 }
 
 // plan lists the stats to buy, in order, at 1 point each. traps: true uses all eight kinds.
-export function autoPlay(data, seed, mode, plan = [], traps = false) {
+// waves stops the run early, and prepare(run) can give it a head start.
+export function autoPlay(data, seed, mode, plan = [], traps = false, { waves: lastWave = data.waves.length, prepare = () => {} } = {}) {
   const buys = [...plan];
-  const rng = new Rng(seed), run = new RunState(Object.keys(data.layouts), data.waves.length, rng), waves = [];
+  const rng = new Rng(seed), run = new RunState(Object.keys(data.layouts), lastWave, rng), waves = [];
+  prepare(run);
   for (;;) {
     if (traps) setTraps(data, run, rng);
     const battle = new Battle(run, data, rng), before = run.health;
@@ -69,6 +71,9 @@ export function autoPlay(data, seed, mode, plan = [], traps = false) {
     if (run.lost || time >= LIMIT) return { won: false, stalled: time >= LIMIT, waves, run };
     if (run.isLastWave) return { won: true, waves, run };
     run.advance();
-    for (; run.points > 0 && buys.length; run.points--) run.ranks[buys.shift()]++;
+    while (run.points > 0 && buys.length) {
+      const stat = buys.shift();
+      if (run.ranks[stat] < data.stats[stat].maxRank) { run.ranks[stat]++; run.points--; }
+    }
   }
 }

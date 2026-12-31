@@ -25,6 +25,7 @@ export const PHYSICS = {
   minDamage: 1,
   stopSpeed: 0.8,
   recoverTime: 0.35,
+  gapRadius: 0.48,                    // walls treat bigger robots as this size, so they fit through doors
   doorDepth: 0.3,                     // this close to the outer edge counts as out of the door
 };
 
@@ -45,6 +46,8 @@ export const ENEMY = {
   crowdReach: 1.2,                    // a robot stuck behind others attacks from this far
   stuckTime: 0.5, stuckMove: 0.15,    // moved less than this in that time: try something else
   leaveGap: 0.3,                      // pushed this much further away, a robot walks back
+  dropWarn: 1, dropSteps: 4,          // a Commando's shadow, and how far from the server it lands
+  hatchWarn: 0.7,                     // a Spawnbot opens this long before it bursts
   windup: 0.4,                        // from arriving to the first hit
   separation: 3,                      // tiles/s that overlapping walkers push apart
   maxOnScreen: 80,
@@ -59,7 +62,7 @@ export const WAVE = {
   healthPerWave: 0.04,
 };
 
-export const RUN = { serverHealth: 100, repair: 25, layoutEvery: 5, pointsPerWave: 2 };
+export const RUN = { serverHealth: 100, repair: 25, layoutEvery: 5, pointsPerWave: 2, tokensPerWave: 1, tokensForWinning: 5 };
 
 export const TRAP = {
   offers: 3,
@@ -70,6 +73,7 @@ export const TRAP = {
   tapReach: 1.1,                                  // placing: how far a tap may be from a free tile
 };
 
+export const VAGUE = { bonus: 0.2, misread: 0.2 };            // chances. Otherwise it works as asked
 export const UPGRADE = { cost: 1, clearShare: 0.75, jailbreakShare: 1 / 3, jailbreakFromWave: 3, clearLineMax: 45 };
 
 // ── Screen ────────────────────────────────────────────────────────────────────
@@ -86,7 +90,7 @@ export const FONT = "'Share Tech Mono', 'Courier New', monospace";
 export const SPRITE = { cellW: 160, cellH: 144, cols: 6, playerScale: 0.52, enemyScale: 0.35, feetPx: 12 };
 export const ANIM = {
   walkFps: 9, attackFps: 8,
-  attack: { floatbot: [6, 7, 8, 9], boombot: [6, 7], scavenger: [6, 7, 10] },   // other sheets use 6 to 10
+  attack: { spawnbot: [6], cannonbot: [6, 7, 9], floatbot: [6, 7, 8, 9], boombot: [6, 7], scavenger: [6, 7, 10] },   // other sheets use 6 to 10
 };
 
 export const COLOR = {
@@ -132,3 +136,4 @@ export const STICK = { deadPx: 8, fullPx: 56 };
 export const CHAT = { typeMs: 600, aboutChoice: 0.5 };   // share of replies about the stat or trap itself
 export const CLEAR_NAMES = { C: 'Context', L: 'Limits', E: 'Example', A: 'Action', R: 'Result' };
 export const SAVE_KEY = 'rr2_settings';
+export const PROFILE_KEY = 'rr2_profile';

@@ -2,7 +2,7 @@
 import { COLOR, MIN_TEXT } from '../data/constants.js';
 import { label } from './Button.js';
 
-const STYLE_NAME = { clear: 'CLEAR prompt', vague: 'Vague prompt', jailbreak: 'Jailbreak' };
+const STYLE_NAME = { clear: 'CLEAR prompt', vague: 'Vague prompt: a gamble', jailbreak: 'Jailbreak' };
 
 export default class PromptCard {
   constructor(scene, { x, y, w, h }, onTap) {

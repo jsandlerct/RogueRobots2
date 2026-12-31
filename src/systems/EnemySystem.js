@@ -8,14 +8,18 @@ const SERVER_MID = { x: MID, y: MID };
 
 export default class EnemySystem {
   // onAttack(enemy) runs each time a robot hits the server
-  constructor(field, physics, rng, types, { healthScale = 1, onAttack = () => {} } = {}) {
-    Object.assign(this, { field, physics, rng, types, healthScale, onAttack });
+  constructor(field, physics, rng, types, { healthScale = 1, onAttack = () => {}, emit = () => {} } = {}) {
+    Object.assign(this, { field, physics, rng, types, healthScale, onAttack, emit });
     this.list = [];
+    this.landing = [];                             // Commandos on their way down: { type, x, y, left }
     this.errand = () => null;                      // TrapSystem sends robots elsewhere with this
   }
 
-  spawn(type, x, y, heading = null) {
-    if (this.list.length >= ENEMY.maxOnScreen) return null;
+  get count() { return this.list.length + this.landing.length; }
+
+  // Returns null when the room is full. Robots made by other robots always fit.
+  spawn(type, x, y, heading = null, always = false) {
+    if (!always && this.count >= ENEMY.maxOnScreen) return null;
     const enemy = new Enemy(type, this.types[type], x, y, heading, this.#lane(), this.healthScale);
     this.list.push(enemy);
     return enemy;
@@ -27,13 +31,63 @@ export default class EnemySystem {
   }
 
   spawnAtDoor(type, door) {
+    if (this.types[type].behavior === 'drop') return this.#dropIn(type);
     const enemy = this.spawn(type, door.x + 0.5, door.y + 0.5, door.dir);
     if (enemy) enemy.door = door;
     return enemy;
   }
 
+  #dropIn(type) {
+    if (this.count >= ENEMY.maxOnScreen) return null;
+    const tiles = [];
+    this.field.rows.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c === '.' && this.field.distance(x, y) >= ENEMY.dropSteps) tiles.push({ x: x + 0.5, y: y + 0.5 });
+    }));
+    const drop = { type, ...this.rng.pick(tiles), left: ENEMY.dropWarn };
+    this.landing.push(drop);
+    return drop;
+  }
+
+  #land(dt) {
+    for (const drop of this.landing) {
+      drop.left -= dt;
+      if (drop.left > 0) continue;
+      const e = this.spawn(drop.type, drop.x, drop.y, null, true);
+      this.emit({ type: 'land', body: e, chain: null });
+    }
+    this.landing = this.landing.filter(drop => drop.left > 0);
+  }
+
+  // Spawnbots burst into Bugs, Carrierbots release Punchbots and Medibots heal.
+  #special(e, dt) {
+    const { spawns, heal } = e.stats;
+    if (isFlying(e) || e.state === 'gone') return;
+    e.clock -= dt;
+    if (e.clock > 0) return;
+    if (heal) {
+      e.clock = heal.every;
+      const near = this.list.filter(o => o !== e && !isFlying(o) && o.state !== 'gone' && o.hp < o.maxHp
+        && Math.hypot(o.x - e.x, o.y - e.y) <= e.stats.range);
+      if (!near.length) return;
+      const hurt = near.reduce((a, b) => (b.maxHp - b.hp > a.maxHp - a.hp ? b : a));
+      hurt.hp = Math.min(hurt.maxHp, hurt.hp + heal.amount);
+      this.emit({ type: 'heal', from: e, body: hurt });
+      return;
+    }
+    e.clock = spawns.every ?? Infinity;
+    for (let i = 0; i < spawns.count; i++) {
+      const turn = (i / spawns.count) * Math.PI * 2, young = this.spawn(spawns.type, e.x + Math.cos(turn) * 0.2, e.y + Math.sin(turn) * 0.2, null, true);
+      young.door = e.door;
+      this.physics.pushOut(young);
+    }
+    if (spawns.after) e.state = 'gone';
+    this.emit({ type: 'spawned', body: e, burst: Boolean(spawns.after) });
+  }
+
   step(dt) {
-    for (const e of this.list) {
+    this.#land(dt);
+    for (const e of [...this.list]) {
+      if (e.stats.spawns || e.stats.heal) this.#special(e, dt);
       e.lastX = e.x;
       e.lastY = e.y;
       if ((e.state === 'recovering' || e.state === 'stunned') && (e.timer -= dt) <= 0) {
@@ -66,7 +120,7 @@ export default class EnemySystem {
       e.goal = e.heading = null;
     }
     if (errand && Math.hypot(errand.x - e.x, errand.y - e.y) <= errand.reach) { errand.arrive(e); return; }
-    if (!errand && this.#serverGap(e) <= e.radius + ENEMY.attackGap) {
+    if (!errand && this.#inRange(e)) {
       this.#startAttack(e);
       return;
     }
@@ -113,9 +167,17 @@ export default class EnemySystem {
     e.reach = Math.max(e.radius, this.#serverGap(e)) + ENEMY.leaveGap;
   }
 
+  // Shooters stop as soon as the server is in range, once they are out of the doorway.
+  #inRange(e) {
+    const gap = this.#serverGap(e);
+    if (gap <= e.radius + ENEMY.attackGap) return true;
+    return e.stats.range > 1 && Boolean(e.stats.dmg) && gap <= e.stats.range && this.field.tile(Math.floor(e.x), Math.floor(e.y)) === '.';
+  }
+
   #attack(e, dt) {
     const done = e.lure ? e.lure.left <= 0 : this.errand(e) || this.#serverGap(e) > e.reach;
     if (done) { this.#walkOn(e); return; }         // shoved away, or called somewhere else
+    if (!e.stats.dmg) return;                      // helpers only stand there
     e.timer -= dt;
     if (e.timer > 0) return;
     e.timer += e.stats.attackEvery;
@@ -176,6 +238,7 @@ export default class EnemySystem {
         b.x += dx / gap * move; b.y += dy / gap * move;
       }
       if (!a.floats) this.physics.pushOut(a);
+      this.physics.keepInside(a);
     }
   }
 }

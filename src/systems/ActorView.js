@@ -1,6 +1,6 @@
 // Draws Punchbot and the robots from their simulation state, between simulation steps.
 import Phaser from 'phaser';
-import { SPRITE, DEPTH, COLOR, FX, TILE_PX, PUNCH } from '../data/constants.js';
+import { SPRITE, DEPTH, COLOR, FX, TILE_PX, PUNCH, ENEMY } from '../data/constants.js';
 import { isFlying } from '../core/Physics.js';
 import { toPx } from './RoomView.js';
 
@@ -15,6 +15,7 @@ export default class ActorView {
     this.views = new Map();            // enemy → its sprites
     this.spare = [];
     this.aim = scene.add.graphics().setDepth(DEPTH.aim);
+    this.falling = scene.add.graphics().setDepth(DEPTH.shadow);
     this.player = this.#make('punchbot');
   }
 
@@ -43,7 +44,8 @@ export default class ActorView {
     return v;
   }
 
-  draw(enemies, part, ms) {
+  draw(enemies, part, ms, landing = []) {
+    this.#drawLanding(landing);
     for (const e of enemies) this.#drawEnemy(e, this.#viewOf(e), part, ms);
     for (const [e, v] of this.views) if (e.state === 'gone') {
       v.sprite.setVisible(false).stop();
@@ -53,6 +55,16 @@ export default class ActorView {
     }
     this.#drawPlayer(part);
     this.#drawAim(part);
+  }
+
+  // A growing shadow where a Commando is about to land.
+  #drawLanding(landing) {
+    const g = this.falling.clear();
+    for (const { x, y, left } of landing) {
+      const p = toPx(x, y), near = 1 - left / ENEMY.dropWarn;
+      g.fillStyle(COLOR.shadow, 0.3 + near * 0.35).fillEllipse(p.x, p.y, 16 + near * 30, 9 + near * 17);
+      g.lineStyle(3, COLOR.healthDire, 0.9).strokeCircle(p.x, p.y, 34 - near * 14);
+    }
   }
 
   #place(v, p, scale, lift) {
@@ -77,6 +89,7 @@ export default class ActorView {
     } else {
       v.spin = 0;
       if (e.state === 'recovering' || e.state === 'stunned') v.sprite.stop().setFrame(0);
+      else if (e.stats.spawns?.after && e.clock < ENEMY.hatchWarn) v.sprite.stop().setFrame(e.clock < ENEMY.hatchWarn / 2 ? 8 : 7);
       else v.sprite.play(`${e.stats.sheet}_${e.state === 'attacking' ? 'attack' : 'walk'}`, true);
       v.sprite.setFlipX(e.faceLeft);
     }

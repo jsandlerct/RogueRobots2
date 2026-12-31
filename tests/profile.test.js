@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import Profile from '../src/core/Profile.js';
+import RunState from '../src/core/RunState.js';
+import Rng from '../src/core/Rng.js';
+import { emptySlots } from '../src/core/Traps.js';
+
+const json = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)));
+const tuning = json('tuning'), stats = json('stats'), { types } = json('traps');
+const memory = (kept = {}) => ({ getItem: k => kept[k] ?? null, setItem: (k, v) => { kept[k] = v; } });
+const newRun = () => new RunState(['openPlan', 'cubicles', 'hotDesks'], 15, new Rng(1));
+
+test('buying everything costs 89 tokens, as the spec says', () => {
+  assert.equal(tuning.flatMap(t => t.costs).reduce((a, b) => a + b), 89);
+});
+
+test('a cleared wave pays 1 token and the last pays 5 more', () => {
+  const profile = new Profile(tuning, memory()), run = newRun();
+  for (; run.wave < 15; run.advance()) assert.equal(profile.waveCleared(run), 1);
+  assert.equal(profile.waveCleared(run), 6);
+  assert.deepEqual([profile.tokens, run.tokens, profile.bestWave], [20, 20, 15]);
+});
+
+test('upgrades and records survive a reload', () => {
+  const storage = memory(), first = new Profile(tuning, storage), run = newRun();
+  Object.assign(first, { tokens: 20 });
+  run.bestChain = 9;
+  first.record(run);
+  assert.ok(first.buy('power') && first.buy('power'));
+  assert.equal(first.buy('power'), false);              // top level
+  assert.equal(first.buy('context'), false);            // 5 left, costs 8
+  const again = new Profile(tuning, storage);
+  assert.deepEqual([again.tokens, again.levels.power, again.bestChain], [5, 2, 9]);
+});
+
+test('broken or blocked storage starts a fresh profile instead of failing', () => {
+  const blocked = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
+  for (const storage of [null, blocked, memory({ rr2_profile: '{oops' }), memory({ rr2_profile: '{"tokens":-4,"levels":{"power":99}}' })]) {
+    const profile = new Profile(tuning, storage);
+    assert.equal(profile.tokens, 0);
+    profile.save();
+  }
+});
+
+test('every upgrade changes how a run starts', () => {
+  const profile = new Profile(tuning, memory());
+  for (const t of tuning) profile.levels[t.id] = t.costs.length;
+  const run = profile.applyTo(newRun());
+  assert.deepEqual(run.ranks, { attackPower: 2, attackSpeed: 2, moveSpeed: 2, trapCapacity: 0, trapPower: 0 });
+  assert.deepEqual([run.health, run.maxHealth, run.rerolls], [150, 150, 1]);
+  assert.equal(emptySlots(run, stats), 3);
+  assert.deepEqual(run.unlocked.sort(), Object.keys(types).filter(id => !types[id].start).sort());
+});

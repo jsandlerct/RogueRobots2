@@ -23,7 +23,7 @@ test('every stat has enough prompts, with unique ids', () => {
     assert.ok(count(id, 'clear') >= 8 && count(id, 'vague') >= 5 && count(id, 'jailbreak') >= 4, id);
   }
   assert.equal(new Set(prompts.map(p => p.id)).size, prompts.length);
-  for (const style of ['clear', 'vague', 'jailbreak', 'noPoints', 'hello']) assert.ok(replies[style].length >= 4);
+  for (const style of ['clear', 'vague', 'jailbreak', 'noPoints', 'hello', 'bonus', 'misread']) assert.ok(replies[style].length >= 4);
   for (const id of Object.keys(stats)) assert.ok(replies.stats[id].length >= 4);
   for (const line of [...Object.values(replies.stats).flat(), ...Object.values(replies).filter(Array.isArray).flat()]) {
     assert.ok(line.length <= 90, line);
@@ -46,7 +46,8 @@ test('CLEAR prompts have five short lines and an action that states the real eff
 test('sending each prompt changes exactly the ranks it lists, for 1 point', () => {
   for (const p of prompts) {
     const mid = Object.fromEntries(Object.keys(stats).map(id => [id, 2])), run = newRun(3, mid);
-    assert.ok(send(run, stats, p), p.id);
+    const { outcome, effect } = send(run, stats, p, { next: () => 0.5, pick: list => list[0] });
+    assert.deepEqual([outcome, effect], ['worked', p.effect]);
     assert.equal(run.points, 2);
     for (const id of Object.keys(stats)) assert.equal(run.ranks[id] - 2, p.effect[id] ?? 0, p.id);
     const gains = Object.values(p.effect).filter(by => by > 0), losses = Object.entries(p.effect).filter(([, by]) => by < 0);
@@ -60,7 +61,7 @@ test('nothing can be bought without points, past the top rank or by trading a ra
   const power = prompts.find(p => p.id === 'attackPower_clear_1'), jail = prompts.find(p => p.id === 'attackPower_jailbreak_1');
   const broke = newRun(0);
   assert.equal(obstacle(broke, stats, power), 'points');
-  assert.equal(send(broke, stats, power), false);
+  assert.equal(send(broke, stats, power, new Rng(1)), null);
   assert.equal(broke.ranks.attackPower, 0);
   assert.equal(obstacle(newRun(1, { attackPower: 8 }), stats, power), 'max');
   assert.equal(obstacle(newRun(1, { attackPower: 7, moveSpeed: 1 }), stats, jail), 'max');
@@ -103,7 +104,29 @@ test('clearing a wave pays 2 points, and each combat stat protects the server', 
   assert.deepEqual([run.points, run.wave], [2, 4]);
   const data = { layouts: json('layouts'), enemies: json('enemies'), stats, waves: json('waves'), traps: json('traps') };
   const hurt = plan => [1, 2, 3, 4, 5, 6, 7, 8].reduce((sum, seed) => sum
-    + autoPlay(data, seed, 'chase', plan).waves.reduce((a, w) => a + w.hurt, 0), 0);
+    + autoPlay(data, seed, 'chase', plan, false, { waves: 5 }).waves.reduce((a, w) => a + w.hurt, 0), 0);
   const plain = hurt([]);
   for (const stat of ['attackPower', 'attackSpeed', 'moveSpeed']) assert.ok(hurt(Array(8).fill(stat)) < plain * 0.75, stat);
+});
+
+test('a vague prompt works 60% of the time, doubles 20% and hits the wrong stat 20%', () => {
+  const vague = prompts.find(p => p.id === 'moveSpeed_vague_1'), rng = new Rng(8), seen = { worked: 0, bonus: 0, misread: 0 };
+  for (let i = 0; i < 4000; i++) {
+    const run = newRun(1), { outcome, effect } = send(run, stats, vague, rng);
+    seen[outcome]++;
+    assert.equal(run.points, 0);
+    const [[stat, by]] = Object.entries(effect);
+    assert.equal(run.ranks[stat], by);
+    assert.deepEqual([stat === 'moveSpeed', by], { worked: [true, 1], bonus: [true, 2], misread: [false, 1] }[outcome]);
+  }
+  for (const [outcome, share] of [['worked', 0.6], ['bonus', 0.2], ['misread', 0.2]]) assert.ok(Math.abs(seen[outcome] / 4000 - share) < 0.03, outcome);
+});
+
+test('a gamble never passes a top rank or loses the point', () => {
+  const vague = prompts.find(p => p.id === 'moveSpeed_vague_1'), rng = new Rng(8);
+  for (let i = 0; i < 500; i++) {
+    const run = newRun(1, { attackPower: 8, attackSpeed: 8, trapCapacity: 4, trapPower: 8, moveSpeed: 7 });
+    assert.equal(send(run, stats, vague, rng).outcome, 'worked');
+    assert.equal(run.ranks.moveSpeed, 8);
+  }
 });

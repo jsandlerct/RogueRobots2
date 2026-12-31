@@ -28,15 +28,17 @@ export default class StatsPanel {
     this.show();
   }
 
-  // effect previews a choice: gains turn green and losses red. Leave it out to show the present.
-  show(effect = {}) {
+  // Previews an effect: gains turn green and losses red. Leave it out to show the present. With
+  // done, the effect has already happened. With unsure, it may turn out differently.
+  show(effect = {}, { done = false, unsure = false } = {}) {
     this.points.setText(`Points: ${this.run.points}`);
     for (const { id, rank, value, change } of this.rows) {
       const stat = this.stats[id], by = effect[id] ?? 0;
       const color = by > 0 ? UP : by < 0 ? DOWN : COLOR.text;
-      rank.setText(this.run.ranks[id] + by).setColor(color);
-      value.setText(describe(stat, this.run.ranks[id] + by)).setColor(color);
-      change.setText(by ? describeChange(stat, by) : '').setColor(color);
+      const now = this.run.ranks[id] + (done ? 0 : by);
+      rank.setText(now).setColor(color);
+      value.setText(describe(stat, now)).setColor(color);
+      change.setText(by ? describeChange(stat, by) + (unsure ? ' ?' : '') : '').setColor(color);
     }
   }
 }

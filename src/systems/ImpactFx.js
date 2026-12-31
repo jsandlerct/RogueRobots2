@@ -1,5 +1,6 @@
 // Turns simulation events into hit stop, shake, sparks, debris and sound.
-import { FX, COLOR, DEPTH, TILE_PX } from '../data/constants.js';
+import Phaser from 'phaser';
+import { FX, COLOR, DEPTH, TILE_PX, SERVER_MIN, SERVER_MAX } from '../data/constants.js';
 import { toPx } from './RoomView.js';
 
 const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -48,6 +49,8 @@ export default class ImpactFx {
   onEvent(e) {
     const links = e.chain?.size ?? 1;
     if (e.type === 'punch') this.#onPunch(e);
+    if (e.type === 'heal') this.#onHeal(e);
+    if (e.type === 'spawned') { const p = toPx(e.body.x, e.body.y); this.smoke.explode(10, p.x, p.y - 10); if (e.burst) this.scraps.explode(8, p.x, p.y - 10); }
     if (e.type === 'alarm') this.audio.alarm();
     if (e.type === 'serverHit') this.#onServerHit(e);
     if (e.type === 'trap') this.audio.play('clang', 0.7, 8);
@@ -95,9 +98,26 @@ export default class ImpactFx {
   #onServerHit({ enemy, damage }) {
     const p = toPx(enemy.x, enemy.y);
     if (enemy.stats.blast) this.#blast(p, enemy.stats.blast.radius);
+    if (enemy.stats.range > 1) this.#shot(enemy, p, damage);
     this.sparks.explode(5, p.x, p.y - 10);
     this.rock(Math.min(FX.shakeMaxPx, damage));
     this.audio.play('crunch', 0.35);
+  }
+
+  // A tracer from a shooter to the nearest side of the server.
+  #shot(enemy, p, damage) {
+    const to = toPx(Phaser.Math.Clamp(enemy.x, SERVER_MIN, SERVER_MAX + 1), Phaser.Math.Clamp(enemy.y, SERVER_MIN, SERVER_MAX + 1));
+    const line = this.scene.add.line(0, 0, p.x, p.y - 18, to.x, to.y - 10, COLOR.hit).setOrigin(0).setLineWidth(1 + damage * 0.6)
+      .setDepth(DEPTH.fx).setBlendMode('ADD');
+    this.scene.tweens.add({ targets: line, alpha: 0, duration: FX.ringMs, onComplete: () => line.destroy() });
+    this.sparks.explode(4 + damage, to.x, to.y - 10);
+  }
+
+  #onHeal({ from, body }) {
+    const a = toPx(from.x, from.y), b = toPx(body.x, body.y);
+    const line = this.scene.add.line(0, 0, a.x, a.y - 18, b.x, b.y - 18, COLOR.health).setOrigin(0).setLineWidth(2).setDepth(DEPTH.fx);
+    this.scene.tweens.add({ targets: line, alpha: 0, duration: FX.ringMs * 2, onComplete: () => line.destroy() });
+    this.#pop('ring', b, COLOR.health, 0.15, 0.45, FX.ringMs * 2);
   }
 
   #blast(p, radius) {

@@ -4,6 +4,12 @@ import { SPRITE, ANIM } from '../data/constants.js';
 import { makeEffectTextures } from '../systems/effectTextures.js';
 import punchbotUrl from '../assets/punchbot.png';
 import hostileUrl from '../assets/hostile.png';
+import soldierUrl from '../assets/soldier.png';
+import zapbotUrl from '../assets/zapbot.png';
+import gunnerUrl from '../assets/gunner.png';
+import tankbotUrl from '../assets/tankbot.png';
+import spawnbotUrl from '../assets/spawnbot.png';
+import cannonbotUrl from '../assets/cannonbot.png';
 import bugUrl from '../assets/bug.png';
 import scavengerUrl from '../assets/scavenger.png';
 import boombotUrl from '../assets/boombot.png';
@@ -16,6 +22,7 @@ import explosionUrl from '../assets/explosion.mp3';
 const SHEETS = {
   punchbot: punchbotUrl, hostile: hostileUrl, bug: bugUrl,
   scavenger: scavengerUrl, boombot: boombotUrl, floatbot: floatbotUrl,
+  soldier: soldierUrl, zapbot: zapbotUrl, gunner: gunnerUrl, tankbot: tankbotUrl, spawnbot: spawnbotUrl, cannonbot: cannonbotUrl,
 };
 const ATTACK_FRAMES = [6, 7, 8, 9, 10];
 const SOUNDS = { clang: clangUrl, crunch: crunchUrl, crash: crashUrl, explosion: explosionUrl };

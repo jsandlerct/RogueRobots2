@@ -20,6 +20,12 @@
       "Pick one. The other two will be very hurt.",
       "Today’s specials, straight from the hazard kitchen."
     ],
+    "again": [
+      "Apologies for the confusion! Here are three better ones.",
+      "You’re right, those were bad. These are different.",
+      "Regenerating. I will not be learning from this.",
+      "Of course! Forget I ever said the other three."
+    ],
     "picked": [
       "Certainly! Here is a hazard in the style of a floor.",
       "Great taste! I’ve filed it under decor.",

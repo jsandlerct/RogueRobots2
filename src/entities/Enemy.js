@@ -12,7 +12,8 @@ export default class Enemy {
     this.radius = stats.radius;
     this.weight = stats.weight;
     this.armor = stats.armor;
-    this.hp = Math.ceil(stats.hp * healthScale);
+    this.hp = this.maxHp = Math.ceil(stats.hp * healthScale);
+    this.clock = stats.spawns?.after ?? stats.spawns?.every ?? stats.heal?.every ?? 0;     // until it spawns or heals
     this.floats = stats.behavior === 'float';
     this.overWalls = false;              // set by Physics while a Floatbot crosses a wall
     this.state = 'walking';

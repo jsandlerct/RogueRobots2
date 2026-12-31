@@ -3,11 +3,14 @@ import { WAVE as W } from '../data/constants.js';
 
 export const squadSize = wave => Math.min(W.squadMax, W.squadBase + Math.ceil(wave / W.wavesPerExtra));
 
+const LAST = 'juggernaut';
+
 export default class WaveDirector {
   constructor({ wave, seconds, doors, robots }, rng) {
     this.seconds = seconds;
     this.time = -W.intro;              // the clock starts at 0, after the introduction
     const list = rng.shuffle(Object.entries(robots).flatMap(([type, n]) => Array(n).fill(type)));
+    list.sort((a, b) => (a === LAST) - (b === LAST));       // the Juggernaut comes in the last squad
     const size = squadSize(wave), count = Math.ceil(list.length / size);
     this.alarms = [];
     this.queue = [];

@@ -22,6 +22,7 @@ export default class Battle {
     this.enemies = new EnemySystem(this.field, this.physics, rng, data.enemies, {
       healthScale: 1 + WAVE.healthPerWave * (run.wave - 1),
       onAttack: enemy => this.#onAttack(enemy),
+      emit: event => this.emit(event),
     });
     this.bot = new Punchbot(data.stats);
     this.bot.ranks = run.ranks;
@@ -33,7 +34,7 @@ export default class Battle {
     this.director = new WaveDirector({ ...wave, doors }, rng);
   }
 
-  get enemiesLeft() { return this.director.waiting + this.enemies.list.length; }
+  get enemiesLeft() { return this.director.waiting + this.enemies.count; }
   get cleared() { return !this.run.lost && this.enemiesLeft === 0; }
 
   step(input, dt) {

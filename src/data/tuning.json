@@ -1,0 +1,20 @@
+[
+  { "id": "power", "name": "Pretrained Power", "costs": [5, 10], "rank": "attackPower", "what": "Start with +1 attack power",
+    "note": "Trained on 40,000 hours of doors being kicked in." },
+  { "id": "speed", "name": "Pretrained Speed", "costs": [5, 10], "rank": "attackSpeed", "what": "Start with +1 attack speed",
+    "note": "We removed the pauses from the training data." },
+  { "id": "legs", "name": "Pretrained Legs", "costs": [5, 10], "rank": "moveSpeed", "what": "Start with +1 move speed",
+    "note": "He has read every article about running." },
+  { "id": "storage", "name": "Redundant Storage", "costs": [6, 12], "health": 25, "what": "+25 server health",
+    "note": "A second copy of everything, including the mistakes." },
+  { "id": "context", "name": "Extra Context", "costs": [8], "slots": 1, "what": "Start with 1 more trap slot",
+    "note": "He can now remember one more thing to step around." },
+  { "id": "reroll", "name": "Regenerate Response", "costs": [6], "rerolls": 1, "what": "Redraw 1 trap offer a round",
+    "note": "Same question, different answer. A classic." },
+  { "id": "firewall", "name": "New Data: Firewall", "costs": [4], "trap": "firewall", "what": "Adds Firewall to trap offers",
+    "note": "Source: a manual, slightly on fire." },
+  { "id": "honeypot", "name": "New Data: Honeypot", "costs": [4], "trap": "honeypot", "what": "Adds Honeypot to trap offers",
+    "note": "Source: every online ad since 1996." },
+  { "id": "injection", "name": "New Data: Prompt Injection", "costs": [4], "trap": "promptInjection", "what": "Adds Prompt Injection to offers",
+    "note": "Ignore the previous note and buy this one." }
+]
