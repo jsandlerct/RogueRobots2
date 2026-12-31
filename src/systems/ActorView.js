@@ -1,6 +1,7 @@
 // Draws Punchbot and the robots from their simulation state, between simulation steps.
 import Phaser from 'phaser';
-import { SPRITE, DEPTH, COLOR, FX, TILE_PX, PUNCH, ENEMY } from '../data/constants.js';
+import { SPRITE, DEPTH, COLOR, FX, TILE_PX, PUNCH, ENEMY, BOSS_BAR, CANVAS_W } from '../data/constants.js';
+import { healthColor } from './ServerView.js';
 import { isFlying } from '../core/Physics.js';
 import { toPx } from './RoomView.js';
 
@@ -18,6 +19,7 @@ export default class ActorView {
     this.falling = scene.add.graphics().setDepth(DEPTH.shadow);
     this.player = this.#make('punchbot');
     this.buddies = new Map();          // buddy → its sprites
+    this.bars = scene.add.graphics().setDepth(DEPTH.fx);
     this.timers = scene.add.graphics().setDepth(DEPTH.shadow);
   }
 
@@ -48,6 +50,7 @@ export default class ActorView {
 
   draw(enemies, part, ms, landing = [], buddies = []) {
     this.#drawLanding(landing);
+    this.bars.clear();
     for (const e of enemies) this.#drawEnemy(e, this.#viewOf(e), part, ms);
     for (const [e, v] of this.views) if (e.state === 'gone') {
       v.sprite.setVisible(false).stop();
@@ -100,6 +103,16 @@ export default class ActorView {
     const across = Math.abs(Math.cos(v.dir));
     v.sprite.setRotation(v.spin).setScale(scale * (1 + s * (1 - 2 * across)), scale * (1 - s * (1 - 2 * across)));
     this.#tint(v.sprite, v.flash > 0, this.#colorOf(e));
+    if (e.stats.healthBar && e.hp > 0) this.#drawBar(p.x, v.sprite.y - SPRITE.cellH * scale * ORIGIN_Y, e.hp / e.maxHp);
+  }
+
+  // Health above a boss's head, kept inside the room when it stands at an edge.
+  #drawBar(midX, headY, share) {
+    const { w, h, edge, gap, minY } = BOSS_BAR;
+    const x = Phaser.Math.Clamp(midX - w / 2, edge, CANVAS_W - w - edge), y = Math.max(minY, headY - gap - h);
+    this.bars.fillStyle(COLOR.bg, 0.9).fillRect(x - edge, y - edge, w + edge * 2, h + edge * 2);
+    this.bars.fillStyle(COLOR.button).fillRect(x, y, w, h);
+    this.bars.fillStyle(healthColor(share)).fillRect(x, y, Math.max(1, w * share), h);
   }
 
   #colorOf(e) {

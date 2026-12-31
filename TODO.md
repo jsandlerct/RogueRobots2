@@ -12,6 +12,7 @@ Version 1.1 (released 2026-12-31). Changing `package.json` on `main` deploys, so
 
 - Volume sliders, and the first game's attack sounds (`attackSound` in `enemies.json`).
 - More health for the seven robots that arrive from wave 9 on. Simulated full runs, 20 of each: won 8 to 11 without permanent upgrades, 17 to 20 with six of them. The Juggernaut then went to 400 (Jeff: "a lot more"), which left those win rates the same and makes its fight 4 to 13 seconds longer.
+- Version 1.2 (released 2026-12-31): a health bar above the Juggernaut (`healthBar` in `enemies.json`).
 - Test builds show their own label: `VITE_LABEL="v1.1 test" npm run build`.
 
 Notes from sprint 7:

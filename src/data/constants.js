@@ -110,6 +110,7 @@ export const COLOR = {
   shadow: 0x000000, scorch: 0x0a0c12,
 };
 
+export const BOSS_BAR = { w: 130, h: 14, edge: 3, gap: -20, minY: ROOM_Y + 6 };
 export const DEPTH = { floor: 0, decal: 1, shadow: 2, trap: 1.8, aim: 3, actors: 10, fx: 2000, hud: 3000, stick: 3100, overlay: 3200 };
 
 // ── Impact effects ────────────────────────────────────────────────────────────

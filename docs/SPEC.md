@@ -360,7 +360,7 @@ Enemies arrive in squads through one door at a time, not in a steady trickle. In
 - Robots in a squad enter 0.3 s apart. Squads are spread evenly over the first 90% of the wave’s time.
 - Each squad picks a random open door. That door flashes and sounds an alarm 1.5 s before.
 - Wave 1 uses the north door, wave 2 uses north and east, and all four open from wave 3.
-- Shuffle the wave’s robots, then cut the list into squads. The Juggernaut always arrives in the last squad.
+- Shuffle the wave’s robots, then cut the list into squads. The Juggernaut always arrives in the last squad. A health bar floats above it, the only robot that has one.
 
 | Wave | AI | Seconds | Robots | Total |
 | --- | --- | --- | --- | --- |
