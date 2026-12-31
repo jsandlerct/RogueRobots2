@@ -109,7 +109,7 @@ test('clearing a wave pays 2 points, and each combat stat protects the server', 
   for (const stat of ['attackPower', 'attackSpeed', 'moveSpeed']) assert.ok(hurt(Array(8).fill(stat)) < plain * 0.75, stat);
 });
 
-test('a vague prompt works 60% of the time, doubles 20% and hits the wrong stat 20%', () => {
+test('a vague prompt works 70% of the time, doubles 10% and hits the wrong stat 20%', () => {
   const vague = prompts.find(p => p.id === 'moveSpeed_vague_1'), rng = new Rng(8), seen = { worked: 0, bonus: 0, misread: 0 };
   for (let i = 0; i < 4000; i++) {
     const run = newRun(1), { outcome, effect } = send(run, stats, vague, rng);
@@ -119,7 +119,7 @@ test('a vague prompt works 60% of the time, doubles 20% and hits the wrong stat 
     assert.equal(run.ranks[stat], by);
     assert.deepEqual([stat === 'moveSpeed', by], { worked: [true, 1], bonus: [true, 2], misread: [false, 1] }[outcome]);
   }
-  for (const [outcome, share] of [['worked', 0.6], ['bonus', 0.2], ['misread', 0.2]]) assert.ok(Math.abs(seen[outcome] / 4000 - share) < 0.03, outcome);
+  for (const [outcome, share] of [['worked', 0.7], ['bonus', 0.1], ['misread', 0.2]]) assert.ok(Math.abs(seen[outcome] / 4000 - share) < 0.03, outcome);
 });
 
 test('a gamble never passes a top rank or loses the point', () => {

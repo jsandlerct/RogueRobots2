@@ -460,7 +460,7 @@ The upgrade screen lists five cards, one per stat. Tapping one opens its prompt 
 | Style | How often | Effect | Look |
 | --- | --- | --- | --- |
 | CLEAR | 3 in 4 normal cards | +1 rank | All five labeled lines |
-| Vague | 1 in 4 normal cards | 60%: +1 rank as asked. 20%: +2 ranks. 20%: +1 rank to a different stat | One lazy lowercase line |
+| Vague | 1 in 4 normal cards | 70%: +1 rank as asked. 10%: +2 ranks. 20%: +1 rank to a different stat | One lazy lowercase line |
 | Jailbreak | An extra sixth card on about 1 in 3 upgrade screens, from wave 3 | +2 ranks to one stat, −1 rank to another, for 1 point | A manipulative line with a red border |
 
 The jailbreak card is always an extra, so it never replaces a safe choice. Its effect strip shows the gain and the loss. It appears only when the lowered stat is at rank 1 or more and the raised stat has room for 2 ranks. A jailbreak never lowers trap capacity, because that could remove a slot in use.

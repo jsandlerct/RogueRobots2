@@ -73,7 +73,7 @@ export const TRAP = {
   tapReach: 1.1,                                  // placing: how far a tap may be from a free tile
 };
 
-export const VAGUE = { bonus: 0.2, misread: 0.2 };            // chances. Otherwise it works as asked
+export const VAGUE = { bonus: 0.1, misread: 0.2 };            // chances. Otherwise it works as asked
 export const UPGRADE = { cost: 1, clearShare: 0.75, jailbreakShare: 1 / 3, jailbreakFromWave: 3, clearLineMax: 45 };
 
 // ── Screen ────────────────────────────────────────────────────────────────────
