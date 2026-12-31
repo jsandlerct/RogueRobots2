@@ -7,7 +7,7 @@ import stats from '../data/stats.json';
 import waves from '../data/waves.json';
 import traps from '../data/traps.json';
 import FlowField from '../core/FlowField.js';
-import { canPlace, isPlaced, nearestPlace, trapAction, trapEffect } from '../core/Traps.js';
+import { canPlace, crossTiles, isPlaced, nearestPlace, trapAction, trapEffect } from '../core/Traps.js';
 import { runSave } from '../systems/profile.js';
 import RoomView, { toPx } from '../systems/RoomView.js';
 import ServerView from '../systems/ServerView.js';
@@ -113,6 +113,13 @@ export default class PlacementScene extends Phaser.Scene {
       const p = toPx(chosen.x + 0.5, chosen.y + 0.5);
       this.range.fillStyle(Number(effect.color), 0.12).fillCircle(p.x, p.y, effect.radius * T);
       this.range.lineStyle(2, Number(effect.color), 0.6).strokeCircle(p.x, p.y, effect.radius * T);
+    }
+    if (chosen && isPlaced(chosen) && effect.length) {
+      this.range.fillStyle(Number(effect.color), 0.3);
+      for (const t of crossTiles(this.field, chosen.x, chosen.y, effect.length)) {
+        const p = toPx(t.x, t.y);
+        this.range.fillRect(p.x + 2, p.y + 2, T - 4, T - 4);
+      }
     }
     const left = owned.filter(t => !isPlaced(t)).length;
     this.start.setText(left ? `Start wave ${wave} (${left} not placed)` : `Start wave ${wave}`);

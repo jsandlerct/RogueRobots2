@@ -6,7 +6,7 @@ import RunState from '../src/core/RunState.js';
 import Fresh from '../src/core/Fresh.js';
 import Rng from '../src/core/Rng.js';
 import Battle from '../src/systems/Battle.js';
-import { canPlace, describeTrap, drawOffer, emptySlots, fillLine, nearestPlace, trapEffect } from '../src/core/Traps.js';
+import { canPlace, crossTiles, describeTrap, drawOffer, emptySlots, fillLine, nearestPlace, trapEffect } from '../src/core/Traps.js';
 import { STEP, UPGRADE } from '../src/data/constants.js';
 import { autoPlay } from './autoplay.js';
 
@@ -142,13 +142,21 @@ test('Kernel Panic: stuns for 2.5 s, or 10.5 s at full trap power', () => {
   }
 });
 
-test('Firewall: burns whoever stands in its 3 tiles for 3 damage a second', () => {
+test('Firewall: burns whoever stands in its cross for 3 damage a second', () => {
   const t = setup('firewall'), bug = t.add('bug', 5.5, 5.5, TOUGH);
   t.go(STEP * 2);
-  assert.equal(t.battle.traps.zones[0].tiles.length, 3);
+  const spots = t.battle.traps.zones[0].tiles.map(p => `${p.x},${p.y}`).sort();
+  assert.deepEqual(spots, ['4,5', '5,4', '5,5', '5,6', '6,5']);
   t.battle.enemies.stun(bug, 9);
   t.go(4);
   assert.ok(bug.hp <= 492 && bug.hp >= 491, `${bug.hp}`);
+});
+
+test('Firewall: the cross grows with trap power and stops at walls and the server', () => {
+  assert.deepEqual([0, 3, 4, 8].map(rank => trapEffect(types.firewall, stats, rank).length), [3, 3, 5, 5]);
+  const field = new FlowField(['#####', '#...#', '#.#.#', '#...#', '#####']);
+  assert.deepEqual(crossTiles(field, 1, 1, 5).map(p => `${p.x},${p.y}`).sort(), ['1,1', '1,2', '1,3', '2,1', '3,1']);
+  assert.deepEqual(crossTiles(field, 2, 1, 5).map(p => `${p.x},${p.y}`).sort(), ['1,1', '2,1', '3,1']);
 });
 
 test('Honeypot: robots within 4 tiles leave the server alone until it runs out', () => {

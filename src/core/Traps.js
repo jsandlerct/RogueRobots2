@@ -1,5 +1,6 @@
 // Trap slots, offers, placement rules and what trap power does. A trap is
 // { type, x, y, carrier }: x and y are its tile, or null while it is not on the floor.
+import { DIRS } from './FlowField.js';
 import { reachValue, statValue } from './Stats.js';
 import { TRAP } from '../data/constants.js';
 
@@ -15,6 +16,7 @@ export function trapEffect(type, stats, rank) {
   for (const key of ['damage', 'shove']) if (type[key]) out[key] = Math.round(type[key] * power);
   for (const key of ['duration', 'burn']) if (type[key]) out[key] = type[key] * power;
   if (type.radius) out.radius = type.radius * reachValue(stats.trapPower, rank);
+  if (type.length) out.length = 1 + 2 * Math.round((type.length - 1) / 2 * reachValue(stats.trapPower, rank));
   if (type.speed) out.speed = type.speed + type.speedPerRank * rank;
   return out;
 }
@@ -22,7 +24,7 @@ export function trapEffect(type, stats, rank) {
 export function describeTrap(e) {
   return [
     e.damage && `${e.damage} damage`,
-    e.burn && `${tidy(e.burn)} damage a second, ${e.length} tiles wide`,
+    e.burn && `${tidy(e.burn)} damage a second, ${e.length}x${e.length} cross`,
     e.shove && `${e.shove} damage per shove`,
     e.slow && `${e.slow * 100}% speed`,
     e.speed && `launch speed ${e.speed}`,
@@ -40,6 +42,15 @@ export const trapAction = (prompts, id, effect) => fillLine(prompts.find(p => p.
 export function drawOffer({ types, prompts }, rng, fresh, unlocked = []) {
   const usable = Object.keys(types).filter(id => types[id].start || unlocked.includes(id));
   return rng.shuffle(usable).slice(0, TRAP.offers).map(id => fresh.pick(prompts.filter(p => p.trap === id), rng));
+}
+
+// The floor a Firewall burns: a cross through its tile, stopped by walls and the server.
+export function crossTiles(field, x, y, length) {
+  const tiles = [{ x, y }];
+  for (const d of DIRS) for (let i = 1; i <= (length - 1) / 2 && field.isFloor(x + d.x * i, y + d.y * i); i++) {
+    tiles.push({ x: x + d.x * i, y: y + d.y * i });
+  }
+  return tiles;
 }
 
 export function canPlace(field, traps, x, y) {

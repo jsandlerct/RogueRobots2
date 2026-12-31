@@ -1,5 +1,5 @@
 // Traps during a wave: firing, lasting zones, and Scavengers that carry traps away.
-import { trapEffect, isPlaced, nearestPlace } from '../core/Traps.js';
+import { crossTiles, trapEffect, isPlaced, nearestPlace } from '../core/Traps.js';
 import { isFlying } from '../core/Physics.js';
 import { TRAP } from '../data/constants.js';
 
@@ -83,15 +83,8 @@ export default class TrapSystem {
     };
   }
 
-  // The fire stands across the way the robot was going.
-  firewall(at, effect, robot) {
-    const across = robot.heading?.x ? { x: 0, y: 1 } : { x: 1, y: 0 }, half = (effect.length - 1) / 2;
-    const tiles = [];
-    for (let i = -half; i <= half; i++) {
-      const x = Math.floor(at.x) + across.x * i, y = Math.floor(at.y) + across.y * i;
-      if (this.field.isFloor(x, y)) tiles.push({ x, y });
-    }
-    this.#addZone('firewall', at, effect).tiles = tiles;
+  firewall(at, effect) {
+    this.#addZone('firewall', at, effect).tiles = crossTiles(this.field, Math.floor(at.x), Math.floor(at.y), effect.length);
   }
 
   #addZone(type, at, effect) {

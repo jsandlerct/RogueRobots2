@@ -408,7 +408,7 @@ Traps cannot go on door tiles. They can go next to the server. Punchbot does not
 | Ctrl+Z | Start | Launches the robot back toward its door at speed 14 | A free punch that starts a chain |
 | Context Window | Start | Pulls robots within 2.5 tiles into a tight clump for 2 s | Sets up one huge punch |
 | Kernel Panic | Start | Stuns robots within 2.5 tiles for 2.5 s | Holds a squad until you arrive |
-| Firewall | Permanent upgrade | Burns a 3-tile line for 3 s, 3 damage per second | Holds one route |
+| Firewall | Permanent upgrade | Burns a cross, 3 tiles long both north-south and east-west, for 3 s, 3 damage per second. Walls stop it, and 4 ranks of trap power make it 5 tiles long | Holds a route or a crossing |
 | Honeypot | Permanent upgrade | Robots within 4 tiles attack it instead of the server for 4 s | Protects a weak server, distracts Scavengers |
 | Prompt Injection | Permanent upgrade | The robot turns and walks back out, shoving others for 1 damage each. “Ignore all previous instructions and leave.” | Breaks up a squad |
 | Hallucination | Permanent upgrade | Robots within 3 tiles attack each other instead of the server for 5 s. “That one is the server! Get it!” | Turns a squad on itself |
