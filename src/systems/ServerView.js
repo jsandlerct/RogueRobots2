@@ -2,7 +2,7 @@
 import { TILE_PX as T, COLOR, DEPTH, FX, SERVER_MIN, SERVER_MAX } from '../data/constants.js';
 import { toPx } from './RoomView.js';
 
-const RACK_LIFT = 30;
+const RACK_LIFT = 10;                  // low, so that the row of tiles behind it stays in view
 const BLINK_MS = 140;
 
 export const healthColor = share => (share > 0.5 ? COLOR.health : share > 0.25 ? COLOR.healthLow : COLOR.healthDire);
@@ -47,9 +47,9 @@ export default class ServerView {
   #rack(g, a, size) {
     g.fillStyle(COLOR.shadow, 0.35).fillRect(a.x - 4, a.y + 6, size + 8, size);
     g.fillStyle(COLOR.rack).fillRect(a.x + 2, a.y - RACK_LIFT, size - 4, size + RACK_LIFT - 2);
-    g.lineStyle(2, COLOR.rackEdge, 0.9).strokeRect(a.x + 2, a.y - RACK_LIFT, size - 4, size - 28);
-    g.lineStyle(2, COLOR.rackEdge, 0.5).strokeRect(a.x + 2, a.y + size - RACK_LIFT - 28, size - 4, 56);
-    g.fillStyle(COLOR.rackEdge, 0.12).fillRect(a.x + 14, a.y - RACK_LIFT + 12, size - 28, size - 52);
+    g.lineStyle(2, COLOR.rackEdge, 0.9).strokeRect(a.x + 2, a.y - RACK_LIFT, size - 4, size - 48);
+    g.lineStyle(2, COLOR.rackEdge, 0.5).strokeRect(a.x + 2, a.y + size - 58, size - 4, 56);
+    g.fillStyle(COLOR.rackEdge, 0.12).fillRect(a.x + 14, a.y - RACK_LIFT + 12, size - 28, size - 72);
     g.fillStyle(COLOR.rackEdge, 0.35);
     for (let i = 0; i < 5; i++) g.fillRect(a.x + 26, a.y - RACK_LIFT + 22 + i * 10, size - 52, 3);
   }

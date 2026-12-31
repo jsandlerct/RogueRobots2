@@ -38,7 +38,7 @@ export default class PlacementScene extends Phaser.Scene {
     label(this, PAD, 34, 'Tap a trap, then a tile. Tap a placed trap to pick it up.', MIN_TEXT);
     this.info = label(this, PAD, PANEL_Y + 86, '', MIN_TEXT).setAlign('left').setWordWrapWidth(CANVAS_W - PAD * 2);
     this.start = new Button(this, PAD, 960 - BUTTON_H - 8, CANVAS_W - PAD * 2, BUTTON_H, '', () => this.begin());
-    this.cursor = this.add.rectangle(0, 0, T - 2, T - 2).setDepth(DEPTH.aim).setVisible(false);
+    this.cursor = this.add.rectangle(0, 0, T - 2, T - 2).setDepth(DEPTH.fx).setVisible(false);
     this.input.on('pointerdown', p => this.#tapRoom(p)).on('pointermove', p => this.#hover(p));
     this.input.keyboard.on('keydown-ENTER', e => { if (!e.repeat) this.begin(); });
     this.#refresh();
