@@ -1,12 +1,11 @@
 // Punches, flight, collisions and damage. Bodies are circles: { x, y, vx, vy, radius, weight,
 // hp, armor, state }. This is the only code that moves a flying robot or a wreck.
+import { launchValue } from './Stats.js';
 import { PHYSICS as P, COLS, ROWS } from '../data/constants.js';
 
 export const isFlying = b => b.state === 'flying' || b.state === 'wreck';
 
-export function launchSpeed(stats, rank, weight) {
-  return (stats.launchBase + stats.launchPerRank * rank) / Math.sqrt(weight);
-}
+export const launchSpeed = (stat, rank, weight) => launchValue(stat, rank) / Math.sqrt(weight);
 
 export default class Physics {
   // onEvent receives { type: 'launch'|'hit'|'wall'|'kill'|'land'|'explode'|'eject', ... }

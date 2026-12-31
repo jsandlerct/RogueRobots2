@@ -39,7 +39,9 @@ function chase({ bot, enemies, field }) {
   return { x: x / size, y: y / size };
 }
 
-export function autoPlay(data, seed, mode) {
+// plan lists the stats to buy, in order, at 1 point each.
+export function autoPlay(data, seed, mode, plan = []) {
+  const buys = [...plan];
   const rng = new Rng(seed), run = new RunState(Object.keys(data.layouts), data.waves.length, rng), waves = [];
   for (;;) {
     const battle = new Battle(run, data, rng), before = run.health;
@@ -51,7 +53,7 @@ export function autoPlay(data, seed, mode) {
     waves.push({ hurt: before - run.health, time, chain: battle.bestChain, kills: battle.kills });
     if (run.lost || time >= LIMIT) return { won: false, stalled: time >= LIMIT, waves, run };
     if (run.isLastWave) return { won: true, waves, run };
-    run.repair();
-    run.wave++;
+    run.advance();
+    for (; run.points > 0 && buys.length; run.points--) run.ranks[buys.shift()]++;
   }
 }

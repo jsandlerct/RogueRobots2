@@ -3,10 +3,15 @@
 - [x] Sprint 1, Room: six layouts, keyboard and touch movement, Bugs walking from all doors
 - [x] Sprint 2, Punch: Jeff played it and said it is fun
 - [x] Sprint 3, Waves: server health, wave director, waves 1 to 5, win, lose and restart
-- [ ] Sprint 4, Prompts: stats, skill points, chat screen, upgrade prompts, results
+- [x] Sprint 4, Prompts: stats, skill points, chat screen, upgrade prompts, results
 - [ ] Sprint 5, Traps: slots, 1-of-3 offers, placement, 8 traps, Scavenger theft
 - [ ] Sprint 6, Full run: remaining enemies, waves 6 to 15, tokens and Fine-Tuning
 - [ ] Sprint 7, Story and polish
+
+Notes from sprint 4:
+
+- Trap capacity and trap power can't be bought yet, because they would do nothing. Sprint 5: remove their `locked` text in `stats.json`.
+- The automatic player clears waves 1 to 5 easily with upgrades. Retune once waves 6 to 15 exist.
 
 Notes from sprint 3:
 

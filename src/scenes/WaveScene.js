@@ -1,6 +1,6 @@
 // One wave on screen: connects the battle to the drawing, sound, controls and menus.
 import Phaser from 'phaser';
-import { STEP, MAX_FRAME_MS, COLOR, FX, SERVER_MIN, SERVER_MAX } from '../data/constants.js';
+import { STEP, MAX_FRAME_MS, COLOR, FX, RUN, SERVER_MIN, SERVER_MAX } from '../data/constants.js';
 import layouts from '../data/layouts.json';
 import enemies from '../data/enemies.json';
 import stats from '../data/stats.json';
@@ -110,12 +110,15 @@ export default class WaveScene extends Phaser.Scene {
         `Server health: ${run.health}`],
       buttons: [{ text: 'Play again', main: true, onTap: () => this.scene.restart({}) }],
     };
-    const before = run.health, repaired = run.repair();
+    const before = run.health, title = `WAVE ${run.wave} CLEARED`, repaired = run.advance();
+    const next = story[waves[run.wave - 1].ai].name;
     return {
-      title: `WAVE ${run.wave} CLEARED`,
+      title,
       lines: [`Robots destroyed: ${battle.kills}`, `Longest chain: ${battle.bestChain}`,
-        `Server health: ${before}${repaired ? ` + ${repaired} repaired` : ''}`],
-      buttons: [{ text: 'Next wave', main: true, onTap: () => { run.wave++; this.scene.restart({ run }); } }],
+        `Server health: ${before}${repaired ? ` + ${repaired} repaired` : ''}`,
+        `Skill points: +${RUN.pointsPerWave}`],
+      note: `${story.partner.name}: “${story.partner.nextWave.replace('{wave}', run.wave).replace('{ai}', next)}”`,
+      buttons: [{ text: 'Upgrade Punchbot', main: true, onTap: () => this.scene.start('PromptScene', { run }) }],
     };
   }
 

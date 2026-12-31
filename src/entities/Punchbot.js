@@ -1,4 +1,5 @@
 // The player's simulation state: position, movement and stat ranks.
+import { statValue } from '../core/Stats.js';
 import { PLAYER } from '../data/constants.js';
 
 export default class Punchbot {
@@ -17,11 +18,7 @@ export default class Punchbot {
     this.target = null;
   }
 
-  value(stat) { return this.stats[stat].base + this.stats[stat].perRank * this.ranks[stat]; }
-
-  changeRank(stat, by) {
-    this.ranks[stat] = Math.max(0, Math.min(this.stats[stat].maxRank, this.ranks[stat] + by));
-  }
+  value(stat) { return statValue(this.stats[stat], this.ranks[stat]); }
 
   // input is a vector no longer than 1
   step(input, physics, dt) {

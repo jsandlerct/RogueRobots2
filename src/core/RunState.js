@@ -8,9 +8,10 @@ export default class RunState {
     this.wave = 1;
     this.maxHealth = RUN.serverHealth;
     this.health = this.maxHealth;
+    this.points = 0;
     this.kills = 0;
     this.bestChain = 0;
-    this.ranks = { moveSpeed: 0, attackSpeed: 0, attackPower: 0 };
+    this.ranks = { attackPower: 0, attackSpeed: 0, moveSpeed: 0, trapCapacity: 0, trapPower: 0 };
   }
 
   get layout() { return this.layouts[Math.floor((this.wave - 1) / RUN.layoutEvery)]; }
@@ -18,6 +19,14 @@ export default class RunState {
   get isLastWave() { return this.wave === this.lastWave; }
 
   hurtServer(damage) { this.health = Math.max(0, this.health - damage); }
+
+  // After a cleared wave: repairs, pays skill points and moves on to the next wave.
+  advance() {
+    const repaired = this.repair();
+    this.points += RUN.pointsPerWave;
+    this.wave++;
+    return repaired;
+  }
 
   // Returns how much health the repair gave back.
   repair() {

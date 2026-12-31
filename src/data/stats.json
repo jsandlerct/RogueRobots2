@@ -1,6 +1,10 @@
 {
-  "moveSpeed":   { "name": "Move speed",   "base": 4.0, "perRank": 0.35, "maxRank": 8 },
-  "attackSpeed": { "name": "Attack speed", "base": 1.5, "perRank": 0.25, "maxRank": 8 },
-  "attackPower": { "name": "Attack power", "base": 2,   "perRank": 1,    "maxRank": 8,
-                   "launchBase": 8, "launchPerRank": 1.2 }
+  "attackPower":  { "name": "Attack power",  "base": 2,   "perRank": 1,    "maxRank": 8, "unit": "dmg", "digits": 0,
+                    "launchBase": 8, "launchPerRank": 1.2 },
+  "attackSpeed":  { "name": "Attack speed",  "base": 1.5, "perRank": 0.25, "maxRank": 8, "unit": "punches/s", "digits": 2 },
+  "moveSpeed":    { "name": "Move speed",    "base": 4,   "perRank": 0.35, "maxRank": 8, "unit": "tiles/s", "digits": 2 },
+  "trapCapacity": { "name": "Trap capacity", "base": 2,   "perRank": 1,    "maxRank": 4, "unit": "slots", "digits": 0,
+                    "locked": "Arrives with the traps" },
+  "trapPower":    { "name": "Trap power",    "base": 1,   "perRank": 0.25, "maxRank": 8, "prefix": "x", "unit": "", "digits": 2,
+                    "locked": "Arrives with the traps" }
 }

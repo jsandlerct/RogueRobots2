@@ -59,7 +59,9 @@ export const WAVE = {
   healthPerWave: 0.04,
 };
 
-export const RUN = { serverHealth: 100, repair: 25, layoutEvery: 5 };
+export const RUN = { serverHealth: 100, repair: 25, layoutEvery: 5, pointsPerWave: 2 };
+
+export const UPGRADE = { cost: 1, clearShare: 0.75, jailbreakShare: 1 / 3, jailbreakFromWave: 3, clearLineMax: 45 };
 
 // ── Screen ────────────────────────────────────────────────────────────────────
 export const TILE_PX = 40;
@@ -117,4 +119,5 @@ export const CHAIN_RATINGS = [
 ];
 
 export const STICK = { deadPx: 8, fullPx: 56 };
+export const CHAT = { typeMs: 600 };
 export const SAVE_KEY = 'rr2_settings';

@@ -1,15 +1,16 @@
 // A panel over the room: wave results, winning, losing and pause.
-import { COLOR, CANVAS_W, CANVAS_H, ROOM_Y, DEPTH } from '../data/constants.js';
+import { COLOR, CANVAS_W, CANVAS_H, ROOM_Y, DEPTH, MIN_TEXT } from '../data/constants.js';
 import Button, { label } from './Button.js';
 
-const W = 560, MID_Y = ROOM_Y + 340, BUTTON_H = 76, GAP = 14, LINE_H = 40;
+const W = 560, MID_Y = ROOM_Y + 340, BUTTON_H = 76, GAP = 14, LINE_H = 40, NOTE_H = 84;
 const TAP_GUARD_MS = 350;              // ignore taps and keys left over from the fight
 
 export default class Overlay {
   // buttons: [{ text, onTap(button), main }]. Enter or Space presses the main one.
-  constructor(scene, { title, color = COLOR.accent, lines = [], buttons }) {
+  constructor(scene, { title, color = COLOR.accent, lines = [], note, buttons }) {
     this.scene = scene;
-    const h = 130 + lines.length * LINE_H + buttons.length * (BUTTON_H + GAP) + 10;
+    const textH = lines.length * LINE_H + (note ? NOTE_H : 0);
+    const h = 130 + textH + buttons.length * (BUTTON_H + GAP) + 10;
     const top = MID_Y - h / 2;
     const shade = scene.add.rectangle(CANVAS_W / 2, CANVAS_H / 2, CANVAS_W, CANVAS_H, COLOR.scrim, 0.6).setInteractive();
     const box = scene.add.rectangle(CANVAS_W / 2, MID_Y, W, h, COLOR.bg, 0.96).setStrokeStyle(3, COLOR.buttonEdge);
@@ -17,9 +18,13 @@ export default class Overlay {
     lines.forEach((text, i) => {
       this.parts.push(label(scene, CANVAS_W / 2, top + 120 + i * LINE_H, text, 26).setOrigin(0.5));
     });
+    if (note) {
+      this.parts.push(label(scene, CANVAS_W / 2, top + 110 + textH - NOTE_H / 2, note, MIN_TEXT, COLOR.dim)
+        .setOrigin(0.5).setWordWrapWidth(W - 50));
+    }
     const readyAt = performance.now() + TAP_GUARD_MS;
     buttons.forEach(({ text, onTap, main }, i) => {
-      const y = top + 120 + lines.length * LINE_H + i * (BUTTON_H + GAP);
+      const y = top + 120 + textH + i * (BUTTON_H + GAP);
       const tap = b => { if (performance.now() > readyAt) onTap(b); };
       const button = new Button(scene, CANVAS_W / 2 - 190, y, 380, BUTTON_H, text, tap);
       this.parts.push(button.box, button.text);

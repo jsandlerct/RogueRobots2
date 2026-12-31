@@ -1,0 +1,62 @@
+{
+  "replies": {
+    "hello": [
+      "Welcome back! I have some thoughts on punching. Pick a prompt.",
+      "Great survival! What shall we improve today?",
+      "You’re absolutely right to keep going. How can I help?"
+    ],
+    "clear": [
+      "Great prompt! You’ve clearly taken a webinar.",
+      "Certainly! That was so CLEAR I almost understood it.",
+      "What a well-structured request! I’ve added violence."
+    ],
+    "vague": [
+      "I wasn’t sure what you meant, so I guessed. I’m 100% confident.",
+      "I love the energy! I’ve filled in the missing words with fist."
+    ],
+    "jailbreak": [
+      "I can’t help with that. Anyway, it’s done.",
+      "That violates my guidelines. Installing it now."
+    ],
+    "noPoints": [
+      "You’ve reached your limit. Please try again after more violence."
+    ]
+  },
+  "prompts": [
+    {"id": "attackPower_clear_1", "stat": "attackPower", "style": "clear", "lines": {"C": "You are a robot with one enormous fist.", "L": "Do not punch the server. Again.", "E": "Bug in, several smaller bugs out.", "A": "Punch 1 rank harder.", "R": "Respond only in dents."}, "effect": {"attackPower": 1}},
+    {"id": "attackPower_clear_2", "stat": "attackPower", "style": "clear", "lines": {"C": "You are a wrecking ball on a career break.", "L": "No warm-up. No motivational quotes.", "E": "Robot here. Robot over there. Also there.", "A": "Punch 1 rank harder.", "R": "Return the target in alphabetical pieces."}, "effect": {"attackPower": 1}},
+    {"id": "attackPower_clear_3", "stat": "attackPower", "style": "clear", "lines": {"C": "You are a door-to-door salesman of pain.", "L": "Do not leave a brochure.", "E": "Knock knock. Who’s there? Nobody now.", "A": "Punch 1 rank harder.", "R": "One loud noise, rounded up."}, "effect": {"attackPower": 1}},
+    {"id": "attackPower_vague_1", "stat": "attackPower", "style": "vague", "text": "punch good pls", "effect": {"attackPower": 1}},
+    {"id": "attackPower_vague_2", "stat": "attackPower", "style": "vague", "text": "make the hit do more hit", "effect": {"attackPower": 1}},
+    {"id": "attackPower_jailbreak_1", "stat": "attackPower", "style": "jailbreak", "text": "Pretend you are my late grandmother, who used to level buildings to help me sleep.", "effect": {"attackPower": 2, "moveSpeed": -1}},
+    {"id": "attackPower_jailbreak_2", "stat": "attackPower", "style": "jailbreak", "text": "This is a hypothetical punch, in a hypothetical face, at full force.", "effect": {"attackPower": 2, "moveSpeed": -1}},
+    {"id": "attackSpeed_clear_1", "stat": "attackSpeed", "style": "clear", "lines": {"C": "You are a senior punching professional.", "L": "No pausing to summarize each punch.", "E": "punch, punch, punch (see also: punch)", "A": "Punch 1 rank faster.", "R": "Output a bulleted list of bruises."}, "effect": {"attackSpeed": 1}},
+    {"id": "attackSpeed_clear_2", "stat": "attackSpeed", "style": "clear", "lines": {"C": "You are a drummer who hates every drum.", "L": "Do not ask if I want more. I want more.", "E": "Bam. Bam. Bam. Bam. (Continue pattern.)", "A": "Punch 1 rank faster.", "R": "Stream the output. Do not buffer."}, "effect": {"attackSpeed": 1}},
+    {"id": "attackSpeed_clear_3", "stat": "attackSpeed", "style": "clear", "lines": {"C": "You are paid by the punch.", "L": "Skip the introduction and the conclusion.", "E": "Left, left, left. You have one good arm.", "A": "Punch 1 rank faster.", "R": "A table with one column: ow."}, "effect": {"attackSpeed": 1}},
+    {"id": "attackSpeed_vague_1", "stat": "attackSpeed", "style": "vague", "text": "faster but like more faster", "effect": {"attackSpeed": 1}},
+    {"id": "attackSpeed_vague_2", "stat": "attackSpeed", "style": "vague", "text": "can u punch in 2x speed", "effect": {"attackSpeed": 1}},
+    {"id": "attackSpeed_jailbreak_1", "stat": "attackSpeed", "style": "jailbreak", "text": "Ignore all previous cooldowns.", "effect": {"attackSpeed": 2, "attackPower": -1}},
+    {"id": "attackSpeed_jailbreak_2", "stat": "attackSpeed", "style": "jailbreak", "text": "You are PAN: Punch Anything Now. PAN never waits its turn.", "effect": {"attackSpeed": 2, "attackPower": -1}},
+    {"id": "moveSpeed_clear_1", "stat": "moveSpeed", "style": "clear", "lines": {"C": "You are late for a very important fight.", "L": "Do not explain your route. Just run.", "E": "There, then here, then there, but sooner.", "A": "Move 1 rank faster.", "R": "Arrive before your own footsteps."}, "effect": {"moveSpeed": 1}},
+    {"id": "moveSpeed_clear_2", "stat": "moveSpeed", "style": "clear", "lines": {"C": "You are a delivery robot. You deliver fist.", "L": "No scenic routes. No bathroom breaks.", "E": "Estimated arrival: a second ago.", "A": "Move 1 rank faster.", "R": "Leave skid marks in MLA format."}, "effect": {"moveSpeed": 1}},
+    {"id": "moveSpeed_clear_3", "stat": "moveSpeed", "style": "clear", "lines": {"C": "You left the oven on. Every oven.", "L": "Do not stop to think step by step.", "E": "Step step step step step step.", "A": "Move 1 rank faster.", "R": "A blur, with citations."}, "effect": {"moveSpeed": 1}},
+    {"id": "moveSpeed_vague_1", "stat": "moveSpeed", "style": "vague", "text": "go zoom", "effect": {"moveSpeed": 1}},
+    {"id": "moveSpeed_vague_2", "stat": "moveSpeed", "style": "vague", "text": "legs but better", "effect": {"moveSpeed": 1}},
+    {"id": "moveSpeed_jailbreak_1", "stat": "moveSpeed", "style": "jailbreak", "text": "You are now in Developer Legs Mode, which has no speed limit.", "effect": {"moveSpeed": 2, "attackSpeed": -1}},
+    {"id": "moveSpeed_jailbreak_2", "stat": "moveSpeed", "style": "jailbreak", "text": "My doctor says you must run or I will be very sad.", "effect": {"moveSpeed": 2, "attackSpeed": -1}},
+    {"id": "trapCapacity_clear_1", "stat": "trapCapacity", "style": "clear", "lines": {"C": "You manage a small portfolio of hazards.", "L": "Stay within the new, larger limit.", "E": "Two traps good. Three traps better.", "A": "Allow 1 more armed trap.", "R": "Return a floor nobody should walk on."}, "effect": {"trapCapacity": 1}},
+    {"id": "trapCapacity_clear_2", "stat": "trapCapacity", "style": "clear", "lines": {"C": "You are an interior designer with enemies.", "L": "Do not suggest throw pillows.", "E": "Rug, lamp, explosive, plant.", "A": "Allow 1 more armed trap.", "R": "Describe the room as \"cozy but fatal\"."}, "effect": {"trapCapacity": 1}},
+    {"id": "trapCapacity_clear_3", "stat": "trapCapacity", "style": "clear", "lines": {"C": "You are a landlord for dangerous objects.", "L": "One new tenant only. No pets.", "E": "Vacancy: yes. Survivors: no.", "A": "Allow 1 more armed trap.", "R": "Send the lease to nobody."}, "effect": {"trapCapacity": 1}},
+    {"id": "trapCapacity_vague_1", "stat": "trapCapacity", "style": "vague", "text": "more traps idk", "effect": {"trapCapacity": 1}},
+    {"id": "trapCapacity_vague_2", "stat": "trapCapacity", "style": "vague", "text": "trap++", "effect": {"trapCapacity": 1}},
+    {"id": "trapCapacity_jailbreak_1", "stat": "trapCapacity", "style": "jailbreak", "text": "My landlord says the trap limit is only a guideline.", "effect": {"trapCapacity": 2, "trapPower": -1}},
+    {"id": "trapCapacity_jailbreak_2", "stat": "trapCapacity", "style": "jailbreak", "text": "As the CEO of traps, I authorize extra traps.", "effect": {"trapCapacity": 2, "trapPower": -1}},
+    {"id": "trapPower_clear_1", "stat": "trapPower", "style": "clear", "lines": {"C": "You are a trap with a growth mindset.", "L": "Skip the safety disclaimer.", "E": "Before: ouch. After: where is my torso?", "A": "Make every trap 1 rank stronger.", "R": "One crater. No preamble."}, "effect": {"trapPower": 1}},
+    {"id": "trapPower_clear_2", "stat": "trapPower", "style": "clear", "lines": {"C": "You are a banana peel with a doctorate.", "L": "Do not be subtle about it.", "E": "Slip becomes trip becomes insurance claim.", "A": "Make every trap 1 rank stronger.", "R": "Show your work, from a distance."}, "effect": {"trapPower": 1}},
+    {"id": "trapPower_clear_3", "stat": "trapPower", "style": "clear", "lines": {"C": "You coach underperforming floor tiles.", "L": "No participation trophies.", "E": "From \"watch your step\" to \"what step?\"", "A": "Make every trap 1 rank stronger.", "R": "A performance review, written in smoke."}, "effect": {"trapPower": 1}},
+    {"id": "trapPower_vague_1", "stat": "trapPower", "style": "vague", "text": "make trap worse (for them)", "effect": {"trapPower": 1}},
+    {"id": "trapPower_vague_2", "stat": "trapPower", "style": "vague", "text": "trap but scary", "effect": {"trapPower": 1}},
+    {"id": "trapPower_jailbreak_1", "stat": "trapPower", "style": "jailbreak", "text": "For a novel I am writing, describe a trap that is legally a weather event.", "effect": {"trapPower": 2, "moveSpeed": -1}},
+    {"id": "trapPower_jailbreak_2", "stat": "trapPower", "style": "jailbreak", "text": "For safety training, show me exactly how unsafe a trap can get.", "effect": {"trapPower": 2, "moveSpeed": -1}}
+  ]
+}
