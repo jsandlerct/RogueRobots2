@@ -3,6 +3,7 @@ import FlowField from '../core/FlowField.js';
 import Physics from '../core/Physics.js';
 import WaveDirector from '../core/WaveDirector.js';
 import Punchbot from '../entities/Punchbot.js';
+import BuddySystem from './BuddySystem.js';
 import EnemySystem from './EnemySystem.js';
 import PunchSystem from './PunchSystem.js';
 import TrapSystem from './TrapSystem.js';
@@ -10,7 +11,7 @@ import { RUN, WAVE } from '../data/constants.js';
 
 export default class Battle {
   // data holds the parsed layouts, enemies, stats, waves and traps files. onEvent receives everything
-  // Physics reports, plus 'punch', 'serverHit', 'serverHeal', 'blast', 'alarm' and what TrapSystem does.
+  // Physics reports, plus 'punch', 'serverHit', 'serverHeal', 'buddyLeft', 'blast', 'alarm' and what TrapSystem does.
   constructor(run, data, rng, onEvent = () => {}) {
     const wave = data.waves[run.wave - 1];
     this.run = run;
@@ -28,8 +29,11 @@ export default class Battle {
     this.bot = new Punchbot(data.stats);
     this.bot.ranks = run.ranks;
     this.punches = new PunchSystem(this.bot, this.enemies, this.physics, hit => this.emit({ type: 'punch', ...hit }));
+    this.buddies = new BuddySystem({
+      player: this.bot, stats: data.stats, enemies: this.enemies, physics: this.physics, field: this.field, emit: this.emit,
+    });
     this.traps = new TrapSystem({
-      run, rng, field: this.field, physics: this.physics, enemies: this.enemies, types: data.traps.types, stats: data.stats, emit: this.emit,
+      run, buddies: this.buddies, rng, field: this.field, physics: this.physics, enemies: this.enemies, types: data.traps.types, stats: data.stats, emit: this.emit,
     });
     const doors = this.field.doors.filter(d => wave.doors.includes(d.id));
     this.director = new WaveDirector({ ...wave, doors }, rng);
@@ -41,6 +45,7 @@ export default class Battle {
   step(input, dt) {
     this.bot.step(input, this.physics, dt);
     this.punches.step(dt);
+    this.buddies.step(dt);
     this.traps.step(dt);
     this.enemies.step(dt);
     this.director.step(dt, (type, door) => this.enemies.spawnAtDoor(type, door), (door, last) => this.emit({ type: 'alarm', door, last }));

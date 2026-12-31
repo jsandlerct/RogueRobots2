@@ -25,7 +25,7 @@ import crashUrl from '../assets/crash.mp3';
 import explosionUrl from '../assets/explosion.mp3';
 
 const SHEETS = {
-  punchbot: punchbotUrl, hostile: hostileUrl, bug: bugUrl,
+  punchbot: punchbotUrl, buddy: punchbotUrl, hostile: hostileUrl, bug: bugUrl,
   scavenger: scavengerUrl, boombot: boombotUrl, floatbot: floatbotUrl,
   soldier: soldierUrl, zapbot: zapbotUrl, gunner: gunnerUrl, tankbot: tankbotUrl, spawnbot: spawnbotUrl, cannonbot: cannonbotUrl,
 };
@@ -40,6 +40,16 @@ const loadImage = url => new Promise((done, fail) => {
   img.src = url;
 });
 
+// The Sub-Agent is Punchbot in green: the same picture with its blue and green swapped.
+function greened(img) {
+  const canvas = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }), g = canvas.getContext('2d');
+  g.drawImage(img, 0, 0);
+  const picture = g.getImageData(0, 0, img.width, img.height), { data } = picture;
+  for (let i = 0; i < data.length; i += 4) [data[i + 1], data[i + 2]] = [data[i + 2], data[i + 1]];
+  g.putImageData(picture, 0, 0);
+  return canvas;
+}
+
 export default class BootScene extends Phaser.Scene {
   constructor() { super('BootScene'); }
 
@@ -49,7 +59,8 @@ export default class BootScene extends Phaser.Scene {
     loadImage(boardUrl).then(img => this.textures.addImage('board', img));
     Promise.all(Object.entries(SHEETS).map(async ([key, url]) => {
       const cell = { frameWidth: SPRITE.cellW, frameHeight: SPRITE.cellH };
-      this.textures.addSpriteSheet(key, await loadImage(url), cell);
+      const img = await loadImage(url);
+      this.textures.addSpriteSheet(key, key === 'buddy' ? greened(img) : img, cell);
       const frames = list => this.anims.generateFrameNumbers(key, { frames: list });
       this.anims.create({ key: `${key}_walk`, frames: frames([0, 1, 2, 3, 4, 5]), frameRate: ANIM.walkFps, repeat: -1 });
       this.anims.create({ key: `${key}_attack`, frames: frames(ANIM.attack[key] ?? ATTACK_FRAMES), frameRate: ANIM.attackFps, repeat: -1 });

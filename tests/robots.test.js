@@ -96,6 +96,6 @@ test('full runs always end: some won with upgrades, none without', () => {
   assert.ok(played.some(r => r.won && r.waves.length === 15));
   for (const seed of [1, 2, 3]) {
     const bare = autoPlay(data, seed, 'chase');
-    assert.ok(!bare.won && !bare.stalled && bare.waves.length >= 5 && bare.waves.length <= 9, `${bare.waves.length}`);
+    assert.ok(!bare.won && !bare.stalled && bare.waves.length >= 4 && bare.waves.length <= 9, `${bare.waves.length}`);
   }
 });

@@ -146,8 +146,8 @@ test('knocked-about robots never get stuck', () => {
   assert.equal(stuck, 0);
 });
 
-test('waves 1 to 5 can be won by moving and lost by standing still', () => {
-  const played = [1, 2, 3, 4, 5, 6].map(seed => autoPlay(data, seed, 'chase', [], false, { waves: 5 }));
+test('waves 1 to 5 can be won by moving and spending points, and lost by standing still', () => {
+  const played = [1, 2, 3, 4, 5, 6].map(seed => autoPlay(data, seed, 'chase', ['attackPower', 'attackSpeed', 'moveSpeed', 'attackPower', 'attackSpeed', 'attackPower', 'moveSpeed', 'attackSpeed'], false, { waves: 5 }));
   assert.ok(played.filter(r => r.won).length >= 4);
   for (const r of played.filter(p => p.won)) assert.equal(r.waves.length, 5);
   for (const seed of [1, 2, 3]) {

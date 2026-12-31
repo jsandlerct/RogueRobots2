@@ -107,20 +107,18 @@ export default class EnemySystem {
 
   #walkOn(e) {
     e.state = 'walking';
-    e.goal = e.heading = e.lure = null;
+    e.goal = e.heading = null;
   }
 
   stun(e, seconds) {
     e.timer = e.state === 'stunned' ? Math.max(e.timer, seconds) : seconds;
     e.state = 'stunned';
-    e.lure = null;
   }
 
   // For a while the robot takes every other robot for the server.
   delude(e, seconds) {
     e.deluded = Math.max(e.deluded, seconds);
     e.timer = e.state === 'stunned' || e.state === 'recovering' ? e.timer : ENEMY.windup;
-    e.lure = null;
   }
 
   #brawl(e, dt) {
@@ -180,22 +178,13 @@ export default class EnemySystem {
     const moved = Math.hypot(e.x - e.markX, e.y - e.markY);
     Object.assign(e, { markTime: ENEMY.stuckTime, markX: e.x, markY: e.y });
     if (moved >= ENEMY.stuckMove * e.slow) return false;
-    if (e.errand) {
-      if (Math.hypot(e.errand.x - e.x, e.errand.y - e.y) <= (e.errand.crowdReach ?? 0)) { e.errand.arrive(e); return true; }
-    } else if (this.#serverGap(e) <= ENEMY.crowdReach) {
+    if (!e.errand && this.#serverGap(e) <= ENEMY.crowdReach) {
       this.#startAttack(e);
       return true;
     }
     e.lane = this.#lane();
     if (!e.floats) this.#chooseGoal(e);
     return false;
-  }
-
-  // Robots around a Honeypot hit it for as long as it lasts, and the server is spared.
-  attackLure(e, lure) {
-    e.state = 'attacking';
-    e.timer = ENEMY.windup;
-    e.lure = lure;
   }
 
   #startAttack(e) {
@@ -212,14 +201,13 @@ export default class EnemySystem {
   }
 
   #attack(e, dt) {
-    const done = e.lure ? e.lure.left <= 0 : this.errand(e) || this.#serverGap(e) > e.reach;
-    if (done) { this.#walkOn(e); return; }         // shoved away, or called somewhere else
+    if (this.errand(e) || this.#serverGap(e) > e.reach) { this.#walkOn(e); return; }         // shoved away, or called somewhere else
     if (!e.stats.dmg) return;                      // helpers only stand there
     e.timer -= dt;
     if (e.timer > 0) return;
     e.timer += e.stats.attackEvery;
     if (e.stats.blast) e.state = 'gone';           // a Boombot attacks once
-    if (!e.lure) this.onAttack(e);
+    this.onAttack(e);
   }
 
   // Hurts every robot near a point: a Boomtrap, or a Boombot that was destroyed.

@@ -15,9 +15,9 @@ const data = { layouts: json('layouts'), enemies: json('enemies'), stats: json('
 const { types, prompts } = data.traps, { stats } = data;
 
 // One trap at tile (5, 5) and nobody in the room yet. Punchbot waits in a corner.
-function setup(type, { trapPower = 0, at = { x: 5, y: 5 } } = {}) {
+function setup(type, { at = { x: 5, y: 5 }, ...ranks } = {}) {
   const rng = new Rng(4), run = new RunState(['openPlan'], 5, rng), events = [];
-  run.ranks.trapPower = trapPower;
+  Object.assign(run.ranks, ranks);
   if (type) run.traps = [{ type, ...at }];
   const battle = new Battle(run, data, rng, e => events.push(e));
   battle.director.queue = [];
@@ -55,7 +55,7 @@ test('offers are three different traps, and leave out the ones not unlocked', ()
     offer.forEach(t => seen.add(t));
   }
   assert.deepEqual([...seen].sort(), Object.keys(types).filter(t => types[t].start).sort());
-  assert.ok(Array.from({ length: 100 }, () => drawOffer(data.traps, rng, new Fresh(), ['honeypot'])).flat().some(p => p.trap === 'honeypot'));
+  assert.ok(Array.from({ length: 100 }, () => drawOffer(data.traps, rng, new Fresh(), ['subAgent'])).flat().some(p => p.trap === 'subAgent'));
 });
 
 test('trap capacity adds slots, and trap power raises damage, time and reach', () => {
@@ -159,14 +159,20 @@ test('Firewall: the cross grows with trap power and stops at walls and the serve
   assert.deepEqual(crossTiles(field, 2, 1, 5).map(p => `${p.x},${p.y}`).sort(), ['1,1', '2,1', '3,1']);
 });
 
-test('Honeypot: robots within 4 tiles leave the server alone until it runs out', () => {
-  const t = setup('honeypot'), bugs = [[5.5, 5.5], [6.6, 8.5], [7.5, 6.6]].map(([x, y]) => t.add('bug', x, y));
-  t.add('boombot', 4.5, 3.5);
-  t.go(3.8);
-  assert.equal(t.run.health, 100);
-  assert.ok(bugs.every(b => b.lure));
-  t.go(6);
-  assert.ok(t.run.health < 100);
+test('Sub-Agent: a second Punchbot fights for 7.1 s, or 30 s at full trap power, with the player\'s stats', () => {
+  assert.equal(Math.round(trapEffect(types.subAgent, stats, 8).duration), 30);
+  const t = setup('subAgent', { attackPower: 2, moveSpeed: 3 });
+  t.add('bug', 5.5, 5.5);
+  t.go(0.1);
+  const [buddy] = t.battle.buddies.list;
+  assert.deepEqual([buddy.value('attackPower'), buddy.value('moveSpeed')], [t.battle.bot.value('attackPower'), t.battle.bot.value('moveSpeed')]);
+  const far = t.add('bug', 12.5, 5.5);
+  t.go(4);
+  assert.ok(far.state === 'gone', far.state);
+  t.go(2.9);
+  assert.equal(t.battle.buddies.list.length, 1);
+  t.go(0.3);
+  assert.equal(t.battle.buddies.list.length, 0);
 });
 
 test('Prompt Injection: the robot walks out of its door and shoves others for 1 damage each', () => {

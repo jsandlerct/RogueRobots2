@@ -17,6 +17,8 @@ export default class ActorView {
     this.aim = scene.add.graphics().setDepth(DEPTH.aim);
     this.falling = scene.add.graphics().setDepth(DEPTH.shadow);
     this.player = this.#make('punchbot');
+    this.buddies = new Map();          // buddy → its sprites
+    this.timers = scene.add.graphics().setDepth(DEPTH.shadow);
   }
 
   #make(sheet) {
@@ -44,7 +46,7 @@ export default class ActorView {
     return v;
   }
 
-  draw(enemies, part, ms, landing = []) {
+  draw(enemies, part, ms, landing = [], buddies = []) {
     this.#drawLanding(landing);
     for (const e of enemies) this.#drawEnemy(e, this.#viewOf(e), part, ms);
     for (const [e, v] of this.views) if (e.state === 'gone') {
@@ -53,7 +55,8 @@ export default class ActorView {
       this.views.delete(e);
       this.spare.push(v);
     }
-    this.#drawPlayer(part);
+    this.#drawBot(this.bot, this.player, part);
+    this.#drawBuddies(buddies, part);
     this.#drawAim(part);
   }
 
@@ -111,13 +114,24 @@ export default class ActorView {
     else sprite.setTint(color).setTintMode(Phaser.TintModes.MULTIPLY);
   }
 
-  #drawPlayer(part) {
-    const b = this.bot, v = this.player;
+  // Buddies are green, with a ring that runs out as their time does.
+  #drawBuddies(buddies, part) {
+    const g = this.timers.clear();
+    for (const [b, v] of this.buddies) if (!buddies.includes(b)) { v.sprite.destroy(); v.shadow.destroy(); this.buddies.delete(b); }
+    for (const b of buddies) {
+      if (!this.buddies.has(b)) this.buddies.set(b, { ...this.#make('buddy'), sheet: 'buddy' });
+      const v = this.buddies.get(b), p = toPx(mix(b.lastX, b.x, part), mix(b.lastY, b.y, part)), top = -Math.PI / 2;
+      this.#drawBot(b, v, part);
+      g.lineStyle(4, COLOR.health, 0.9).beginPath().arc(p.x, p.y + 8, 26, top, top + Math.PI * 2 * b.left / b.total).strokePath();
+    }
+  }
+
+  #drawBot(b, v, part) {
     this.#place(v, toPx(mix(b.lastX, b.x, part), mix(b.lastY, b.y, part)), SPRITE.playerScale, 0);
     v.sprite.setScale(SPRITE.playerScale).setFlipX(b.faceLeft);
     if (b.windup > 0) v.sprite.stop().setFrame(PUNCH_FRAME.windup);
     else if (b.pose > 0) v.sprite.stop().setFrame(PUNCH_FRAME.hit);
-    else if (b.moving) v.sprite.play('punchbot_walk', true);
+    else if (b.moving) v.sprite.play(`${v.sheet ?? 'punchbot'}_walk`, true);
     else v.sprite.stop().setFrame(0);
     const lunge = b.pose > 0 ? b.pose / PUNCH.poseTime : 0;
     v.sprite.setScale(SPRITE.playerScale * (1 + lunge * 0.12), SPRITE.playerScale * (1 - lunge * 0.05));

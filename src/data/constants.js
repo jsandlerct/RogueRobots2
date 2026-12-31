@@ -68,11 +68,13 @@ export const RUN = { serverHealth: 100, repair: 25, regenEvery: 2, layoutEvery: 
 export const TRAP = {
   offers: 3,
   pullSpeed: 4, clump: 0.15, holdTime: 0.1,       // Context Window
-  lureReach: 0.7, lureCrowd: 1.6,                 // Honeypot: how close robots come
   shoveGap: 0.12, shovePush: 0.35,                // Prompt Injection
   grabReach: 0.35, doorReach: 0.4,
   tapReach: 1.1,                                  // placing: how far a finger may be from a free tile
 };
+
+// How a Punchbot without a player picks a robot: a lower cost comes first.
+export const PILOT = { stand: 0.8, ease: 0.15, dmgWeight: 0.2, farWeight: 0.3, partnerReach: 1.6, partnerCost: 2 };
 
 export const VAGUE = { bonus: 0.1, misread: 0.2 };            // chances. Otherwise it works as asked
 export const UPGRADE = { cost: 1, clearShare: 0.75, jailbreakShare: 1 / 3, jailbreakFromWave: 3, clearLineMax: 45 };
@@ -146,6 +148,7 @@ export const MUSIC = {
 export const CLEAR_NAMES = { C: 'Context', L: 'Limits', E: 'Example', A: 'Action', R: 'Result' };
 export const SAVE_KEY = 'rr2_settings';
 export const PROFILE_KEY = 'rr2_profile';
-export const RETIRED = { reroll: [6], context: [8] };      // upgrades that are gone: what they cost is paid back
+export const RETIRED = { reroll: [6], context: [8], honeypot: [4] };  // upgrades that are gone: what they cost is paid back
+export const RETIRED_TRAPS = ['honeypot'];                 // taken out of saved runs
 export const RUN_KEY = 'rr2_run';
 export const RUN_VERSION = 1;          // raise it when an old saved run would no longer work

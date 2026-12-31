@@ -95,10 +95,11 @@ Each cleared wave earns 1 **token**, and clearing wave 15 earns 5 more. Tokens a
 | Pretrained Legs | Start with +1 move speed rank, up to +2 | 5, then 10 |
 | Redundant Storage | +25 maximum server health, up to +50 | 6, then 12 |
 | Self-Healing Server | The server regains 1 health every 2 s while robots are still arriving | 8 |
-| New training data | Adds Firewall, Honeypot or Prompt Injection to the trap offers | 4 each |
+| New training data | Adds Firewall or Prompt Injection to the trap offers | 4 each |
 | New training data: Hallucination | Adds Hallucination to the trap offers | 6 |
+| New training data: Sub-Agent | Adds Sub-Agent to the trap offers | 15 |
 
-Buying everything costs 89 tokens, which is about 7 runs that clear 13 waves. The run itself stays the main source of power: a full run gives 28 skill points, while permanent upgrades give at most 7 ranks.
+Buying everything costs 100 tokens, which is about 8 runs that clear 13 waves. The run itself stays the main source of power: a full run gives 28 skill points, while permanent upgrades give at most 7 ranks.
 
 ## The server room
 
@@ -318,7 +319,7 @@ Punchbot has five stats. Clearing a wave gives 2 skill points, and 1 point buys 
 | Stat | Rank 0 | Each rank adds | Highest rank |
 | --- | --- | --- | --- |
 | Move speed | 4.0 tiles/s | 0.55 | 8: 8.4 tiles/s |
-| Attack speed | 1.35 punches/s | 0.35 | 8: 4.15 punches/s |
+| Attack speed | 1.0 punches/s | 0.35 | 8: 3.8 punches/s |
 | Attack power | 2 damage, launch speed 8 | 1 damage, 1.2 launch speed | 8: 10 damage, launch speed 17.6 |
 | Trap capacity | 2 slots | 1 slot | 4: 6 slots |
 | Trap power | ×1.0 | 0.4, and 15% more reach | 8: ×4.2, reach ×2.2 |
@@ -409,7 +410,7 @@ Traps cannot go on door tiles. They can go next to the server. Punchbot does not
 | Context Window | Start | Pulls robots within 2.5 tiles into a tight clump for 2 s | Sets up one huge punch |
 | Kernel Panic | Start | Stuns robots within 2.5 tiles for 2.5 s | Holds a squad until you arrive |
 | Firewall | Permanent upgrade | Burns a cross, 3 tiles long both north-south and east-west, for 3 s, 10 damage per second. Walls stop it, and 4 ranks of trap power make it 5 tiles long | Holds a route or a crossing |
-| Honeypot | Permanent upgrade | Robots within 4 tiles attack it instead of the server for 4 s | Protects a weak server, distracts Scavengers |
+| Sub-Agent | Permanent upgrade | A second Punchbot fights by himself for 7.1 s, with the player’s current stats. Full trap power makes it 30 s | The strongest trap: covers a second door |
 | Prompt Injection | Permanent upgrade | The robot turns and walks back out, shoving others for 1 damage each. “Ignore all previous instructions and leave.” | Breaks up a squad |
 | Hallucination | Permanent upgrade | Robots within 3 tiles attack each other instead of the server for 5 s. “That one is the server! Get it!” | Turns a squad on itself |
 
@@ -438,7 +439,7 @@ The joke must never hide the numbers. Every choice screen follows these rules.
 ```
 MODEL CARD: PUNCHBOT             Points: 2
 Attack power    3   5 dmg, launch 11.6
-Attack speed    2   2.05 punches/s
+Attack speed    2   1.7 punches/s
 Move speed      1   4.55 tiles/s
 Trap capacity   1   3 slots
 Trap power      0   x1.0
@@ -598,6 +599,7 @@ src/
 ├── core/          no Phaser imports, tested with Node
 │   ├── FlowField.js     distances and next step
 │   ├── Physics.js       launch, collide, bounce, damage
+│   ├── pilot.js         steers a Sub-Agent, and Punchbot in simulated runs
 │   ├── WaveDirector.js  squads, doors, timing
 │   ├── RunState.js      ranks, points, trap slots, server health
 │   ├── Profile.js       tokens, permanent upgrades, saving

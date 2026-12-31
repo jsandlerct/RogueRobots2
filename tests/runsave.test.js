@@ -27,6 +27,14 @@ test('a saved run comes back whole, without what happened after the save', () =>
   assert.equal(save.load(), null);
 });
 
+test('a trap that is gone leaves a saved run, and its slot is offered again', () => {
+  const save = new RunSave(memory()), run = new RunState(['a', 'b', 'c'], 15, new Rng(1));
+  run.traps = [{ type: 'honeypot', x: 3, y: 3 }, { type: 'boomtrap', x: 4, y: 4 }];
+  save.store(run, 'PlacementScene');
+  const back = save.load();
+  assert.deepEqual([back.scene, back.run.traps.map(t => t.type)], ['TrapScene', ['boomtrap']]);
+});
+
 test('a broken or old save, or no storage, means no run', () => {
   assert.equal(new RunSave(memory({ [RUN_KEY]: '{oops' })).load(), null);
   assert.equal(new RunSave(memory({ [RUN_KEY]: '{"version":0,"run":{}}' })).load(), null);

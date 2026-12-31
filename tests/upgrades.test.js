@@ -90,7 +90,7 @@ test('a jailbreak joins about 1 screen in 3 from wave 3, and only when it can be
 
 test('the text shows the same numbers as the spec', () => {
   assert.equal(describe(stats.attackPower, 3), '5 dmg, launch 11.6');
-  assert.equal(describe(stats.attackSpeed, 2), '2.05 punches/s');
+  assert.equal(describe(stats.attackSpeed, 2), '1.7 punches/s');
   assert.equal(describe(stats.moveSpeed, 1), '4.55 tiles/s');
   assert.equal(describe(stats.trapPower, 2), 'x1.8, reach x1.3');
   assert.equal(describeRange(stats.attackPower, 3, 4), '5 > 6 dmg, launch 11.6 > 12.8');
@@ -104,7 +104,7 @@ test('clearing a wave pays 2 points, and each combat stat protects the server', 
   assert.deepEqual([run.points, run.wave], [2, 4]);
   const data = { layouts: json('layouts'), enemies: json('enemies'), stats, waves: json('waves'), traps: json('traps') };
   const hurt = plan => [1, 2, 3, 4, 5, 6, 7, 8].reduce((sum, seed) => sum
-    + autoPlay(data, seed, 'chase', plan, false, { waves: 5 }).waves.reduce((a, w) => a + w.hurt, 0), 0);
+    + autoPlay(data, seed, 'chase', plan, false, { waves: 5, prepare: r => { r.health = r.maxHealth = 999; } }).waves.reduce((a, w) => a + w.hurt, 0), 0);
   const plain = hurt([]);
   for (const stat of ['attackPower', 'attackSpeed', 'moveSpeed']) assert.ok(hurt(Array(8).fill(stat)) < plain * 0.75, stat);
 });

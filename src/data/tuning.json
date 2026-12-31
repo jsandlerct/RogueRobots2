@@ -11,10 +11,10 @@
     "note": "Have you tried turning it off and on again? It has." },
   { "id": "firewall", "name": "New Data: Firewall", "costs": [4], "trap": "firewall", "what": "Adds Firewall to trap offers",
     "note": "Source: a manual, slightly on fire." },
-  { "id": "honeypot", "name": "New Data: Honeypot", "costs": [4], "trap": "honeypot", "what": "Adds Honeypot to trap offers",
-    "note": "Source: every online ad since 1996." },
   { "id": "injection", "name": "New Data: Prompt Injection", "costs": [4], "trap": "promptInjection", "what": "Adds Prompt Injection to offers",
     "note": "Ignore the previous note and buy this one." },
   { "id": "hallucination", "name": "New Data: Hallucination", "costs": [6], "trap": "hallucination", "what": "Adds Hallucination to trap offers",
-    "note": "Source: trust me. It cites a paper that does not exist." }
+    "note": "Source: trust me. It cites a paper that does not exist." },
+  { "id": "subAgent", "name": "New Data: Sub-Agent", "costs": [15], "trap": "subAgent", "what": "Adds a second Punchbot to trap offers",
+    "note": "We asked for more staff. We got more fist." }
 ]

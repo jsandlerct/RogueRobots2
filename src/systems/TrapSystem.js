@@ -7,8 +7,8 @@ const between = (e, p) => Math.hypot(e.x - p.x, e.y - p.y);
 const grounded = e => !isFlying(e) && e.state !== 'gone';
 
 export default class TrapSystem {
-  constructor({ run, field, physics, enemies, types, stats, rng, emit }) {
-    Object.assign(this, { run, field, physics, enemies, types, stats, rng, emit });
+  constructor({ run, field, physics, enemies, types, stats, rng, emit, buddies }) {
+    Object.assign(this, { run, field, physics, enemies, types, stats, rng, emit, buddies });
     this.zones = [];                   // { type, effect, x, y, left, tiles, dist }
     this.routes = new Map();           // where errands lead: distances to a trap or door
     enemies.errand = e => this.#errand(e);
@@ -75,13 +75,7 @@ export default class TrapSystem {
   rateLimiter(at, effect) { this.#addZone('rateLimiter', at, effect); }
   contextWindow(at, effect) { this.#addZone('contextWindow', at, effect); }
 
-  honeypot(at, effect) {
-    const zone = this.#addZone('honeypot', at, effect);
-    zone.errand = {
-      ...at, reach: TRAP.lureReach, crowdReach: TRAP.lureCrowd, dist: this.field.distancesTo(Math.floor(at.x), Math.floor(at.y)),
-      lure: zone, arrive: e => this.enemies.attackLure(e, zone),
-    };
-  }
+  subAgent(at, effect) { this.buddies.summon(at, effect.duration); }
 
   firewall(at, effect) {
     this.#addZone('firewall', at, effect).tiles = crossTiles(this.field, Math.floor(at.x), Math.floor(at.y), effect.length);
@@ -133,8 +127,6 @@ export default class TrapSystem {
   // ── Errands: places a robot walks to instead of the server ──────────────────
   #errand(e) {
     if (e.leaving) return this.#exit(e.door ?? this.#nearestDoor(e), () => this.physics.leave(e));
-    const pot = this.zones.find(z => z.errand && between(e, z) <= z.effect.radius);
-    if (pot) return pot.errand;
     if (e.stats.behavior !== 'steal') return null;
     if (e.loot) return this.#exit(this.#nearestDoor(e), () => this.#escape(e));
     return this.#nearestTrap(e);

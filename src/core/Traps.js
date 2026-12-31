@@ -24,6 +24,7 @@ export function trapEffect(type, stats, rank) {
 export function describeTrap(e) {
   return [
     e.damage && `${e.damage} damage`,
+    e.copies && 'Fights with your stats',
     e.burn && `${tidy(e.burn)} damage a second, ${e.length}x${e.length} cross`,
     e.shove && `${e.shove} damage per shove`,
     e.slow && `${e.slow * 100}% speed`,

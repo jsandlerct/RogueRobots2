@@ -54,6 +54,7 @@ export default class ImpactFx {
     if (e.type === 'alarm') this.audio.alarm();
     if (e.type === 'serverHit') this.#onServerHit(e);
     if (e.type === 'trap') this.audio.play('clang', 0.7, 8);
+    if (e.type === 'buddyLeft') { const p = toPx(e.x, e.y); this.smoke.explode(12, p.x, p.y - 10); }
     if (e.type === 'shove') { this.actors.struck(e.body, 1, 0); this.audio.play('crunch', 0.4); }
     if (e.type === 'blast') this.#blast(toPx(e.body.x, e.body.y), e.radius);
     if (e.type === 'hit') this.#onHit(e, links);

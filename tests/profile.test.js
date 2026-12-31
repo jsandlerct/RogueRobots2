@@ -10,8 +10,8 @@ const tuning = json('tuning'), { types } = json('traps');
 const memory = (kept = {}) => ({ getItem: k => kept[k] ?? null, setItem: (k, v) => { kept[k] = v; } });
 const newRun = () => new RunState(['openPlan', 'cubicles', 'hotDesks'], 15, new Rng(1));
 
-test('buying everything costs 89 tokens, as the spec says', () => {
-  assert.equal(tuning.flatMap(t => t.costs).reduce((a, b) => a + b), 89);
+test('buying everything costs 100 tokens, as the spec says', () => {
+  assert.equal(tuning.flatMap(t => t.costs).reduce((a, b) => a + b), 100);
 });
 
 test('a cleared wave pays 1 token and the last pays 5 more', () => {
@@ -56,8 +56,8 @@ test('a trap bought in the middle of a run is offered in that run', () => {
   const profile = new Profile(tuning, memory({ rr2_profile: '{"tokens":4}' }));
   profile.applyTo(newRun());
   assert.deepEqual(profile.traps, []);
-  assert.ok(profile.buy('honeypot'));
-  assert.deepEqual(profile.traps, ['honeypot']);
+  assert.ok(profile.buy('firewall'));
+  assert.deepEqual(profile.traps, ['firewall']);
 });
 
 test('a game left open elsewhere does not undo an upgrade', () => {
@@ -75,6 +75,12 @@ test('without storage, upgrades still work until the page closes', () => {
   for (; run.wave < 7; run.advance()) profile.waveCleared(run);
   assert.ok(profile.buy('power'));
   assert.deepEqual([profile.kept, profile.tokens, profile.applyTo(newRun()).ranks.attackPower], [false, 1, 1]);
+});
+
+test('Honeypot is paid back', () => {
+  const profile = new Profile(tuning, memory({ rr2_profile: '{"tokens":11,"levels":{"honeypot":1}}' }));
+  assert.ok(profile.buy('subAgent'));
+  assert.deepEqual([profile.tokens, profile.traps], [0, ['subAgent']]);
 });
 
 test('Extra Context is paid back too', () => {

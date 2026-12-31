@@ -27,7 +27,6 @@ export default class Enemy {
     this.slow = 1;                       // speed factor, set by traps
     this.errand = null;                  // where it goes instead of the server
     this.deluded = 0;                    // seconds left of attacking other robots, from a Hallucination
-    this.lure = null;                    // the Honeypot it is attacking
     this.leaving = null;                 // set by a Prompt Injection
     this.loot = null;                    // the trap a Scavenger carries
     this.timer = 0;
