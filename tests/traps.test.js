@@ -65,7 +65,7 @@ test('trap capacity adds slots, and trap power raises damage and time but not ra
   run.traps.push({ type: 'boomtrap', x: null, y: null });
   assert.equal(emptySlots(run, stats), 5);
   const top = id => trapEffect(types[id], stats, 8);
-  assert.deepEqual([top('boomtrap').damage, top('boomtrap').radius], [30, 1.5]);
+  assert.deepEqual([top('boomtrap').damage, top('boomtrap').radius], [30, 2.5]);
   assert.equal(top('kernelPanic').duration, 7.5);
   assert.equal(top('ctrlZ').speed, 22);
   assert.equal(top('promptInjection').shove, 3);
@@ -89,7 +89,7 @@ test('a new room keeps the traps but takes them off the floor', () => {
   assert.deepEqual(run.traps, [{ type: 'boomtrap', x: null, y: null }]);
 });
 
-test('Boomtrap: 10 damage within 1.5 tiles, once', () => {
+test('Boomtrap: 10 damage within 2.5 tiles, once', () => {
   const t = setup('boomtrap');
   const a = t.add('bug', 5.5, 5.5, TOUGH), near = t.add('bug', 6.6, 5.5, TOUGH), far = t.add('bug', 9.5, 5.5, TOUGH);
   t.go(0.05);

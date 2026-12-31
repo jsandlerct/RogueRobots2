@@ -18,6 +18,7 @@ export default class TitleScene extends Phaser.Scene {
     const bug = this.add.sprite(mid + 215, 470, 'bug', 0).setTint(COLOR.enemy).setScale(0.9);
     this.tweens.add({ targets: bug, angle: 360, x: '+=30', y: '-=20', duration: 1600, repeat: -1, ease: 'Linear', yoyo: false });
     label(this, mid, 660, 'Keep the robots away from the server for 15 waves.\nMove: WASD, arrow keys, or drag on the room.\nPunchbot punches on his own.', 22, COLOR.dim).setOrigin(0.5);
+    profile.refresh();
     const { bestWave, bestChain, tokens } = profile;
     if (bestWave) label(this, mid, 728, `Best wave cleared: ${bestWave}   Longest chain: ${bestChain}`, 22).setOrigin(0.5);
     const intro = { title: 'INCOMING CALL', lines: 'intro', button: 'Defend the server', next: { scene: 'TrapScene' } };

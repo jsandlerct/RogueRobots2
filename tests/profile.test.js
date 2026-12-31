@@ -52,3 +52,20 @@ test('every upgrade changes how a run starts', () => {
   assert.equal(emptySlots(run, stats), 3);
   assert.deepEqual(run.unlocked.sort(), Object.keys(types).filter(id => !types[id].start).sort());
 });
+
+test('a game left open elsewhere does not undo an upgrade', () => {
+  const storage = memory(), first = new Profile(tuning, storage);
+  Object.assign(first, { tokens: 9 }).save();
+  const other = new Profile(tuning, storage);
+  assert.ok(first.buy('power'));
+  assert.equal(other.applyTo(newRun()).ranks.attackPower, 1);
+  other.waveCleared(newRun());
+  assert.deepEqual([other.tokens, other.levels.power], [5, 1]);
+});
+
+test('without storage, upgrades still work until the page closes', () => {
+  const profile = new Profile(tuning, null), run = newRun();
+  for (; run.wave < 7; run.advance()) profile.waveCleared(run);
+  assert.ok(profile.buy('power'));
+  assert.deepEqual([profile.kept, profile.tokens, profile.applyTo(newRun()).ranks.attackPower], [false, 1, 1]);
+});

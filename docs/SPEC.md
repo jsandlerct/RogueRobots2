@@ -403,7 +403,7 @@ Traps cannot go on door tiles or next to the server. Punchbot does not set them 
 
 | Trap | Available | Effect at trap power 0 | Why you want it |
 | --- | --- | --- | --- |
-| Boomtrap | Start | 10 damage within 1.5 tiles | Straight damage, from the first game |
+| Boomtrap | Start | 10 damage within 2.5 tiles | Straight damage, from the first game |
 | Rate Limiter | Start | Slows robots within 2 tiles to 30% speed for 4 s. “429: Too Many Robots” | Buys time at another door |
 | Ctrl+Z | Start | Launches the robot back toward its door at speed 14 | A free punch that starts a chain |
 | Context Window | Start | Pulls robots within 2.5 tiles into a tight clump for 2 s | Sets up one huge punch |

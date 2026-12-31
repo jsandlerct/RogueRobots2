@@ -21,15 +21,18 @@ export default class FineTuningScene extends Phaser.Scene {
       .setWordWrapWidth(CANVAS_W - PAD * 2);
     const half = (CANVAS_W - PAD * 2 - GAP) / 2;
     this.train = new Button(this, PAD, BUTTONS_Y, half, BUTTON_H, 'Train', () => this.buy());
-    new Button(this, PAD + half + GAP, BUTTONS_Y, half, BUTTON_H, 'Start a new run', () => this.scene.start('TrapScene', {}));
+    new Button(this, PAD + half + GAP, BUTTONS_Y, half, BUTTON_H, 'Start a new run', () => this.begin());
     this.input.keyboard.on('keydown-ENTER', e => { if (!e.repeat) this.buy(); });
     this.selected = null;
+    this.reminded = this.bought = false;
+    profile.refresh();
     this.refresh();
+    if (!profile.kept) this.note.setText('This browser is not saving your progress. Upgrades last until the page reloads.').setColor(COLOR.bad);
   }
 
   #row(item, y) {
     const box = this.add.rectangle(CANVAS_W / 2, y + ROW_H / 2, CANVAS_W - PAD * 2, ROW_H, COLOR.button)
-      .setInteractive({ useHandCursor: true }).on('pointerdown', () => { this.selected = item; this.refresh(); });
+      .setInteractive({ useHandCursor: true }).on('pointerdown', () => { this.selected = item; this.note.setColor(COLOR.dim); this.refresh(); });
     return {
       item, box,
       name: label(this, PAD + 14, y + 8, item.name, 24),
@@ -39,11 +42,23 @@ export default class FineTuningScene extends Phaser.Scene {
     };
   }
 
+  // Choosing is not buying, so the first tap on Start with an unbought choice only says so.
+  begin() {
+    const cost = this.selected && profile.cost(this.selected.id);
+    if (cost && cost <= profile.tokens && !this.reminded && !this.bought) {
+      this.reminded = true;
+      this.note.setText(`${this.selected.name} is not trained yet. Tap Train to buy it, or Start again to go without.`).setColor(COLOR.accent);
+      return;
+    }
+    this.scene.start('TrapScene', {});
+  }
+
   buy() {
     if (!this.selected) return;
     const { id, name } = this.selected;
     const done = profile.buy(id);
     this.refresh();
+    this.bought ||= done;
     if (done) this.note.setText(`${name}: training complete. Loss went down. Punching went up.`);
   }
 

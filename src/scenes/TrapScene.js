@@ -52,11 +52,17 @@ export default class TrapScene extends Phaser.Scene {
 
   #effect(id) { return trapEffect(traps.types[id], stats, this.run.ranks.trapPower); }
 
+  // Shows that the permanent upgrades reached this run.
+  #headStart() {
+    const list = this.run.wave === 1 ? profile.headStart : [];
+    return list.length ? `\n\nFine-Tuning active: ${list.join(', ')}.` : '';
+  }
+
   #offer() {
     this.offers = drawOffer(traps, this.rng, fresh, this.run.unlocked);
     this.selected = null;
     const slot = this.run.traps.length + 1, slots = slotCount(this.run, stats);
-    this.composer.clear(`Trap slot ${slot} of ${slots}. Tap a trap to read its prompt.`);
+    this.composer.clear(`Trap slot ${slot} of ${slots}. Tap a trap to read its prompt.${this.#headStart()}`);
     this.#refresh();
   }
 

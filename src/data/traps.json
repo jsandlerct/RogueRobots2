@@ -1,6 +1,6 @@
 {
   "types": {
-    "boomtrap": {"name": "Boomtrap", "mark": "!!", "color": "0xff6a2b", "start": true, "damage": 10, "radius": 1.5, "shout": "Boom."},
+    "boomtrap": {"name": "Boomtrap", "mark": "!!", "color": "0xff6a2b", "start": true, "damage": 10, "radius": 2.5, "shout": "Boom."},
     "rateLimiter": {"name": "Rate Limiter", "mark": "429", "color": "0xffd23e", "start": true, "radius": 2, "duration": 4, "slow": 0.3, "shout": "429: Too Many Robots"},
     "ctrlZ": {"name": "Ctrl+Z", "mark": "^Z", "color": "0x7fb4ff", "start": true, "speed": 14, "speedPerRank": 1, "shout": "Undo"},
     "contextWindow": {"name": "Context Window", "mark": "[ ]", "color": "0xb48cff", "start": true, "radius": 2.5, "duration": 2, "shout": "Context window full"},
