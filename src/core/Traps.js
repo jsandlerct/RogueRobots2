@@ -5,7 +5,7 @@ import { TRAP } from '../data/constants.js';
 
 const tidy = value => String(Number(value.toFixed(1)));
 
-export const slotCount = (run, stats) => statValue(stats.trapCapacity, run.ranks.trapCapacity) + run.extraSlots;
+export const slotCount = (run, stats) => statValue(stats.trapCapacity, run.ranks.trapCapacity);
 export const emptySlots = (run, stats) => slotCount(run, stats) - run.traps.length;
 export const isPlaced = trap => trap.x !== null;
 

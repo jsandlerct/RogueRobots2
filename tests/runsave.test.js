@@ -10,7 +10,7 @@ const memory = (kept = {}) => ({ getItem: k => kept[k] ?? null, setItem: (k, v) 
 test('a saved run comes back whole, without what happened after the save', () => {
   const save = new RunSave(memory()), run = new RunState(['a', 'b', 'c'], 15, new Rng(1));
   assert.equal(save.load(), null);
-  Object.assign(run, { wave: 7, health: 60, points: 1, extraSlots: 1, traps: [{ type: 'boomtrap', x: 8, y: 6 }] });
+  Object.assign(run, { wave: 7, health: 60, points: 1, regen: 1, traps: [{ type: 'boomtrap', x: 8, y: 6 }] });
   run.ranks.attackPower = 3;
   run.met.add('bug');
   const before = structuredClone({ ...run });

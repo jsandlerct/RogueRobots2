@@ -94,7 +94,7 @@ Each cleared wave earns 1 **token**, and clearing wave 15 earns 5 more. Tokens a
 | Pretrained Speed | Start with +1 attack speed rank, up to +2 | 5, then 10 |
 | Pretrained Legs | Start with +1 move speed rank, up to +2 | 5, then 10 |
 | Redundant Storage | +25 maximum server health, up to +50 | 6, then 12 |
-| Extra Context | Start with 1 more trap slot | 8 |
+| Self-Healing Server | The server regains 1 health every 2 s while robots are still arriving | 8 |
 | New training data | Adds Firewall, Honeypot or Prompt Injection to the trap offers | 4 each |
 | New training data: Hallucination | Adds Hallucination to the trap offers | 6 |
 

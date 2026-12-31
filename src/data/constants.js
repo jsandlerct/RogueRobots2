@@ -63,7 +63,7 @@ export const WAVE = {
   healthPerWave: 0.04,
 };
 
-export const RUN = { serverHealth: 100, repair: 25, layoutEvery: 5, pointsPerWave: 2, tokensPerWave: 1, tokensForWinning: 5 };
+export const RUN = { serverHealth: 100, repair: 25, regenEvery: 2, layoutEvery: 5, pointsPerWave: 2, tokensPerWave: 1, tokensForWinning: 5 };
 
 export const TRAP = {
   offers: 3,
@@ -146,6 +146,6 @@ export const MUSIC = {
 export const CLEAR_NAMES = { C: 'Context', L: 'Limits', E: 'Example', A: 'Action', R: 'Result' };
 export const SAVE_KEY = 'rr2_settings';
 export const PROFILE_KEY = 'rr2_profile';
-export const RETIRED = { reroll: [6] };                    // upgrades that are gone: what they cost is paid back
+export const RETIRED = { reroll: [6], context: [8] };      // upgrades that are gone: what they cost is paid back
 export const RUN_KEY = 'rr2_run';
 export const RUN_VERSION = 1;          // raise it when an old saved run would no longer work

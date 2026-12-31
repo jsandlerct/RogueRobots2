@@ -102,6 +102,7 @@ export default class WaveScene extends Phaser.Scene {
     this.chatter.onEvent(event);
     if (event.type === 'alarm') this.room.warn(event.door);
     if (event.type === 'serverHit') this.server.hurt(this.run.health / this.run.maxHealth);
+    if (event.type === 'serverHeal') this.server.heal(this.run.health / this.run.maxHealth, event.amount);
   }
 
   // ── Endings ─────────────────────────────────────────────────────────────────

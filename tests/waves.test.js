@@ -106,6 +106,23 @@ test('health rises 4% a wave, and repair stops at full health', () => {
   assert.equal(run.health, 65);
 });
 
+test('a Self-Healing Server gains 1 health every 2 s, but only while robots still arrive', () => {
+  const play = (regen, seconds, setup = () => {}) => {
+    const run = new RunState(['openPlan'], 15, new Rng(1));
+    Object.assign(run, { regen, health: 50 });
+    const battle = new Battle(run, data, new Rng(1));
+    battle.enemies.step = () => {};                     // nobody attacks
+    setup(battle, run);
+    for (let t = 0; t < seconds; t += STEP) battle.step({ x: 0, y: 0 }, STEP);
+    return run.health;
+  };
+  assert.equal(play(0, 9), 50);
+  assert.equal(play(1, 9), 54);
+  assert.equal(play(1, 9, (_, run) => { run.health = run.maxHealth - 1; }), 100);
+  assert.equal(play(1, 9, battle => { battle.director = { waiting: 0, step() {} }; }), 50);
+  assert.equal(play(1, 9, (_, run) => { run.health = 0; }), 0);
+});
+
 test('knocked-about robots never get stuck', () => {
   let stuck = 0;
   for (const id of Object.keys(data.layouts)) {

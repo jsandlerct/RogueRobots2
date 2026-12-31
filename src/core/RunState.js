@@ -9,7 +9,7 @@ export default class RunState {
     this.maxHealth = RUN.serverHealth;
     this.health = this.maxHealth;
     this.traps = [];                   // see core/Traps.js
-    this.extraSlots = 0;               // from a permanent upgrade
+    this.regen = 0;                    // server health per RUN.regenEvery seconds, from a permanent upgrade
     this.tokens = 0;                   // earned in this run
     this.points = 0;
     this.kills = 0;
@@ -32,6 +32,8 @@ export default class RunState {
 
   hurtServer(damage) { this.health = Math.max(0, this.health - damage); }
 
+  heal(amount) { this.health = Math.min(this.maxHealth, this.health + amount); }
+
   // After a cleared wave: repairs, pays skill points moves on to the next wave and
   // takes unused traps off the floor.
   advance() {
@@ -45,7 +47,7 @@ export default class RunState {
   // Returns how much health the repair gave back.
   repair() {
     const before = this.health;
-    this.health = Math.min(this.maxHealth, before + RUN.repair);
+    this.heal(RUN.repair);
     return this.health - before;
   }
 }

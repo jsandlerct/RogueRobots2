@@ -6,16 +6,17 @@ import Punchbot from '../entities/Punchbot.js';
 import EnemySystem from './EnemySystem.js';
 import PunchSystem from './PunchSystem.js';
 import TrapSystem from './TrapSystem.js';
-import { WAVE } from '../data/constants.js';
+import { RUN, WAVE } from '../data/constants.js';
 
 export default class Battle {
   // data holds the parsed layouts, enemies, stats, waves and traps files. onEvent receives everything
-  // Physics reports, plus 'punch', 'serverHit', 'blast', 'alarm' and what TrapSystem does.
+  // Physics reports, plus 'punch', 'serverHit', 'serverHeal', 'blast', 'alarm' and what TrapSystem does.
   constructor(run, data, rng, onEvent = () => {}) {
     const wave = data.waves[run.wave - 1];
     this.run = run;
     this.emit = onEvent;
     this.kills = 0;
+    this.healClock = 0;
     this.bestChain = 0;
     this.field = new FlowField(data.layouts[run.layout].rows);
     this.physics = new Physics(this.field, e => this.#onPhysics(e));
@@ -43,6 +44,18 @@ export default class Battle {
     this.traps.step(dt);
     this.enemies.step(dt);
     this.director.step(dt, (type, door) => this.enemies.spawnAtDoor(type, door), (door, last) => this.emit({ type: 'alarm', door, last }));
+    this.#heal(dt);
+  }
+
+  // Stops once the last robot has come in, so that sparing one robot never pays.
+  #heal(dt) {
+    const { run } = this;
+    if (!run.regen || run.lost || run.health >= run.maxHealth || !this.director.waiting) { this.healClock = 0; return; }
+    this.healClock += dt;
+    if (this.healClock < RUN.regenEvery) return;
+    this.healClock -= RUN.regenEvery;
+    run.heal(run.regen);
+    this.emit({ type: 'serverHeal', amount: run.regen });
   }
 
   #onAttack(enemy) {

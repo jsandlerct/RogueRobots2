@@ -93,7 +93,7 @@ export default class Profile {
       if (!level) continue;
       if (t.rank) run.ranks[t.rank] += level;
       if (t.health) { run.maxHealth += t.health * level; run.health = run.maxHealth; }
-      if (t.slots) run.extraSlots += t.slots * level;
+      if (t.regen) run.regen += t.regen * level;
     }
     return run;
   }

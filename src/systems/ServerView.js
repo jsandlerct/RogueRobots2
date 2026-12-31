@@ -1,5 +1,6 @@
 // The server rack: its lights show how healthy it is, and it flashes when it is hit.
 import { TILE_PX as T, COLOR, DEPTH, FX, SERVER_MIN, SERVER_MAX } from '../data/constants.js';
+import { label } from '../ui/Button.js';
 import { toPx } from './RoomView.js';
 
 const RACK_LIFT = 10;                  // low, so that the row of tiles behind it stays in view
@@ -29,6 +30,13 @@ export default class ServerView {
     this.scene.tweens.killTweensOf(this.flash);
     this.flash.setAlpha(0.6);
     this.scene.tweens.add({ targets: this.flash, alpha: 0, duration: FX.serverFlashMs });
+  }
+
+  heal(share, amount) {
+    this.share = share;
+    const words = label(this.scene, this.flash.x, this.flash.y - 30, `+${amount}`, 26).setTint(COLOR.health).setOrigin(0.5)
+      .setStroke('#0d1018', 8).setDepth(DEPTH.fx);
+    this.scene.tweens.add({ targets: words, y: '-=40', alpha: 0, delay: 300, duration: 900, onComplete: () => words.destroy() });
   }
 
   destroyed() {

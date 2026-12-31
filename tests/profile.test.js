@@ -4,10 +4,9 @@ import { readFileSync } from 'node:fs';
 import Profile from '../src/core/Profile.js';
 import RunState from '../src/core/RunState.js';
 import Rng from '../src/core/Rng.js';
-import { emptySlots } from '../src/core/Traps.js';
 
 const json = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)));
-const tuning = json('tuning'), stats = json('stats'), { types } = json('traps');
+const tuning = json('tuning'), { types } = json('traps');
 const memory = (kept = {}) => ({ getItem: k => kept[k] ?? null, setItem: (k, v) => { kept[k] = v; } });
 const newRun = () => new RunState(['openPlan', 'cubicles', 'hotDesks'], 15, new Rng(1));
 
@@ -29,7 +28,7 @@ test('upgrades and records survive a reload', () => {
   first.record(run);
   assert.ok(first.buy('power') && first.buy('power'));
   assert.equal(first.buy('power'), false);              // top level
-  assert.equal(first.buy('context'), false);            // 5 left, costs 8
+  assert.equal(first.buy('healing'), false);            // 5 left, costs 8
   const again = new Profile(tuning, storage);
   assert.deepEqual([again.tokens, again.levels.power, again.bestChain], [5, 2, 9]);
 });
@@ -49,7 +48,7 @@ test('every upgrade changes how a run starts', () => {
   const run = profile.applyTo(newRun());
   assert.deepEqual(run.ranks, { attackPower: 2, attackSpeed: 2, moveSpeed: 2, trapCapacity: 0, trapPower: 0 });
   assert.deepEqual([run.health, run.maxHealth], [150, 150]);
-  assert.equal(emptySlots(run, stats), 3);
+  assert.equal(run.regen, 1);
   assert.deepEqual(profile.traps.sort(), Object.keys(types).filter(id => !types[id].start).sort());
 });
 
@@ -76,6 +75,13 @@ test('without storage, upgrades still work until the page closes', () => {
   for (; run.wave < 7; run.advance()) profile.waveCleared(run);
   assert.ok(profile.buy('power'));
   assert.deepEqual([profile.kept, profile.tokens, profile.applyTo(newRun()).ranks.attackPower], [false, 1, 1]);
+});
+
+test('Extra Context is paid back too', () => {
+  const profile = new Profile(tuning, memory({ rr2_profile: '{"tokens":1,"levels":{"context":1}}' }));
+  assert.equal(profile.tokens, 9);
+  assert.ok(profile.buy('healing'));
+  assert.equal(profile.tokens, 1);
 });
 
 test('the retired Regenerate Response is paid back once', () => {
