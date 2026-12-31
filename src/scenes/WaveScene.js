@@ -106,13 +106,13 @@ export default class WaveScene extends Phaser.Scene {
     if (run.lost) return {
       title: 'SERVER DESTROYED', color: COLOR.bad,
       lines: [`You reached wave ${run.wave}`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`],
-      buttons: [{ text: 'Try again from wave 1', main: true, onTap: () => this.scene.start('TrapScene') }],
+      buttons: [{ text: 'Try again from wave 1', main: true, onTap: () => this.scene.start('TrapScene', {}) }],
     };
     if (run.isLastWave) return {
       title: 'THE SERVER HOLDS', color: COLOR.good,
       lines: [`You cleared all ${run.lastWave} waves`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`,
         `Server health: ${run.health}`],
-      buttons: [{ text: 'Play again', main: true, onTap: () => this.scene.start('TrapScene') }],
+      buttons: [{ text: 'Play again', main: true, onTap: () => this.scene.start('TrapScene', {}) }],
     };
     const before = run.health, title = `WAVE ${run.wave} CLEARED`, repaired = run.advance();
     const next = story[waves[run.wave - 1].ai].name;

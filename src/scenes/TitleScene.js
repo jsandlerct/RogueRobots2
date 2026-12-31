@@ -17,7 +17,7 @@ export default class TitleScene extends Phaser.Scene {
     const go = label(this, mid, 870, '[ Click or tap to start ]', 30, COLOR.accent).setOrigin(0.5);
     this.tweens.add({ targets: go, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
     this.add.zone(mid, CANVAS_H / 2, CANVAS_W, CANVAS_H).setInteractive()
-      .once('pointerup', () => this.scene.start('TrapScene'));
-    this.input.keyboard.once('keydown', () => this.scene.start('TrapScene'));
+      .once('pointerup', () => this.scene.start('TrapScene', {}));
+    this.input.keyboard.once('keydown', () => this.scene.start('TrapScene', {}));
   }
 }
