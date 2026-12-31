@@ -5,6 +5,7 @@ import RunState from '../src/core/RunState.js';
 import Rng from '../src/core/Rng.js';
 import { describe, describeChange, describeRange } from '../src/core/Stats.js';
 import { drawJailbreak, drawNormal, obstacle, send } from '../src/core/Upgrades.js';
+import Fresh from '../src/core/Fresh.js';
 import { UPGRADE } from '../src/data/constants.js';
 import { autoPlay } from './autoplay.js';
 
@@ -19,10 +20,14 @@ const count = (stat, style) => prompts.filter(p => p.stat === stat && p.style ==
 
 test('every stat has enough prompts, with unique ids', () => {
   for (const id of Object.keys(stats)) {
-    assert.ok(count(id, 'clear') >= 3 && count(id, 'vague') >= 2 && count(id, 'jailbreak') >= 2, id);
+    assert.ok(count(id, 'clear') >= 8 && count(id, 'vague') >= 5 && count(id, 'jailbreak') >= 4, id);
   }
   assert.equal(new Set(prompts.map(p => p.id)).size, prompts.length);
-  for (const style of ['clear', 'vague', 'jailbreak', 'noPoints', 'hello']) assert.ok(replies[style].length);
+  for (const style of ['clear', 'vague', 'jailbreak', 'noPoints', 'hello']) assert.ok(replies[style].length >= 4);
+  for (const id of Object.keys(stats)) assert.ok(replies.stats[id].length >= 4);
+  for (const line of [...Object.values(replies.stats).flat(), ...Object.values(replies).filter(Array.isArray).flat()]) {
+    assert.ok(line.length <= 90, line);
+  }
 });
 
 test('CLEAR prompts have five short lines and an action that states the real effect', () => {
@@ -63,21 +68,23 @@ test('nothing can be bought without points, past the top rank or by trading a ra
   assert.equal(obstacle(newRun(1, { trapCapacity: 4 }), stats, prompts.find(p => p.stat === 'trapCapacity')), 'max');
 });
 
-test('about 3 in 4 cards are CLEAR, and a used prompt does not come straight back', () => {
-  const rng = new Rng(3), drawn = Array.from({ length: 2000 }, () => drawNormal(prompts, 'moveSpeed', rng, 'moveSpeed_clear_1'));
+test('about 3 in 4 cards are CLEAR, and none repeats before the others had a turn', () => {
+  const rng = new Rng(3), fresh = new Fresh(), drawn = Array.from({ length: 2000 }, () => drawNormal(prompts, 'moveSpeed', rng, fresh));
   const share = drawn.filter(p => p.style === 'clear').length / 2000;
   assert.ok(Math.abs(share - 0.75) < 0.04, `${share}`);
-  assert.ok(drawn.every(p => p.stat === 'moveSpeed' && p.style !== 'jailbreak' && p.id !== 'moveSpeed_clear_1'));
+  assert.ok(drawn.every(p => p.stat === 'moveSpeed' && p.style !== 'jailbreak'));
+  const clear = drawn.filter(p => p.style === 'clear').map(p => p.id), size = count('moveSpeed', 'clear');
+  assert.equal(new Set(clear.slice(0, size)).size, size);
 });
 
 test('a jailbreak joins about 1 screen in 3 from wave 3, and only when it can be used', () => {
   const rng = new Rng(5), run = newRun(2, { moveSpeed: 1 });
-  const drawn = Array.from({ length: 3000 }, () => drawJailbreak(prompts, stats, run, rng)).filter(Boolean);
+  const drawn = Array.from({ length: 3000 }, () => drawJailbreak(prompts, stats, run, rng, new Fresh())).filter(Boolean);
   assert.ok(Math.abs(drawn.length / 3000 - 1 / 3) < 0.04);
   assert.ok(drawn.every(p => p.effect.moveSpeed === -1));       // the only stat with a rank to lose
   run.wave = 2;
-  assert.equal(Array.from({ length: 50 }, () => drawJailbreak(prompts, stats, run, rng)).find(Boolean), undefined);
-  assert.equal(Array.from({ length: 50 }, () => drawJailbreak(prompts, stats, newRun(), rng)).find(Boolean), undefined);
+  assert.equal(Array.from({ length: 50 }, () => drawJailbreak(prompts, stats, run, rng, new Fresh())).find(Boolean), undefined);
+  assert.equal(Array.from({ length: 50 }, () => drawJailbreak(prompts, stats, newRun(), rng, new Fresh())).find(Boolean), undefined);
 });
 
 test('the text shows the same numbers as the spec', () => {

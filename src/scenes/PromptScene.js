@@ -3,6 +3,7 @@ import Phaser from 'phaser';
 import { CANVAS_W, COLOR, MIN_TEXT, UPGRADE } from '../data/constants.js';
 import stats from '../data/stats.json';
 import { prompts, replies } from '../data/prompts.json';
+import { fresh } from '../core/Fresh.js';
 import Rng from '../core/Rng.js';
 import { describeRange } from '../core/Stats.js';
 import { drawJailbreak, drawNormal, obstacle, send } from '../core/Upgrades.js';
@@ -26,9 +27,9 @@ export default class PromptScene extends Phaser.Scene {
 
   create() {
     this.panel = new StatsPanel(this, this.run, stats);
-    this.promptimus = new Promptimus(this, this.panel.bottom + 48, this.rng.pick(replies.hello));
-    const offers = Object.keys(stats).map(stat => drawNormal(prompts, stat, this.rng));
-    const extra = drawJailbreak(prompts, stats, this.run, this.rng);
+    this.promptimus = new Promptimus(this, this.panel.bottom + 48, replies.hello, this.rng);
+    const offers = Object.keys(stats).map(stat => drawNormal(prompts, stat, this.rng, fresh));
+    const extra = drawJailbreak(prompts, stats, this.run, this.rng, fresh);
     if (extra) offers.push(extra);
     this.cards = offers.map((prompt, i) => {
       const at = { x: PAD + (i % 2) * (CARD_W + GAP), y: CARDS_Y + Math.floor(i / 2) * (CARD_H + GAP), w: CARD_W, h: CARD_H };
@@ -63,11 +64,11 @@ export default class PromptScene extends Phaser.Scene {
   send() {
     const card = this.selected;
     if (!card) return;
-    if (!send(this.run, stats, card.prompt)) { this.#say('noPoints'); return; }
-    const { style, stat, id } = card.prompt;
-    this.#say(style);
+    if (!send(this.run, stats, card.prompt)) { this.promptimus.say(replies.noPoints); return; }
+    const { style, stat } = card.prompt;
+    this.promptimus.say(replies[style], replies.stats[stat]);
     if (style === 'jailbreak') { card.prompt = null; card.setVisible(false); }
-    else card.prompt = drawNormal(prompts, stat, this.rng, id);
+    else card.prompt = drawNormal(prompts, stat, this.rng, fresh);
     this.selected = null;
     this.composer.clear(this.run.points ? undefined : 'No points left. Go on to the traps when you are ready.');
     this.refresh();
@@ -96,6 +97,4 @@ export default class PromptScene extends Phaser.Scene {
     }).join('');
     return { gain: line(true), loss: line(false), cost: `Cost ${UPGRADE.cost} pt` };
   }
-
-  #say(kind) { this.promptimus.say(this.rng.pick(replies[kind])); }
 }

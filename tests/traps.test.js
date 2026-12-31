@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import FlowField from '../src/core/FlowField.js';
 import RunState from '../src/core/RunState.js';
+import Fresh from '../src/core/Fresh.js';
 import Rng from '../src/core/Rng.js';
 import Battle from '../src/systems/Battle.js';
 import { canPlace, describeTrap, drawOffer, emptySlots, fillLine, nearestPlace, trapEffect } from '../src/core/Traps.js';
@@ -28,10 +29,11 @@ function setup(type, { trapPower = 0, at = { x: 5, y: 5 } } = {}) {
 }
 const TOUGH = { hp: 500 };
 
-test('each trap has three prompts whose lines fit, even at full trap power', () => {
+test('each trap has six prompts whose lines fit, even at full trap power', () => {
   for (const [id, type] of Object.entries(types)) {
     const mine = prompts.filter(p => p.trap === id);
-    assert.equal(mine.length, 3, id);
+    assert.equal(mine.length, 6, id);
+    assert.ok(data.traps.replies.traps[id].length >= 2);
     assert.equal(new Set(mine.map(p => p.lines.A)).size, 1, `${id}: one Action line`);
     for (const rank of [0, 1, 8]) for (const p of mine) {
       assert.equal(Object.keys(p.lines).join(''), 'CLEAR');
@@ -48,12 +50,12 @@ test('each trap has three prompts whose lines fit, even at full trap power', () 
 test('offers are three different traps, and leave out the ones not unlocked', () => {
   const rng = new Rng(2), seen = new Set();
   for (let i = 0; i < 300; i++) {
-    const offer = drawOffer(data.traps, rng).map(p => p.trap);
+    const offer = drawOffer(data.traps, rng, new Fresh()).map(p => p.trap);
     assert.equal(new Set(offer).size, 3);
     offer.forEach(t => seen.add(t));
   }
   assert.deepEqual([...seen].sort(), Object.keys(types).filter(t => types[t].start).sort());
-  assert.ok(Array.from({ length: 100 }, () => drawOffer(data.traps, rng, ['honeypot'])).flat().some(p => p.trap === 'honeypot'));
+  assert.ok(Array.from({ length: 100 }, () => drawOffer(data.traps, rng, new Fresh(), ['honeypot'])).flat().some(p => p.trap === 'honeypot'));
 });
 
 test('trap capacity adds slots, and trap power raises damage and time but not radius', () => {

@@ -129,5 +129,6 @@ export const CHAIN_RATINGS = [
 ];
 
 export const STICK = { deadPx: 8, fullPx: 56 };
-export const CHAT = { typeMs: 600 };
+export const CHAT = { typeMs: 600, aboutChoice: 0.5 };   // share of replies about the stat or trap itself
+export const CLEAR_NAMES = { C: 'Context', L: 'Limits', E: 'Example', A: 'Action', R: 'Result' };
 export const SAVE_KEY = 'rr2_settings';

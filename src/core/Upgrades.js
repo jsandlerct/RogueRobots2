@@ -18,15 +18,15 @@ export function send(run, stats, prompt) {
   return true;
 }
 
-// A CLEAR prompt 3 times in 4, otherwise a vague one. Never the one just used.
-export function drawNormal(prompts, stat, rng, usedId = null) {
+// A CLEAR prompt 3 times in 4, otherwise a vague one.
+export function drawNormal(prompts, stat, rng, fresh) {
   const style = rng.next() < U.clearShare ? 'clear' : 'vague';
-  return rng.pick(prompts.filter(p => p.stat === stat && p.style === style && p.id !== usedId));
+  return fresh.pick(prompts.filter(p => p.stat === stat && p.style === style), rng);
 }
 
 // An extra card that now and then joins the five normal ones. Null when there is none.
-export function drawJailbreak(prompts, stats, run, rng) {
+export function drawJailbreak(prompts, stats, run, rng, fresh) {
   if (run.wave < U.jailbreakFromWave || rng.next() >= U.jailbreakShare) return null;
   const usable = prompts.filter(p => p.style === 'jailbreak' && [null, 'points'].includes(obstacle(run, stats, p)));
-  return usable.length ? rng.pick(usable) : null;
+  return usable.length ? fresh.pick(usable, rng) : null;
 }

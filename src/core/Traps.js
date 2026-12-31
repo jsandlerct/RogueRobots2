@@ -35,9 +35,9 @@ export const fillLine = (line, effect) => line.replace(/\{(\w+)\}/g, (_, key) =>
 export const trapAction = (prompts, id, effect) => fillLine(prompts.find(p => p.trap === id).lines.A, effect);
 
 // Three different types, each with one of its prompts.
-export function drawOffer({ types, prompts }, rng, unlocked = []) {
+export function drawOffer({ types, prompts }, rng, fresh, unlocked = []) {
   const usable = Object.keys(types).filter(id => types[id].start || unlocked.includes(id));
-  return rng.shuffle(usable).slice(0, TRAP.offers).map(id => rng.pick(prompts.filter(p => p.trap === id)));
+  return rng.shuffle(usable).slice(0, TRAP.offers).map(id => fresh.pick(prompts.filter(p => p.trap === id), rng));
 }
 
 const besideServer = (x, y) => x >= SERVER_MIN - 1 && x <= SERVER_MAX + 1 && y >= SERVER_MIN - 1 && y <= SERVER_MAX + 1;

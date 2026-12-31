@@ -4,6 +4,7 @@ import Battle from '../src/systems/Battle.js';
 import RunState from '../src/core/RunState.js';
 import { canPlace, drawOffer, emptySlots } from '../src/core/Traps.js';
 import FlowField, { DIRS } from '../src/core/FlowField.js';
+import Fresh from '../src/core/Fresh.js';
 import Rng from '../src/core/Rng.js';
 import { STEP } from '../src/data/constants.js';
 
@@ -42,7 +43,7 @@ function chase({ bot, enemies, field }) {
 
 // Picks a random trap for every empty slot and puts it on a way the robots walk.
 function setTraps(data, run, rng) {
-  while (emptySlots(run, data.stats) > 0) run.traps.push({ type: rng.pick(drawOffer(data.traps, rng, Object.keys(data.traps.types))).trap, x: null, y: null });
+  while (emptySlots(run, data.stats) > 0) run.traps.push({ type: rng.pick(drawOffer(data.traps, rng, new Fresh(), Object.keys(data.traps.types))).trap, x: null, y: null });
   const field = new FlowField(data.layouts[run.layout].rows), doors = data.waves[run.wave - 1].doors;
   for (const trap of run.traps) {
     if (trap.x !== null) continue;

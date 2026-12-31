@@ -5,6 +5,7 @@ import layouts from '../data/layouts.json';
 import stats from '../data/stats.json';
 import waves from '../data/waves.json';
 import traps from '../data/traps.json';
+import { fresh } from '../core/Fresh.js';
 import Rng from '../core/Rng.js';
 import RunState from '../core/RunState.js';
 import { statValue } from '../core/Stats.js';
@@ -29,8 +30,9 @@ export default class TrapScene extends Phaser.Scene {
 
   create() {
     if (emptySlots(this.run, stats) <= 0) { this.#place(); return; }
+    this.full = false;
     this.panel = new StatsPanel(this, this.run, stats);
-    this.promptimus = new Promptimus(this, this.panel.bottom + 48, this.rng.pick(traps.replies.offer));
+    this.promptimus = new Promptimus(this, this.panel.bottom + 48, traps.replies.offer, this.rng);
     this.cards = [0, 1, 2].map(i => new PromptCard(this,
       { x: PAD, y: CARDS_Y + i * (CARD_H + GAP), w: CANVAS_W - PAD * 2, h: CARD_H }, c => this.select(c)));
     this.composer = new Composer(this, COMPOSER_Y, COMPOSER_H);
@@ -46,7 +48,7 @@ export default class TrapScene extends Phaser.Scene {
   #effect(id) { return trapEffect(traps.types[id], stats, this.run.ranks.trapPower); }
 
   #offer() {
-    this.offers = drawOffer(traps, this.rng);
+    this.offers = drawOffer(traps, this.rng, fresh);
     this.selected = null;
     const slot = this.run.traps.length + 1, slots = statValue(stats.trapCapacity, this.run.ranks.trapCapacity);
     this.composer.clear(`Trap slot ${slot} of ${slots}. Tap a trap to read its prompt.`);
@@ -72,11 +74,23 @@ export default class TrapScene extends Phaser.Scene {
   }
 
   send() {
+    if (this.full) { this.#place(); return; }
     if (!this.selected) return;
-    this.run.traps.push({ type: this.selected.prompt.trap, x: null, y: null });
-    this.promptimus.say(this.rng.pick(traps.replies.picked));
+    const type = this.selected.prompt.trap;
+    this.run.traps.push({ type, x: null, y: null });
+    this.promptimus.say(traps.replies.picked, traps.replies.traps[type]);
     if (emptySlots(this.run, stats) > 0) this.#offer();
-    else this.#place();
+    else this.#showFull();
+  }
+
+  // Stays on screen after the last pick, so that its reply can be read.
+  #showFull() {
+    this.full = true;
+    this.selected = null;
+    this.cards.forEach(card => card.setVisible(false));
+    const names = this.run.traps.map(t => traps.types[t.type].name).join(', ');
+    this.composer.clear(`Every slot is full: ${names}.`);
+    this.sendButton.setText('Place the traps');
   }
 
   #place() { this.scene.start('PlacementScene', { run: this.run }); }
