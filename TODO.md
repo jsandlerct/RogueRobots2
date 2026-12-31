@@ -11,6 +11,7 @@
 Version 1.1, not public yet (`package.json` still says 1.0.0, because changing it deploys):
 
 - Volume sliders, and the first game's attack sounds (`attackSound` in `enemies.json`).
+- More health for the seven robots that arrive from wave 9 on. Simulated full runs, 20 of each: won 8 to 11 without permanent upgrades, 17 to 20 with six of them.
 - Test builds show their own label: `VITE_LABEL="v1.1 test" npm run build`.
 
 Notes from sprint 7:

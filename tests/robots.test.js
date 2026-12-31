@@ -58,10 +58,10 @@ test('Commandos land 1 s later, at least 4 steps from the server', () => {
 
 test('Medibots heal 1 health every 3 s, never past full, and never attack', () => {
   const t = empty(), medic = t.enemies.spawn('medibot', 3.5, 3.5), hurt = t.enemies.spawn('tankbot', 4.5, 3.5);
-  hurt.hp = 5;
+  hurt.hp = hurt.maxHp - 2;
   t.enemies.stun(medic, 99); t.enemies.stun(hurt, 99);
-  t.go(3.1); assert.equal(hurt.hp, 6);
-  t.go(9); assert.equal(hurt.hp, 7);
+  t.go(3.1); assert.equal(hurt.hp, hurt.maxHp - 1);
+  t.go(9); assert.equal(hurt.hp, hurt.maxHp);
   const u = empty();
   u.enemies.spawn('medibot', 8.5, 6);
   u.go(6);

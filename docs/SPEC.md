@@ -328,7 +328,7 @@ Trap power multiplies trap damage and duration. It also widens a trap’s radius
 
 ## Enemies
 
-The game uses 15 robot types from the first game. Where possible, a type first appears with the AI that favored it there: Clippy brings Spambots, SpaceNet brings Cannonbots. Health, damage, range and armor come from the first game’s `units.json`. Move speed is in tiles per second, slower than before so that a fight has time to develop. Weight is new and decides how far a punch sends a robot.
+The game uses 15 robot types from the first game. Where possible, a type first appears with the AI that favored it there: Clippy brings Spambots, SpaceNet brings Cannonbots. Health, damage, range and armor come from the first game’s `units.json`. From wave 9 on, the new robots have more health than there, to keep up with Punchbot’s upgrades. Move speed is in tiles per second, slower than before so that a fight has time to develop. Weight is new and decides how far a punch sends a robot.
 
 | Robot | First wave | Health | Damage | Seconds between attacks | Range | Armor | Speed | Weight | Behavior |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -340,13 +340,13 @@ The game uses 15 robot types from the first game. Where possible, a type first a
 | Floatbot | 5 | 3 | 2 | 1 | 1 | 0 | 1.4 | 0.7 | Flies straight over walls and traps |
 | Spawnbot | 6 | 3 | 0 | None | 1 | 0 | 1.2 | 1.5 | Bursts into 3 Bugs after 5 s |
 | Zapbot | 7 | 3 | 2 | 1 | 3 | 0 | 1.5 | 1 | Shoots the server from range |
-| Commando | 9 | 5 | 2 | 1 | 1 | 0 | 1.6 | 1.5 | Drops from the ceiling onto a random floor tile at least 4 steps from the server. A shadow shows where 1 s before |
-| Medibot | 10 | 3 | 0 | None | 3 | 0 | 1.1 | 1 | Heals 1 health to a nearby robot every 3 s |
-| Tankbot | 11 | 7 | 2 | 1 | 1 | 1 | 0.9 | 3 | Heavy, so it barely moves without attack power |
-| Snipebot | 13 | 3 | 5 | 5 | 7 | 0 | 1.1 | 1 | Hits the server from near the door |
-| Cannonbot | 14 | 10 | 5 | 3 | 5 | 1 | 0.8 | 4 | Long-range server damage |
-| Carrierbot | 15 | 10 | 1 | 3 | 2 | 1 | 0.6 | 5 | Releases a hostile Punchbot every 10 s |
-| Juggernaut | 15 | 20 | 7 | 3 | 2 | 2 | 0.5 | 8 | The Board’s final attack, one only |
+| Commando | 9 | 8 | 2 | 1 | 1 | 0 | 1.6 | 1.5 | Drops from the ceiling onto a random floor tile at least 4 steps from the server. A shadow shows where 1 s before |
+| Medibot | 10 | 6 | 0 | None | 3 | 0 | 1.1 | 1 | Heals 1 health to a nearby robot every 3 s |
+| Tankbot | 11 | 16 | 2 | 1 | 1 | 1 | 0.9 | 3 | Heavy, so it barely moves without attack power |
+| Snipebot | 13 | 6 | 5 | 5 | 7 | 0 | 1.1 | 1 | Hits the server from near the door |
+| Cannonbot | 14 | 20 | 5 | 3 | 5 | 1 | 0.8 | 4 | Long-range server damage |
+| Carrierbot | 15 | 30 | 1 | 3 | 2 | 1 | 0.6 | 5 | Releases a hostile Punchbot every 10 s |
+| Juggernaut | 15 | 60 | 7 | 3 | 2 | 2 | 0.5 | 8 | The Board’s final attack, one only |
 
 Health rises 4% per wave after the first, rounded up. Range is measured to the edge of the server, and walls do not block shots.
 
