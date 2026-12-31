@@ -5,11 +5,12 @@ import WaveDirector from '../core/WaveDirector.js';
 import Punchbot from '../entities/Punchbot.js';
 import EnemySystem from './EnemySystem.js';
 import PunchSystem from './PunchSystem.js';
+import TrapSystem from './TrapSystem.js';
 import { WAVE } from '../data/constants.js';
 
 export default class Battle {
-  // data holds the parsed layouts, enemies, stats and waves files. onEvent receives everything
-  // Physics reports, plus 'punch', 'serverHit', 'blast' and 'alarm'.
+  // data holds the parsed layouts, enemies, stats, waves and traps files. onEvent receives everything
+  // Physics reports, plus 'punch', 'serverHit', 'blast', 'alarm' and what TrapSystem does.
   constructor(run, data, rng, onEvent = () => {}) {
     const wave = data.waves[run.wave - 1];
     this.run = run;
@@ -25,6 +26,9 @@ export default class Battle {
     this.bot = new Punchbot(data.stats);
     this.bot.ranks = run.ranks;
     this.punches = new PunchSystem(this.bot, this.enemies, this.physics, hit => this.emit({ type: 'punch', ...hit }));
+    this.traps = new TrapSystem({
+      run, rng, field: this.field, physics: this.physics, enemies: this.enemies, types: data.traps.types, stats: data.stats, emit: this.emit,
+    });
     const doors = this.field.doors.filter(d => wave.doors.includes(d.id));
     this.director = new WaveDirector({ ...wave, doors }, rng);
   }
@@ -35,6 +39,7 @@ export default class Battle {
   step(input, dt) {
     this.bot.step(input, this.physics, dt);
     this.punches.step(dt);
+    this.traps.step(dt);
     this.enemies.step(dt);
     this.director.step(dt, (type, door) => this.enemies.spawnAtDoor(type, door), door => this.emit({ type: 'alarm', door }));
   }
@@ -45,11 +50,11 @@ export default class Battle {
   }
 
   #onPhysics(event) {
-    if (event.type === 'kill') { this.kills++; this.run.kills++; }
+    if (event.type === 'kill') { this.kills++; this.run.kills++; this.traps.onKill(event.body); }
     this.emit(event);
     if (event.type === 'explode' && event.body.stats?.blast) {
       this.emit({ type: 'blast', body: event.body, radius: event.body.stats.blast.radius });
-      this.enemies.blast(event.body);
+      this.enemies.blast(event.body, event.body.stats.blast);
     }
     this.bestChain = Math.max(this.bestChain, event.chain?.size ?? 0);
     this.run.bestChain = Math.max(this.run.bestChain, this.bestChain);

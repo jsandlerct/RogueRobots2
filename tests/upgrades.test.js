@@ -10,7 +10,6 @@ import { autoPlay } from './autoplay.js';
 
 const json = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)));
 const stats = json('stats'), { prompts, replies } = json('prompts');
-const open = Object.fromEntries(Object.entries(stats).map(([id, s]) => [id, { ...s, locked: undefined }]));
 const newRun = (points = 9, ranks = {}) => {
   const run = new RunState(['openPlan'], 5, new Rng(1));
   Object.assign(run.ranks, ranks);
@@ -42,7 +41,7 @@ test('CLEAR prompts have five short lines and an action that states the real eff
 test('sending each prompt changes exactly the ranks it lists, for 1 point', () => {
   for (const p of prompts) {
     const mid = Object.fromEntries(Object.keys(stats).map(id => [id, 2])), run = newRun(3, mid);
-    assert.ok(send(run, open, p), p.id);
+    assert.ok(send(run, stats, p), p.id);
     assert.equal(run.points, 2);
     for (const id of Object.keys(stats)) assert.equal(run.ranks[id] - 2, p.effect[id] ?? 0, p.id);
     const gains = Object.values(p.effect).filter(by => by > 0), losses = Object.entries(p.effect).filter(([, by]) => by < 0);
@@ -61,7 +60,7 @@ test('nothing can be bought without points, past the top rank or by trading a ra
   assert.equal(obstacle(newRun(1, { attackPower: 8 }), stats, power), 'max');
   assert.equal(obstacle(newRun(1, { attackPower: 7, moveSpeed: 1 }), stats, jail), 'max');
   assert.equal(obstacle(newRun(1), stats, jail), 'floor');
-  assert.equal(obstacle(newRun(1), stats, prompts.find(p => p.stat === 'trapPower')), 'locked');
+  assert.equal(obstacle(newRun(1, { trapCapacity: 4 }), stats, prompts.find(p => p.stat === 'trapCapacity')), 'max');
 });
 
 test('about 3 in 4 cards are CLEAR, and a used prompt does not come straight back', () => {
@@ -75,7 +74,7 @@ test('a jailbreak joins about 1 screen in 3 from wave 3, and only when it can be
   const rng = new Rng(5), run = newRun(2, { moveSpeed: 1 });
   const drawn = Array.from({ length: 3000 }, () => drawJailbreak(prompts, stats, run, rng)).filter(Boolean);
   assert.ok(Math.abs(drawn.length / 3000 - 1 / 3) < 0.04);
-  assert.ok(drawn.every(p => p.stat === 'attackPower'));        // the only one that can lower move speed
+  assert.ok(drawn.every(p => p.effect.moveSpeed === -1));       // the only stat with a rank to lose
   run.wave = 2;
   assert.equal(Array.from({ length: 50 }, () => drawJailbreak(prompts, stats, run, rng)).find(Boolean), undefined);
   assert.equal(Array.from({ length: 50 }, () => drawJailbreak(prompts, stats, newRun(), rng)).find(Boolean), undefined);
@@ -95,7 +94,7 @@ test('clearing a wave pays 2 points, and each combat stat protects the server', 
   const run = newRun(0);
   run.advance();
   assert.deepEqual([run.points, run.wave], [2, 4]);
-  const data = { layouts: json('layouts'), enemies: json('enemies'), stats, waves: json('waves') };
+  const data = { layouts: json('layouts'), enemies: json('enemies'), stats, waves: json('waves'), traps: json('traps') };
   const hurt = plan => [1, 2, 3, 4, 5, 6, 7, 8].reduce((sum, seed) => sum
     + autoPlay(data, seed, 'chase', plan).waves.reduce((a, w) => a + w.hurt, 0), 0);
   const plain = hurt([]);

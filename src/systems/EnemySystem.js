@@ -11,6 +11,7 @@ export default class EnemySystem {
   constructor(field, physics, rng, types, { healthScale = 1, onAttack = () => {} } = {}) {
     Object.assign(this, { field, physics, rng, types, healthScale, onAttack });
     this.list = [];
+    this.errand = () => null;                      // TrapSystem sends robots elsewhere with this
   }
 
   spawn(type, x, y, heading = null) {
@@ -26,16 +27,18 @@ export default class EnemySystem {
   }
 
   spawnAtDoor(type, door) {
-    return this.spawn(type, door.x + 0.5, door.y + 0.5, door.dir);
+    const enemy = this.spawn(type, door.x + 0.5, door.y + 0.5, door.dir);
+    if (enemy) enemy.door = door;
+    return enemy;
   }
 
   step(dt) {
     for (const e of this.list) {
       e.lastX = e.x;
       e.lastY = e.y;
-      if (e.state === 'recovering' && (e.timer -= dt) <= 0) {
-        e.state = 'walking';
-        e.goal = e.heading = e.chain = null;
+      if ((e.state === 'recovering' || e.state === 'stunned') && (e.timer -= dt) <= 0) {
+        this.#walkOn(e);
+        e.chain = null;
       }
       if (e.state === 'attacking') this.#attack(e, dt);
       if (e.state === 'walking') this.#walk(e, dt);
@@ -45,17 +48,34 @@ export default class EnemySystem {
     this.list = this.list.filter(e => e.state !== 'gone');
   }
 
+  #walkOn(e) {
+    e.state = 'walking';
+    e.goal = e.heading = e.lure = null;
+  }
+
+  stun(e, seconds) {
+    e.timer = e.state === 'stunned' ? Math.max(e.timer, seconds) : seconds;
+    e.state = 'stunned';
+    e.lure = null;
+  }
+
   #walk(e, dt) {
-    if (this.#serverGap(e) <= e.radius + ENEMY.attackGap) {
+    const errand = this.errand(e);
+    if (errand !== e.errand) {
+      e.errand = errand;
+      e.goal = e.heading = null;
+    }
+    if (errand && Math.hypot(errand.x - e.x, errand.y - e.y) <= errand.reach) { errand.arrive(e); return; }
+    if (!errand && this.#serverGap(e) <= e.radius + ENEMY.attackGap) {
       this.#startAttack(e);
       return;
     }
-    if (e.floats) e.goal = SERVER_MID;             // straight there, over everything
+    if (e.floats) e.goal = errand ?? SERVER_MID;             // straight there, over everything
     else if (!e.goal || Math.hypot(e.goal.x - e.x, e.goal.y - e.y) < ENEMY.arrive) this.#chooseGoal(e);
     if (this.#blocked(e, dt)) return;
     const dx = e.goal.x - e.x, dy = e.goal.y - e.y;
     const far = Math.hypot(dx, dy) || 1;
-    const move = Math.min(far, e.stats.speed * dt);
+    const move = Math.min(far, e.stats.speed * e.slow * dt);
     e.x += dx / far * move;
     e.y += dy / far * move;
     if (Math.abs(dx) > ENEMY.arrive) e.faceLeft = dx < 0;
@@ -68,14 +88,23 @@ export default class EnemySystem {
     if (e.markTime > 0) return false;
     const moved = Math.hypot(e.x - e.markX, e.y - e.markY);
     Object.assign(e, { markTime: ENEMY.stuckTime, markX: e.x, markY: e.y });
-    if (moved >= ENEMY.stuckMove) return false;
-    if (this.#serverGap(e) <= ENEMY.crowdReach) {
+    if (moved >= ENEMY.stuckMove * e.slow) return false;
+    if (e.errand) {
+      if (Math.hypot(e.errand.x - e.x, e.errand.y - e.y) <= (e.errand.crowdReach ?? 0)) { e.errand.arrive(e); return true; }
+    } else if (this.#serverGap(e) <= ENEMY.crowdReach) {
       this.#startAttack(e);
       return true;
     }
     e.lane = this.#lane();
     if (!e.floats) this.#chooseGoal(e);
     return false;
+  }
+
+  // Robots around a Honeypot hit it for as long as it lasts, and the server is spared.
+  attackLure(e, lure) {
+    e.state = 'attacking';
+    e.timer = ENEMY.windup;
+    e.lure = lure;
   }
 
   #startAttack(e) {
@@ -85,21 +114,18 @@ export default class EnemySystem {
   }
 
   #attack(e, dt) {
-    if (this.#serverGap(e) > e.reach) {        // shoved away by the crowd
-      e.state = 'walking';
-      e.goal = e.heading = null;
-      return;
-    }
+    const done = e.lure ? e.lure.left <= 0 : this.errand(e) || this.#serverGap(e) > e.reach;
+    if (done) { this.#walkOn(e); return; }         // shoved away, or called somewhere else
     e.timer -= dt;
     if (e.timer > 0) return;
     e.timer += e.stats.attackEvery;
     if (e.stats.blast) e.state = 'gone';           // a Boombot attacks once
-    this.onAttack(e);
+    if (!e.lure) this.onAttack(e);
   }
 
-  // A Boombot destroyed before it reached the server takes its neighbors with it.
-  blast(source) {
-    const { radius, damage } = source.stats.blast, chain = source.chain;
+  // Hurts every robot near a point: a Boomtrap, or a Boombot that was destroyed.
+  blast(source, { radius, damage }) {
+    const chain = source.chain;
     for (const e of this.list) {
       if (e === source || e.state === 'gone' || e.state === 'wreck') continue;
       if (Math.hypot(e.x - source.x, e.y - source.y) - e.radius > radius) continue;
@@ -114,7 +140,8 @@ export default class EnemySystem {
 
   #chooseGoal(e) {
     const tx = Math.floor(e.x), ty = Math.floor(e.y);
-    const dir = this.field.next(tx, ty, e.heading, this.rng);
+    const dir = this.field.next(tx, ty, e.heading, this.rng, e.errand?.dist);
+    if (!dir && e.errand) { e.goal = { x: e.errand.x, y: e.errand.y }; return; }
     if (!dir) {                                   // beside the server: close the last gap
       e.goal = { ...SERVER_MID };
       if (tx >= SERVER_MIN && tx <= SERVER_MAX) e.goal.x = e.x;

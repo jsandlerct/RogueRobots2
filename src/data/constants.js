@@ -61,6 +61,15 @@ export const WAVE = {
 
 export const RUN = { serverHealth: 100, repair: 25, layoutEvery: 5, pointsPerWave: 2 };
 
+export const TRAP = {
+  offers: 3,
+  pullSpeed: 4, clump: 0.15, holdTime: 0.1,       // Context Window
+  lureReach: 0.7, lureCrowd: 1.6,                 // Honeypot: how close robots come
+  shoveGap: 0.12, shovePush: 0.35,                // Prompt Injection
+  grabReach: 0.35, doorReach: 0.4,
+  tapReach: 1.1,                                  // placing: how far a tap may be from a free tile
+};
+
 export const UPGRADE = { cost: 1, clearShare: 0.75, jailbreakShare: 1 / 3, jailbreakFromWave: 3, clearLineMax: 45 };
 
 // ── Screen ────────────────────────────────────────────────────────────────────
@@ -89,11 +98,12 @@ export const COLOR = {
   button: 0x1b2438, buttonOn: 0x2c4a7a, buttonEdge: 0x4a5a7c,
   hit: 0xfff3c4, spark: 0xffd23e, ember: 0xff6a2b, smoke: 0x9aa4b8, scrap: 0xa9b4c8, aim: 0xffd23e,
   health: 0x5dffb0, healthLow: 0xffb52e, healthDire: 0xff4a4a, scrim: 0x070910,
+  stunned: 0x7fb4ff, slowed: 0xb8c4d8, lit: 0xffd23e, route: 0xffb52e,
   untinted: 0xffffff, enemy: 0xffa07c, wreck: 0x6a5a55,
   shadow: 0x000000, scorch: 0x0a0c12,
 };
 
-export const DEPTH = { floor: 0, decal: 1, shadow: 2, aim: 3, actors: 10, fx: 2000, hud: 3000, stick: 3100, overlay: 3200 };
+export const DEPTH = { floor: 0, decal: 1, shadow: 2, trap: 1.8, aim: 3, actors: 10, fx: 2000, hud: 3000, stick: 3100, overlay: 3200 };
 
 // ── Impact effects ────────────────────────────────────────────────────────────
 export const FX = {

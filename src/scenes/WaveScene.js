@@ -5,12 +5,13 @@ import layouts from '../data/layouts.json';
 import enemies from '../data/enemies.json';
 import stats from '../data/stats.json';
 import waves from '../data/waves.json';
+import traps from '../data/traps.json';
 import story from '../data/story.json';
 import Rng from '../core/Rng.js';
-import RunState from '../core/RunState.js';
 import { loadSettings, saveSettings } from '../core/Settings.js';
 import Battle from '../systems/Battle.js';
 import ActorView from '../systems/ActorView.js';
+import TrapView from '../systems/TrapView.js';
 import RoomView from '../systems/RoomView.js';
 import ServerView from '../systems/ServerView.js';
 import ImpactFx from '../systems/ImpactFx.js';
@@ -20,7 +21,7 @@ import ChainCounter from '../ui/ChainCounter.js';
 import Hud from '../ui/Hud.js';
 import Overlay from '../ui/Overlay.js';
 
-const DATA = { layouts, enemies, stats, waves };
+const DATA = { layouts, enemies, stats, waves, traps };
 const SERVER_MID = (SERVER_MIN + SERVER_MAX + 1) / 2;
 const onOff = on => (on ? 'on' : 'off');
 
@@ -29,7 +30,7 @@ export default class WaveScene extends Phaser.Scene {
 
   init(data) {
     this.rng = new Rng(Date.now());
-    this.run = data.run ?? new RunState(Object.keys(layouts), waves.length, this.rng);
+    this.run = data.run;
   }
 
   create() {
@@ -37,6 +38,7 @@ export default class WaveScene extends Phaser.Scene {
     this.battle = new Battle(this.run, DATA, this.rng, e => this.#onEvent(e));
     this.room = new RoomView(this, this.battle.field);
     this.server = new ServerView(this, this.run.health / this.run.maxHealth);
+    this.traps = new TrapView(this, traps.types);
     this.actors = new ActorView(this, this.battle.bot);
     this.fx = new ImpactFx(this, this.actors, new AudioSystem(this, this.settings), this.settings);
     this.controls = new InputSystem(this);
@@ -58,6 +60,7 @@ export default class WaveScene extends Phaser.Scene {
     const ms = Math.min(delta, MAX_FRAME_MS);
     this.#simulate(ms);
     this.actors.draw(this.battle.enemies.list, this.lag / STEP, ms);
+    this.traps.draw(this.battle.traps);
     this.fx.update(ms, this.battle.enemies.list);
     this.chains.update(ms);
     this.controls.draw();
@@ -83,6 +86,7 @@ export default class WaveScene extends Phaser.Scene {
   #onEvent(event) {
     this.fx.onEvent(event);
     if (event.chain) this.chains.show(event.chain);
+    this.traps.onEvent(event);
     if (event.type === 'alarm') this.room.warn(event.door);
     if (event.type === 'serverHit') this.server.hurt(this.run.health / this.run.maxHealth);
   }
@@ -102,13 +106,13 @@ export default class WaveScene extends Phaser.Scene {
     if (run.lost) return {
       title: 'SERVER DESTROYED', color: COLOR.bad,
       lines: [`You reached wave ${run.wave}`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`],
-      buttons: [{ text: 'Try again from wave 1', main: true, onTap: () => this.scene.restart({}) }],
+      buttons: [{ text: 'Try again from wave 1', main: true, onTap: () => this.scene.start('TrapScene') }],
     };
     if (run.isLastWave) return {
       title: 'THE SERVER HOLDS', color: COLOR.good,
       lines: [`You cleared all ${run.lastWave} waves`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`,
         `Server health: ${run.health}`],
-      buttons: [{ text: 'Play again', main: true, onTap: () => this.scene.restart({}) }],
+      buttons: [{ text: 'Play again', main: true, onTap: () => this.scene.start('TrapScene') }],
     };
     const before = run.health, title = `WAVE ${run.wave} CLEARED`, repaired = run.advance();
     const next = story[waves[run.wave - 1].ai].name;

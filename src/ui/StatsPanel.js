@@ -16,12 +16,12 @@ export default class StatsPanel {
     label(scene, X.name, TOP + 10, 'MODEL CARD: PUNCHBOT', 24, COLOR.accent);
     this.points = label(scene, CANVAS_W - PAD - 14, TOP + 10, '', 24).setOrigin(1, 0);
     this.rows = Object.entries(stats).map(([id, stat], i) => {
-      const y = TOP + HEAD + i * ROW, color = stat.locked ? COLOR.dim : COLOR.text;
-      label(scene, X.name, y, stat.name, MIN_TEXT, color);
+      const y = TOP + HEAD + i * ROW;
+      label(scene, X.name, y, stat.name, MIN_TEXT);
       return {
         id,
-        rank: label(scene, X.rank, y, '', MIN_TEXT, color),
-        value: label(scene, X.value, y, '', MIN_TEXT, color),
+        rank: label(scene, X.rank, y, '', MIN_TEXT),
+        value: label(scene, X.value, y, '', MIN_TEXT),
         change: label(scene, CANVAS_W - PAD - 14, y, '', MIN_TEXT).setOrigin(1, 0),
       };
     });
@@ -33,7 +33,7 @@ export default class StatsPanel {
     this.points.setText(`Points: ${this.run.points}`);
     for (const { id, rank, value, change } of this.rows) {
       const stat = this.stats[id], by = effect[id] ?? 0;
-      const color = by > 0 ? UP : by < 0 ? DOWN : stat.locked ? COLOR.dim : COLOR.text;
+      const color = by > 0 ? UP : by < 0 ? DOWN : COLOR.text;
       rank.setText(this.run.ranks[id] + by).setColor(color);
       value.setText(describe(stat, this.run.ranks[id] + by)).setColor(color);
       change.setText(by ? describeChange(stat, by) : '').setColor(color);

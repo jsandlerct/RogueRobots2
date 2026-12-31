@@ -22,6 +22,12 @@ export default class Enemy {
     this.markX = this.markY = -1;        // where it was at the last check for being stuck
     this.markTime = 0;
     this.reach = 0;
+    this.door = null;                    // where it came in
+    this.slow = 1;                       // speed factor, set by traps
+    this.errand = null;                  // where it goes instead of the server
+    this.lure = null;                    // the Honeypot it is attacking
+    this.leaving = null;                 // set by a Prompt Injection
+    this.loot = null;                    // the trap a Scavenger carries
     this.timer = 0;
     this.link = 0;
     this.chain = null;

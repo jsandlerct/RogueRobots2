@@ -16,9 +16,15 @@ export default class Physics {
   }
 
   punch(body, dirX, dirY, speed, damage) {
+    const chain = this.throwBody(body, dirX, dirY, speed);
+    this.damage(body, damage);
+    return chain;
+  }
+
+  // Sends a robot flying without hurting it, as the start of a new chain.
+  throwBody(body, dirX, dirY, speed) {
     const chain = { id: this.nextChain++, robots: new Set([body]), size: 1, kills: 0 };
     this.#launch(body, dirX * speed, dirY * speed, 0, chain);
-    this.damage(body, damage);
     return chain;
   }
 
@@ -167,9 +173,12 @@ export default class Physics {
     return body.x < d || body.y < d || body.x > COLS - d || body.y > ROWS - d;
   }
 
+  // A robot that walks out of a door by itself counts as destroyed too.
+  leave(body) { this.#eject(body); }
+
   #eject(body) {
-    if (body.state === 'flying') {
-      body.chain.kills++;
+    if (body.state !== 'wreck') {
+      if (body.chain) body.chain.kills++;
       this.emit({ type: 'kill', body, chain: body.chain });
     }
     body.state = 'gone';

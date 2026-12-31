@@ -10,7 +10,7 @@ import { STEP, WAVE } from '../src/data/constants.js';
 import { autoPlay } from './autoplay.js';
 
 const json = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)));
-const data = { layouts: json('layouts'), enemies: json('enemies'), stats: json('stats'), waves: json('waves') };
+const data = { layouts: json('layouts'), enemies: json('enemies'), stats: json('stats'), waves: json('waves'), traps: json('traps') };
 const story = json('story');
 const TOTALS = [12, 15, 18, 22, 29];
 const STILL = { x: 0, y: 0 };

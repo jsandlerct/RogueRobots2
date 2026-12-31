@@ -13,11 +13,12 @@ export default class PromptCard {
   }
 
   // blocked is the reason it can't be bought, or null.
-  show(prompt, { title, blocked, reason, selected }) {
+  // sub replaces the prompt style under the title.
+  show(prompt, { title, sub, blocked, reason, selected }) {
     this.prompt = prompt;
     const risky = prompt.style === 'jailbreak';
     this.title.setText(title).setColor(blocked ? COLOR.dim : risky ? COLOR.bad : COLOR.text);
-    this.sub.setText(blocked && reason ? reason : STYLE_NAME[prompt.style]);
+    this.sub.setText(blocked && reason ? reason : sub ?? STYLE_NAME[prompt.style]);
     this.box.setFillStyle(selected ? COLOR.buttonOn : COLOR.button)
       .setStrokeStyle(selected ? 4 : 2, risky ? COLOR.healthDire : selected ? COLOR.rackEdge : COLOR.buttonEdge);
   }

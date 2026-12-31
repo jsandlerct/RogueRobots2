@@ -1,11 +1,10 @@
 // Which upgrade prompts are on offer, and what sending one does to the run.
 import { UPGRADE as U } from '../data/constants.js';
 
-// Why a prompt can't be sent: 'locked', 'max', 'floor' or 'points'. Null when it can.
+// Why a prompt can't be sent: 'max', 'floor' or 'points'. Null when it can.
 export function obstacle(run, stats, { effect }) {
   for (const [stat, by] of Object.entries(effect)) {
     const rank = run.ranks[stat] + by;
-    if (stats[stat].locked) return 'locked';
     if (rank > stats[stat].maxRank) return 'max';
     if (rank < 0) return 'floor';
   }

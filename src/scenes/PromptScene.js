@@ -9,6 +9,7 @@ import { drawJailbreak, drawNormal, obstacle, send } from '../core/Upgrades.js';
 import Button, { label } from '../ui/Button.js';
 import Composer from '../ui/Composer.js';
 import PromptCard from '../ui/PromptCard.js';
+import Promptimus from '../ui/Promptimus.js';
 import StatsPanel from '../ui/StatsPanel.js';
 
 const PAD = 20, GAP = 8, CARD_H = 82;
@@ -25,7 +26,7 @@ export default class PromptScene extends Phaser.Scene {
 
   create() {
     this.panel = new StatsPanel(this, this.run, stats);
-    this.#chat();
+    this.promptimus = new Promptimus(this, this.panel.bottom + 48, this.rng.pick(replies.hello));
     const offers = Object.keys(stats).map(stat => drawNormal(prompts, stat, this.rng));
     const extra = drawJailbreak(prompts, stats, this.run, this.rng);
     if (extra) offers.push(extra);
@@ -38,7 +39,7 @@ export default class PromptScene extends Phaser.Scene {
     this.composer = new Composer(this, COMPOSER_Y, COMPOSER_H);
     this.sendButton = new Button(this, PAD, BUTTONS_Y, 220, BUTTON_H, 'Send', () => this.send());
     this.nextButton = new Button(this, PAD + 220 + GAP, BUTTONS_Y, CANVAS_W - PAD * 2 - 220 - GAP, BUTTON_H, '',
-      () => this.scene.start('WaveScene', { run: this.run }));
+      () => this.scene.start('TrapScene', { run: this.run }));
     label(this, CANVAS_W / 2, 938, 'Promptimus can make mistakes. Check important punches.', MIN_TEXT, COLOR.dim).setOrigin(0.5);
     this.selected = null;
     this.input.keyboard.on('keydown-ENTER', e => { if (!e.repeat) this.send(); });
@@ -47,14 +48,6 @@ export default class PromptScene extends Phaser.Scene {
   }
 
   update(_, delta) { this.composer.update(delta); }
-
-  #chat() {
-    const y = this.panel.bottom + 48;
-    this.add.circle(PAD + 30, y, 28, COLOR.button).setStrokeStyle(3, COLOR.rackEdge);
-    label(this, PAD + 30, y, 'P', 30).setOrigin(0.5).setTint(COLOR.rackEdge);
-    this.reply = label(this, PAD + 76, y, this.rng.pick(replies.hello), 24).setOrigin(0, 0.5).setAlign('left')
-      .setWordWrapWidth(CANVAS_W - PAD * 2 - 80);
-  }
 
   // Tapping the chosen card again finishes the typing.
   select(card) {
@@ -76,7 +69,7 @@ export default class PromptScene extends Phaser.Scene {
     if (style === 'jailbreak') { card.prompt = null; card.setVisible(false); }
     else card.prompt = drawNormal(prompts, stat, this.rng, id);
     this.selected = null;
-    this.composer.clear(this.run.points ? undefined : 'No points left. Start the wave when you are ready.');
+    this.composer.clear(this.run.points ? undefined : 'No points left. Go on to the traps when you are ready.');
     this.refresh();
   }
 
@@ -84,13 +77,13 @@ export default class PromptScene extends Phaser.Scene {
     for (const card of this.cards) if (card.prompt) {
       const { stat, effect } = card.prompt, info = stats[stat], rank = this.run.ranks[stat];
       const blocked = obstacle(this.run, stats, card.prompt);
-      const reason = { locked: info.locked, max: 'Highest rank', floor: 'Nothing left to trade' }[blocked];
-      const title = blocked === 'locked' || blocked === 'max' ? info.name : `${info.name} ${rank} > ${rank + effect[stat]}`;
+      const reason = { max: 'Highest rank', floor: 'Nothing left to trade' }[blocked];
+      const title = blocked === 'max' ? info.name : `${info.name} ${rank} > ${rank + effect[stat]}`;
       card.show(card.prompt, { title, blocked, reason, selected: card === this.selected });
     }
     this.panel.show(this.selected?.prompt.effect);
-    const { points, wave } = this.run;
-    this.nextButton.setText(points ? `Start wave ${wave} (save ${points} ${points === 1 ? 'point' : 'points'})` : `Start wave ${wave}`);
+    const { points } = this.run;
+    this.nextButton.setText(points ? `Next: traps (save ${points} ${points === 1 ? 'point' : 'points'})` : 'Next: traps');
     this.sendButton.box.setAlpha(this.selected ? 1 : 0.4);
     this.sendButton.text.setAlpha(this.selected ? 1 : 0.4);
   }
@@ -104,5 +97,5 @@ export default class PromptScene extends Phaser.Scene {
     return { gain: line(true), loss: line(false), cost: `Cost ${UPGRADE.cost} pt` };
   }
 
-  #say(kind) { this.reply.setText(this.rng.pick(replies[kind])); }
+  #say(kind) { this.promptimus.say(this.rng.pick(replies[kind])); }
 }

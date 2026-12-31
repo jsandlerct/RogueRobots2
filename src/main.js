@@ -4,6 +4,8 @@ import BootScene from './scenes/BootScene.js';
 import TitleScene from './scenes/TitleScene.js';
 import WaveScene from './scenes/WaveScene.js';
 import PromptScene from './scenes/PromptScene.js';
+import TrapScene from './scenes/TrapScene.js';
+import PlacementScene from './scenes/PlacementScene.js';
 
 const FONT_WAIT_MS = 1500;
 const fontReady = document.fonts?.load(`20px ${FONT}`).catch(() => {});
@@ -18,7 +20,7 @@ Promise.race([fontReady, giveUp]).then(() => {
     backgroundColor: COLOR.bg,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     input: { activePointers: 3 },
-    scene: [BootScene, TitleScene, WaveScene, PromptScene],
+    scene: [BootScene, TitleScene, PromptScene, TrapScene, PlacementScene, WaveScene],
   });
   if (import.meta.env.DEV || location.hash === '#debug') window.game = game;
 });

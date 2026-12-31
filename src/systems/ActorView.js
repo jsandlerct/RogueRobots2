@@ -76,14 +76,20 @@ export default class ActorView {
       v.sprite.stop().setFrame(0);
     } else {
       v.spin = 0;
-      if (e.state === 'recovering') v.sprite.stop().setFrame(0);
+      if (e.state === 'recovering' || e.state === 'stunned') v.sprite.stop().setFrame(0);
       else v.sprite.play(`${e.stats.sheet}_${e.state === 'attacking' ? 'attack' : 'walk'}`, true);
       v.sprite.setFlipX(e.faceLeft);
     }
     const s = Math.max(0, v.squash / FX.squashMs) * FX.squash;
     const across = Math.abs(Math.cos(v.dir));
     v.sprite.setRotation(v.spin).setScale(scale * (1 + s * (1 - 2 * across)), scale * (1 - s * (1 - 2 * across)));
-    this.#tint(v.sprite, v.flash > 0, e.state === 'wreck' ? COLOR.wreck : Number(e.stats.tint ?? COLOR.untinted));
+    this.#tint(v.sprite, v.flash > 0, this.#colorOf(e));
+  }
+
+  #colorOf(e) {
+    if (e.state === 'wreck') return COLOR.wreck;
+    if (e.state === 'stunned') return COLOR.stunned;
+    return e.slow < 1 ? COLOR.slowed : Number(e.stats.tint ?? COLOR.untinted);
   }
 
   #tint(sprite, flash, color) {

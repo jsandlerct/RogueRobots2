@@ -2,7 +2,8 @@
 // stands on its server side, 'idle' never moves.
 import Battle from '../src/systems/Battle.js';
 import RunState from '../src/core/RunState.js';
-import { DIRS } from '../src/core/FlowField.js';
+import { canPlace, drawOffer, emptySlots } from '../src/core/Traps.js';
+import FlowField, { DIRS } from '../src/core/FlowField.js';
 import Rng from '../src/core/Rng.js';
 import { STEP } from '../src/data/constants.js';
 
@@ -39,11 +40,24 @@ function chase({ bot, enemies, field }) {
   return { x: x / size, y: y / size };
 }
 
-// plan lists the stats to buy, in order, at 1 point each.
-export function autoPlay(data, seed, mode, plan = []) {
+// Picks a random trap for every empty slot and puts it on a way the robots walk.
+function setTraps(data, run, rng) {
+  while (emptySlots(run, data.stats) > 0) run.traps.push({ type: rng.pick(drawOffer(data.traps, rng, Object.keys(data.traps.types))).trap, x: null, y: null });
+  const field = new FlowField(data.layouts[run.layout].rows), doors = data.waves[run.wave - 1].doors;
+  for (const trap of run.traps) {
+    if (trap.x !== null) continue;
+    const id = rng.pick(doors), route = field.routesFrom(field.doors.find(d => d.id === id));
+    const [x, y] = rng.pick(route.filter(([tx, ty]) => canPlace(field, run.traps, tx, ty)));
+    Object.assign(trap, { x, y });
+  }
+}
+
+// plan lists the stats to buy, in order, at 1 point each. traps: true uses all eight kinds.
+export function autoPlay(data, seed, mode, plan = [], traps = false) {
   const buys = [...plan];
   const rng = new Rng(seed), run = new RunState(Object.keys(data.layouts), data.waves.length, rng), waves = [];
   for (;;) {
+    if (traps) setTraps(data, run, rng);
     const battle = new Battle(run, data, rng), before = run.health;
     let time = 0;
     while (!battle.cleared && !run.lost && time < LIMIT) {

@@ -8,6 +8,7 @@ export default class RunState {
     this.wave = 1;
     this.maxHealth = RUN.serverHealth;
     this.health = this.maxHealth;
+    this.traps = [];                   // see core/Traps.js
     this.points = 0;
     this.kills = 0;
     this.bestChain = 0;
@@ -24,7 +25,9 @@ export default class RunState {
   advance() {
     const repaired = this.repair();
     this.points += RUN.pointsPerWave;
+    const room = this.layout;
     this.wave++;
+    if (this.layout !== room) for (const trap of this.traps) trap.x = trap.y = null;     // place them again
     return repaired;
   }
 
