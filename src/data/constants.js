@@ -70,7 +70,7 @@ export const TRAP = {
   lureReach: 0.7, lureCrowd: 1.6,                 // Honeypot: how close robots come
   shoveGap: 0.12, shovePush: 0.35,                // Prompt Injection
   grabReach: 0.35, doorReach: 0.4,
-  tapReach: 1.1,                                  // placing: how far a tap may be from a free tile
+  tapReach: 1.1,                                  // placing: how far a finger may be from a free tile
 };
 
 export const VAGUE = { bonus: 0.1, misread: 0.2 };            // chances. Otherwise it works as asked
@@ -145,3 +145,5 @@ export const MUSIC = {
 export const CLEAR_NAMES = { C: 'Context', L: 'Limits', E: 'Example', A: 'Action', R: 'Result' };
 export const SAVE_KEY = 'rr2_settings';
 export const PROFILE_KEY = 'rr2_profile';
+export const RUN_KEY = 'rr2_run';
+export const RUN_VERSION = 1;          // raise it when an old saved run would no longer work

@@ -10,7 +10,7 @@ import story from '../data/story.json';
 import Rng from '../core/Rng.js';
 import { fresh } from '../core/Fresh.js';
 import { loadSettings } from '../core/Settings.js';
-import { profile } from '../systems/profile.js';
+import { profile, runSave } from '../systems/profile.js';
 import Battle from '../systems/Battle.js';
 import ActorView from '../systems/ActorView.js';
 import TrapView from '../systems/TrapView.js';
@@ -107,6 +107,7 @@ export default class WaveScene extends Phaser.Scene {
   #finish() {
     this.over = true;
     if (this.run.lost) {
+      runSave.clear();
       this.server.destroyed();
       this.fx.serverDown(SERVER_MID, SERVER_MID);
     }
@@ -126,6 +127,7 @@ export default class WaveScene extends Phaser.Scene {
       buttons: [tune, again('Try again from wave 1')],
     };
     const quote = (who, text) => `${who.name}: “${text.replace(/“/g, '‘').replace(/”/g, '’')}”`, parting = quote(this.ai, fresh.pick(this.ai.closings, this.rng));
+    if (run.isLastWave) runSave.clear();
     if (run.isLastWave) return {
       title: 'THE SERVER HOLDS', color: COLOR.good,
       lines: [`You cleared all ${run.lastWave} waves`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`,
@@ -136,6 +138,7 @@ export default class WaveScene extends Phaser.Scene {
       }) }],
     };
     const before = run.health, title = `WAVE ${run.wave} CLEARED`, repaired = run.advance();
+    runSave.store(run, 'PromptScene');
     const scene = `afterWave${run.wave - 1}` in story.scenes ? `afterWave${run.wave - 1}` : null;
     const upgrade = { scene: 'PromptScene', data: { run } };
     const next = story[waves[run.wave - 1].ai].name;
@@ -157,22 +160,14 @@ export default class WaveScene extends Phaser.Scene {
 
   pause() {
     if (this.menu || this.over) return;
-    this.quitting = false;
     this.controls.release();
     music.setQuiet(true);
     this.tweens.pauseAll();
     this.menu = new Overlay(this, {
       title: 'PAUSED',
       buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, ...settingsButtons(this, this.settings),
-        { text: 'Quit to title', onTap: button => this.#quit(button) }],
+        { text: 'Quit: this wave starts over', onTap: () => this.scene.start('TitleScene') }],
     });
-  }
-
-  // The first tap asks, because a run cannot be saved.
-  #quit(button) {
-    if (this.quitting) { this.scene.start('TitleScene'); return; }
-    this.quitting = true;
-    button.setText('Tap again to end this run');
   }
 
   resume() {

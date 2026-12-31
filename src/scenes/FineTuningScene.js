@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { CANVAS_W, COLOR, MIN_TEXT } from '../data/constants.js';
 import { music } from '../systems/music.js';
 import tuning from '../data/tuning.json';
-import { profile } from '../systems/profile.js';
+import { profile, runSave } from '../systems/profile.js';
 import Button, { label } from '../ui/Button.js';
 
 const PAD = 20, ROWS_Y = 112, ROW_H = 70, GAP = 6, NOTE_Y = 804, BUTTONS_Y = 878, BUTTON_H = 66;
@@ -13,15 +13,16 @@ export default class FineTuningScene extends Phaser.Scene {
 
   create() {
     music.play(this, 'title');
+    this.saved = runSave.load() !== null;
     label(this, PAD, 18, 'FINE-TUNING', 36, COLOR.accent);
-    label(this, PAD, 66, 'Retrain Punchbot. These upgrades stay.', 24, COLOR.dim);
+    label(this, PAD, 66, this.saved ? 'These upgrades stay. They start with your next run.' : 'Retrain Punchbot. These upgrades stay.', 24, COLOR.dim);
     this.tokens = label(this, CANVAS_W - PAD, 24, '', 28).setOrigin(1, 0);
     this.rows = tuning.map((item, i) => this.#row(item, ROWS_Y + i * (ROW_H + GAP)));
     this.note = label(this, PAD, NOTE_Y, 'Tap an upgrade, then Train.', MIN_TEXT, COLOR.dim).setAlign('left')
       .setWordWrapWidth(CANVAS_W - PAD * 2);
     const half = (CANVAS_W - PAD * 2 - GAP) / 2;
     this.train = new Button(this, PAD, BUTTONS_Y, half, BUTTON_H, 'Train', () => this.buy());
-    new Button(this, PAD + half + GAP, BUTTONS_Y, half, BUTTON_H, 'Start a new run', () => this.begin());
+    new Button(this, PAD + half + GAP, BUTTONS_Y, half, BUTTON_H, this.saved ? 'Back to title' : 'Start a new run', () => this.begin());
     this.input.keyboard.on('keydown-ENTER', e => { if (!e.repeat) this.buy(); });
     this.selected = null;
     this.reminded = this.bought = false;
@@ -47,10 +48,11 @@ export default class FineTuningScene extends Phaser.Scene {
     const cost = this.selected && profile.cost(this.selected.id);
     if (cost && cost <= profile.tokens && !this.reminded && !this.bought) {
       this.reminded = true;
-      this.note.setText(`${this.selected.name} is not trained yet. Tap Train to buy it, or Start again to go without.`).setColor(COLOR.accent);
+      this.note.setText(`${this.selected.name} is not trained yet. Tap Train to buy it, or ${this.saved ? 'Back' : 'Start'} again to go without.`).setColor(COLOR.accent);
       return;
     }
-    this.scene.start('TrapScene', {});
+    if (this.saved) this.scene.start('TitleScene');
+    else this.scene.start('TrapScene', {});
   }
 
   buy() {

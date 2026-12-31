@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { CANVAS_W, COLOR, MIN_TEXT } from '../data/constants.js';
-import { profile } from '../systems/profile.js';
+import { profile, runSave } from '../systems/profile.js';
 import { music } from '../systems/music.js';
 import { loadSettings } from '../core/Settings.js';
 import { settingsButtons } from '../ui/settingsMenu.js';
@@ -28,12 +28,22 @@ export default class TitleScene extends Phaser.Scene {
       profile.introSeen();
       this.scene.start('StoryScene', intro);
     };
-    new Button(this, mid - 240, 756, 480, 72, 'Start', start);
+    const saved = runSave.load();
+    const go = () => { if (!this.menu) this.scene.start(saved.scene, { run: saved.run }); };
+    if (saved) {
+      new Button(this, mid - 240, 756, 320, 72, `Continue wave ${saved.run.wave}`, go);
+      let asked = false;                 // a new run replaces the saved one, so the first tap only asks
+      new Button(this, mid + 94, 756, 146, 72, 'New run', button => {
+        if (asked) start();
+        asked = true;
+        button.setText('End old run?');
+      });
+    } else new Button(this, mid - 240, 756, 480, 72, 'Start', start);
     new Button(this, mid - 240, 838, 320, 62, `Fine-Tuning (${tokens} tokens)`, () => this.scene.start('FineTuningScene'));
     new Button(this, mid + 94, 838, 146, 62, 'Settings', () => this.settings(intro));
     label(this, mid, 932, 'Original music by Sophia Sandler', MIN_TEXT, COLOR.dim).setOrigin(0.5);
     this.menu = null;
-    this.input.keyboard.on('keydown-ENTER', start).on('keydown-SPACE', start);
+    this.input.keyboard.on('keydown-ENTER', saved ? go : start).on('keydown-SPACE', saved ? go : start);
     music.play(this, 'title');
   }
 

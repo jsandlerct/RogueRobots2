@@ -1,7 +1,7 @@
 // Trap slots, offers, placement rules and what trap power does. A trap is
 // { type, x, y, carrier }: x and y are its tile, or null while it is not on the floor.
 import { statValue } from './Stats.js';
-import { SERVER_MIN, SERVER_MAX, TRAP } from '../data/constants.js';
+import { TRAP } from '../data/constants.js';
 
 const tidy = value => String(Number(value.toFixed(1)));
 
@@ -41,10 +41,8 @@ export function drawOffer({ types, prompts }, rng, fresh, unlocked = []) {
   return rng.shuffle(usable).slice(0, TRAP.offers).map(id => fresh.pick(prompts.filter(p => p.trap === id), rng));
 }
 
-const besideServer = (x, y) => x >= SERVER_MIN - 1 && x <= SERVER_MAX + 1 && y >= SERVER_MIN - 1 && y <= SERVER_MAX + 1;
-
 export function canPlace(field, traps, x, y) {
-  return field.tile(x, y) === '.' && !besideServer(x, y) && !traps.some(t => t.x === x && t.y === y);
+  return field.tile(x, y) === '.' && !traps.some(t => t.x === x && t.y === y);
 }
 
 // The free tile nearest to a point, no further than `reach`. Null when there is none.

@@ -21,6 +21,13 @@ export default class RunState {
     this.ranks = { attackPower: 0, attackSpeed: 0, moveSpeed: 0, trapCapacity: 0, trapPower: 0 };
   }
 
+  // A run read back from a save.
+  static restore(data) {
+    return Object.assign(Object.create(RunState.prototype), data, { met: new Set(data.met) });
+  }
+
+  toJSON() { return { ...this, met: [...this.met] }; }
+
   get layout() { return this.layouts[Math.floor((this.wave - 1) / RUN.layoutEvery)]; }
   get lost() { return this.health <= 0; }
   get isLastWave() { return this.wave === this.lastWave; }

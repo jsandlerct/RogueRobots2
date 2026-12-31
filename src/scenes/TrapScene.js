@@ -9,7 +9,7 @@ import { fresh } from '../core/Fresh.js';
 import Rng from '../core/Rng.js';
 import RunState from '../core/RunState.js';
 import { describeTrap, drawOffer, emptySlots, fillLine, slotCount, trapAction, trapEffect } from '../core/Traps.js';
-import { profile } from '../systems/profile.js';
+import { profile, runSave } from '../systems/profile.js';
 import { music } from '../systems/music.js';
 import Button, { label } from '../ui/Button.js';
 import Composer from '../ui/Composer.js';
@@ -32,6 +32,7 @@ export default class TrapScene extends Phaser.Scene {
 
   create() {
     music.play(this, 'title');
+    runSave.store(this.run, 'TrapScene');
     if (emptySlots(this.run, stats) <= 0) { this.#place(); return; }
     this.full = false;
     this.panel = new StatsPanel(this, this.run, stats);
@@ -89,6 +90,7 @@ export default class TrapScene extends Phaser.Scene {
     if (!this.selected) return;
     const type = this.selected.prompt.trap;
     this.run.traps.push({ type, x: null, y: null });
+    runSave.store(this.run, 'TrapScene');
     this.promptimus.say(traps.replies.picked, traps.replies.traps[type]);
     if (emptySlots(this.run, stats) > 0) this.#offer();
     else this.#showFull();

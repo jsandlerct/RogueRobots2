@@ -82,7 +82,7 @@ A run is 15 waves. Spawning takes 11 min 15 s in total, and with the breaks a fu
 
 The server has 100 health and keeps its damage from wave to wave. The run is lost when it reaches 0, and won when wave 15 is cleared. Either way the player earns permanent upgrades and starts again at wave 1.
 
-Save the permanent upgrades, best wave, longest chain and settings in the browser’s local storage. There is no saving in the middle of a run in version 1.
+Save the permanent upgrades, best wave, longest chain and settings in the browser’s local storage. The run is saved between waves, so closing the page costs only the wave being fought.
 
 ### Permanent upgrades
 
@@ -399,7 +399,7 @@ A trap sits on one floor tile, fires once when an enemy steps on it, and is gone
 
 Between rounds, every empty slot offers 3 different random traps, and the player picks 1. A trap that did not fire keeps its slot and stays armed on the floor. When the layout changes, unfired traps keep their slots but must be placed again.
 
-Traps cannot go on door tiles or next to the server. Punchbot does not set them off and is not affected by them.
+Traps cannot go on door tiles. They can go next to the server. Punchbot does not set them off and is not affected by them.
 
 | Trap | Available | Effect at trap power 0 | Why you want it |
 | --- | --- | --- | --- |

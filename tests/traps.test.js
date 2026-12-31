@@ -73,8 +73,8 @@ test('trap capacity adds slots, and trap power raises damage and time but not ra
 
 test('traps go on free floor only: not on doors, walls, other traps or beside the server', () => {
   const field = new FlowField(data.layouts.openPlan.rows), taken = [{ x: 5, y: 5 }];
-  for (const [x, y] of [[8, 0], [0, 0], [8, 3], [5, 5], [6, 6], [10, 8], [8, 8]]) assert.equal(canPlace(field, taken, x, y), false, `${x},${y}`);
-  assert.ok(canPlace(field, taken, 5, 6));
+  for (const [x, y] of [[8, 0], [0, 0], [8, 3], [5, 5], [8, 8]]) assert.equal(canPlace(field, taken, x, y), false, `${x},${y}`);
+  for (const [x, y] of [[5, 6], [6, 6], [10, 8], [8, 6]]) assert.ok(canPlace(field, taken, x, y), `${x},${y}`);
   assert.deepEqual(nearestPlace(field, taken, 8.5, 0.5), { x: 8, y: 1 });
   assert.equal(nearestPlace(field, taken, 8.5, 8.5, 1), null);
 });
@@ -213,4 +213,13 @@ test('whole runs with random traps end, and traps help', () => {
   const without = total(false), withTraps = total(true);
   console.log(`server damage over 8 runs: ${without} without traps, ${withTraps} with`);
   assert.ok(withTraps < without);
+});
+
+test('a trap right beside the server still fires', () => {
+  for (const type of Object.keys(types)) {
+    const t = setup(type, { at: { x: 8, y: 6 } });
+    t.add('bug', 8.5, 4.5);
+    t.go(3);
+    assert.ok(t.events.some(e => e.type === 'trap' && e.trap === type), type);
+  }
 });

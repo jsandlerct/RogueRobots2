@@ -7,7 +7,8 @@ import stats from '../data/stats.json';
 import waves from '../data/waves.json';
 import traps from '../data/traps.json';
 import FlowField from '../core/FlowField.js';
-import { isPlaced, nearestPlace, trapAction, trapEffect } from '../core/Traps.js';
+import { canPlace, isPlaced, nearestPlace, trapAction, trapEffect } from '../core/Traps.js';
+import { runSave } from '../systems/profile.js';
 import RoomView, { toPx } from '../systems/RoomView.js';
 import ServerView from '../systems/ServerView.js';
 import Button, { label } from '../ui/Button.js';
@@ -22,6 +23,7 @@ export default class PlacementScene extends Phaser.Scene {
 
   create() {
     const { run } = this;
+    runSave.store(run, 'PlacementScene');
     this.field = new FlowField(layouts[run.layout].rows);
     this.room = new RoomView(this, this.field);
     new ServerView(this, run.health / run.maxHealth);
@@ -36,12 +38,17 @@ export default class PlacementScene extends Phaser.Scene {
     label(this, PAD, 34, 'Tap a trap, then a tile. Tap a placed trap to pick it up.', MIN_TEXT);
     this.info = label(this, PAD, PANEL_Y + 86, '', MIN_TEXT).setAlign('left').setWordWrapWidth(CANVAS_W - PAD * 2);
     this.start = new Button(this, PAD, 960 - BUTTON_H - 8, CANVAS_W - PAD * 2, BUTTON_H, '', () => this.begin());
-    this.input.on('pointerdown', p => this.#tapRoom(p));
+    this.cursor = this.add.rectangle(0, 0, T - 2, T - 2).setDepth(DEPTH.aim).setVisible(false);
+    this.input.on('pointerdown', p => this.#tapRoom(p)).on('pointermove', p => this.#hover(p));
     this.input.keyboard.on('keydown-ENTER', e => { if (!e.repeat) this.begin(); });
     this.#refresh();
   }
 
-  begin() { this.scene.start('WaveScene', { run: this.run }); }
+  // Leaving during the wave comes back here, with the traps as they are now.
+  begin() {
+    runSave.store(this.run, 'PlacementScene');
+    this.scene.start('WaveScene', { run: this.run });
+  }
 
   #lights() {
     const g = this.add.graphics().setDepth(DEPTH.decal);
@@ -56,6 +63,16 @@ export default class PlacementScene extends Phaser.Scene {
     }
   }
 
+  #others() { return this.run.traps.filter(t => t !== this.selected); }
+
+  // With a mouse, outlines the tile a click would use: green when the trap can go there.
+  #hover(p) {
+    const x = Math.floor((p.x - ROOM_X) / T), y = Math.floor((p.y - ROOM_Y) / T), tile = this.field.tile(x, y);
+    const at = toPx(x + 0.5, y + 0.5), free = canPlace(this.field, this.#others(), x, y);
+    this.cursor.setVisible(!p.wasTouch && Boolean(this.selected) && tile !== undefined && tile !== '#')
+      .setPosition(at.x, at.y).setStrokeStyle(3, free ? COLOR.health : COLOR.healthDire);
+  }
+
   #tapRoom(p) {
     if (p.y < ROOM_Y || p.y >= PANEL_Y || p.y < HUD_H) return;
     const x = (p.x - ROOM_X) / T, y = (p.y - ROOM_Y) / T;
@@ -64,9 +81,11 @@ export default class PlacementScene extends Phaser.Scene {
       armed.x = armed.y = null;
       this.selected = armed;
     } else if (this.selected) {
-      const others = this.run.traps.filter(t => t !== this.selected);
-      const spot = nearestPlace(this.field, others, x, y, TRAP.tapReach);
-      if (!spot) return;
+      // A click means exactly that tile. A finger covers several, so it may be a little off.
+      const others = this.#others(), tile = { x: Math.floor(x), y: Math.floor(y) };
+      const spot = canPlace(this.field, others, tile.x, tile.y) ? tile
+        : p.wasTouch && nearestPlace(this.field, others, x, y, TRAP.tapReach);
+      if (!spot) { this.info.setText('A trap can’t go there. Pick a floor tile that isn’t a doorway.'); return; }
       Object.assign(this.selected, spot);
       this.selected = this.run.traps.find(t => !isPlaced(t)) ?? this.selected;
     }

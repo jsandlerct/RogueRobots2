@@ -9,6 +9,7 @@ import { describeRange } from '../core/Stats.js';
 import { drawJailbreak, drawNormal, obstacle, send, mustSpend } from '../core/Upgrades.js';
 import { loadSettings } from '../core/Settings.js';
 import AudioSystem from '../systems/AudioSystem.js';
+import { runSave } from '../systems/profile.js';
 import { music } from '../systems/music.js';
 import Button, { label } from '../ui/Button.js';
 import Composer from '../ui/Composer.js';
@@ -32,6 +33,7 @@ export default class PromptScene extends Phaser.Scene {
 
   create() {
     music.play(this, 'title');
+    runSave.store(this.run, 'PromptScene');
     this.panel = new StatsPanel(this, this.run, stats);
     this.promptimus = new Promptimus(this, this.panel.bottom + 48, replies.hello, this.rng);
     const offers = Object.keys(stats).map(stat => drawNormal(prompts, stat, this.rng, fresh));
@@ -78,6 +80,7 @@ export default class PromptScene extends Phaser.Scene {
     if (!card) return;
     const { style, stat, effect } = card.prompt, result = send(this.run, stats, card.prompt, this.rng);
     if (!result) { this.promptimus.say(replies.noPoints); return; }
+    runSave.store(this.run, 'PromptScene');
     const asked = result.outcome === 'worked';
     this.promptimus.say(asked ? replies[style] : replies[result.outcome], asked ? replies.stats[stat] : undefined);
     if (style === 'jailbreak') { card.prompt = null; card.setVisible(false); }
