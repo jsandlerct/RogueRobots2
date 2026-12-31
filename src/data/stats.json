@@ -1,0 +1,6 @@
+{
+  "moveSpeed":   { "name": "Move speed",   "base": 4.0, "perRank": 0.35, "maxRank": 8 },
+  "attackSpeed": { "name": "Attack speed", "base": 1.5, "perRank": 0.25, "maxRank": 8 },
+  "attackPower": { "name": "Attack power", "base": 2,   "perRank": 1,    "maxRank": 8,
+                   "launchBase": 8, "launchPerRank": 1.2 }
+}

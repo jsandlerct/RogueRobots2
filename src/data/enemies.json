@@ -1,0 +1,7 @@
+{
+  "bug": {
+    "name": "Bug", "hp": 3, "dmg": 1, "range": 1, "armor": 0, "speed": 1.6,
+    "attackEvery": 1, "weight": 1, "radius": 0.3, "behavior": null,
+    "sheet": "bug", "tint": null, "scale": 1
+  }
+}
