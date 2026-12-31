@@ -142,14 +142,14 @@ test('Kernel Panic: stuns for 2.5 s, or 10.5 s at full trap power', () => {
   }
 });
 
-test('Firewall: burns whoever stands in its cross for 3 damage a second', () => {
+test('Firewall: burns whoever stands in its cross for 10 damage a second', () => {
   const t = setup('firewall'), bug = t.add('bug', 5.5, 5.5, TOUGH);
   t.go(STEP * 2);
   const spots = t.battle.traps.zones[0].tiles.map(p => `${p.x},${p.y}`).sort();
   assert.deepEqual(spots, ['4,5', '5,4', '5,5', '5,6', '6,5']);
   t.battle.enemies.stun(bug, 9);
   t.go(4);
-  assert.ok(bug.hp <= 492 && bug.hp >= 491, `${bug.hp}`);
+  assert.ok(bug.hp <= 472 && bug.hp >= 469, `${bug.hp}`);
 });
 
 test('Firewall: the cross grows with trap power and stops at walls and the server', () => {
