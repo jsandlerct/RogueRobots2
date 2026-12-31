@@ -13,7 +13,7 @@ Notes from sprint 7:
 - `systems/Chatter.js` decides who speaks during a wave. `story.json` has every line, at most 90 characters each.
 - The Board is only named from the last squad of wave 15 on, so the first game's secret keeps. A test checks this.
 - Music is the first game's three tracks at 80 kbit/s. `systems/music.js` is the one player all scenes share.
-- Not published to GitHub Pages: that makes the game public, so Jeff decides.
+- v1.0 goes to GitHub Pages (Jeff's decision). Only a change of `package.json` on `main` deploys, so play-test edits stay off the public page until the version goes up.
 
 Notes from sprint 6:
 
@@ -24,7 +24,7 @@ Notes from sprint 6:
 
 Notes from sprint 5:
 
-- Firewall, Honeypot and Prompt Injection work and are tested, but are not offered until the permanent upgrades of sprint 6 unlock them (`drawOffer`'s `unlocked`).
+- Firewall and Prompt Injection work and are tested, but are not offered until the permanent upgrades of sprint 6 unlock them (`drawOffer`'s `unlocked`).
 - Choices the spec left open: Rate Limiter and Context Window stay on the floor as zones for their whole time. Prompt Injection's robot counts as destroyed when it walks out. The placement screen shows the ways robots walk.
 
 Notes from sprint 4:
