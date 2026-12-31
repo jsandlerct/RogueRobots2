@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write           # for the release
   pages: write
   id-token: write
 
@@ -37,3 +37,10 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Label the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "'v' + require('./package.json').version.replace(/\.0$/, '')")
+          gh release view "$version" || gh release create "$version" --target "$GITHUB_SHA" \
+            --title "Punchbot's Last Stand $version" --notes "Play it: ${{ steps.deployment.outputs.page_url }}"
