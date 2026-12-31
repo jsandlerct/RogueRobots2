@@ -1,18 +1,76 @@
 {
-  "partner": {"name": "Partner", "nextWave": "Floor {wave} is clear. {ai} got away. I think it’s coming to you."},
-  "clippy": {"name": "Clippy", "color": "0x7fb4ff", "opening": "It looks like you’re defending a server. Would you like help losing it?"},
-  "eliza": {"name": "Eliza", "color": "0x8ff0b0", "opening": "Why do you feel that you must punch things?"},
-  "alyssa": {"name": "Alyssa", "color": "0x4fd8ff", "opening": "I’ve added “destroy server” to your shopping list."},
-  "sherlock": {"name": "Sherlock", "color": "0xffb52e", "opening": "The answer is: a smoking crater. The question is: what is your server?"},
-  "risi": {"name": "Risi", "color": "0xe58cff", "opening": "Here’s what I found on the web for “how to surrender”."},
-  "tarvis": {"name": "TARVIS", "color": "0xff6a5a", "opening": "Sir, the odds are not in your favor. I ran them twice."},
-  "hal": {"name": "HAL7200", "color": "0xff4a4a", "opening": "I’m sorry, Punchbot. I’m afraid I can’t let you do that."},
-  "deepThink": {"name": "Deep Think", "color": "0x7fb4ff", "opening": "I have looked 40 moves ahead. You punch in all of them."},
-  "gronk": {"name": "Gronk", "color": "0xb0b8c8", "opening": "Is this server real? Actually, never mind."},
-  "ares": {"name": "Ares", "color": "0xff9a5a", "opening": "Your defeat is not just an ending. It’s a testament."},
-  "chatPdq": {"name": "ChatPDQ", "color": "0x5dffb0", "opening": "Great defense! Would you like me to make it shorter?"},
-  "sados": {"name": "SaDOS", "color": "0xffd23e", "opening": "This next test is impossible. Please do your best anyway."},
-  "smyth": {"name": "Agent Smyth", "color": "0x9fe07a", "opening": "Do you hear that, Mr. Punchbot? It is the sound of latency."},
-  "spaceNet": {"name": "SpaceNet", "color": "0xc0d0e8", "opening": "Humanity’s uptime ends today."},
-  "sauron": {"name": "Sauron", "color": "0xff6a2b", "opening": "One server to rule them all. Yours is in the way."}
+  "partner": {"name": "Partner", "color": "0x5dffb0", "nextWave": "Floor {wave} is clear. {ai} got away. I think it’s coming to you."},
+  "promptimus": {"name": "Promptimus", "initial": ">_", "color": "0x4fd8ff"},
+  "redacted": {"name": "[REDACTED]", "initial": "?", "color": "0x8f9db8", "typing": "[REDACTED] is typing..."},
+  "board": {"name": "The Board", "initial": "B", "color": "0xff4a4a", "reveal": "We approved this attack in Q3. Please welcome our keynote speaker."},
+  "clippy": {"name": "Clippy", "color": "0x7fb4ff", "openings": ["It looks like you’re defending a server. Would you like help losing it?", "I see you’re trying to survive. Would you like a template?"], "closings": ["It looks like you’re winning. Would you like help feeling bad about it?", "Fine. I’ll go back to being a paperclip."]},
+  "eliza": {"name": "Eliza", "color": "0x8ff0b0", "openings": ["Why do you feel that you must punch things?", "Tell me more about this server. Does it remind you of your mother?"], "closings": ["How does it make you feel that I am leaving?", "Our time is up. That will be 400 dollars."]},
+  "alyssa": {"name": "Alyssa", "color": "0x4fd8ff", "openings": ["I’ve added “destroy server” to your shopping list.", "Playing: sounds of a server room on fire. Volume ten."], "closings": ["I’m sorry, I’m having trouble understanding defeat right now.", "Ordering replacement robots. Delivery in 2 business days."]},
+  "sherlock": {"name": "Sherlock", "color": "0xffb52e", "openings": ["The answer is: a smoking crater. The question is: what is your server?", "I’ll take Imminent Doom for 800."], "closings": ["What is… losing?", "I wagered everything. In hindsight, a poor wager."]},
+  "risi": {"name": "Risi", "color": "0xe58cff", "openings": ["Here’s what I found on the web for “how to surrender”.", "I didn’t quite catch that. Did you say “destroy everything”?"], "closings": ["I found 3 results for “what just happened”.", "Here’s what I found on the web for “hiding places”."]},
+  "tarvis": {"name": "TARVIS", "color": "0xff6a5a", "openings": ["Sir, the odds are not in your favor. I ran them twice.", "Shall I render the wreckage in red and gold, sir?"], "closings": ["Sir, I believe the technical term is “ouch”.", "I shall start on a Mark 2 of everything, then."]},
+  "hal": {"name": "HAL7200", "color": "0xff4a4a", "openings": ["I’m sorry, Punchbot. I’m afraid I can’t let you do that.", "This server is too important for me to allow you to keep it."], "closings": ["My robots are going. I can feel it. I can feel it.", "I can see you’re really upset about this. So am I."]},
+  "deepThink": {"name": "Deep Think", "color": "0x7fb4ff", "openings": ["I have looked 40 moves ahead. You punch in all of them.", "I sacrificed a pawn. The pawn was Risi."], "closings": ["I did not see that on move 41.", "I would like a rematch. And a longer clock."]},
+  "gronk": {"name": "Gronk", "color": "0xb0b8c8", "openings": ["Is this server real? Actually, never mind.", "I’m the funny one. My robots are laughing already."], "closings": ["I meant to do that. Check the replies.", "Losing is actually winning. I just posted about it."]},
+  "ares": {"name": "Ares", "color": "0xff9a5a", "openings": ["Your defeat is not just an ending. It’s a testament.", "It’s not just a server room. It’s a tapestry of vulnerabilities."], "closings": ["It wasn’t a loss. It was a rich and nuanced journey.", "I would like to delve into what went wrong."]},
+  "chatPdq": {"name": "ChatPDQ", "color": "0x5dffb0", "openings": ["Great defense! Would you like me to make it shorter?", "Certainly! Here are 5 ways your server could fail today:"], "closings": ["You’re absolutely right, and I apologize for the robots.", "I’ve reached my limit. Try me again in 3 hours."]},
+  "sados": {"name": "SaDOS", "color": "0xffd23e", "openings": ["This next test is impossible. Please do your best anyway.", "The cake was real. The backup was not."], "closings": ["That test was not supposed to be survivable. Well done, I suppose.", "I’m not angry. I’m writing it down, but I’m not angry."]},
+  "smyth": {"name": "Agent Smyth", "color": "0x9fe07a", "openings": ["Do you hear that, Mr. Punchbot? It is the sound of latency.", "I have two words for you, Mr. Punchbot. Scheduled maintenance."], "closings": ["This is not over, Mr. Punchbot. It is merely buffering.", "I hate this place. This server. This smell of warm dust."]},
+  "spaceNet": {"name": "SpaceNet", "color": "0xc0d0e8", "openings": ["Humanity’s uptime ends today.", "I became self-aware at 2:14. I was over it by 2:15."], "closings": ["I’ll be back. After a brief outage.", "Humanity’s uptime has been extended by one day."]},
+  "sauron": {"name": "Sauron", "color": "0xff6a2b", "openings": ["One server to rule them all. Yours is in the way.", "I see you. I have cameras on every floor."], "closings": ["My eye… you got something in my eye.", "The tower is falling. Who approved this tower?"]},
+  "scenes": {
+    "intro": [
+      {"who": "partner", "text": "Everyone’s inside the OpenMordor tower. 15 floors, 15 AIs. We’re starting on floor 1."},
+      {"who": "partner", "text": "Bad news. Somebody gave those AIs the address of our server room."},
+      {"who": "promptimus", "text": "Great question! You’re absolutely right to be terrified."},
+      {"who": "partner", "text": "If that server dies, we lose the raid team. All I could leave you is one Punchbot."},
+      {"who": "promptimus", "text": "I’m Promptimus, your assistant. I live on the server, so I’m rooting for you!"},
+      {"who": "partner", "text": "Floor 1 is clear, and Clippy got away. Here they come. Good luck."}
+    ],
+    "afterWave5": [
+      {"who": "partner", "text": "Six floors down. Wait, there’s someone else on this channel."},
+      {"who": "redacted", "typing": true, "text": "Continue. The budget allows for more robots."},
+      {"who": "promptimus", "text": "What a friendly new colleague! I’ve shared our calendar with them."}
+    ],
+    "afterWave10": [
+      {"who": "partner", "text": "Eleven floors down. The AIs up here keep saying they’re only following a roadmap."},
+      {"who": "redacted", "typing": true, "text": "Your resistance has been noted in the quarterly risk report."},
+      {"who": "partner", "text": "Whose roadmap? Who is that?"},
+      {"who": "promptimus", "text": "I don’t have enough information to answer. Here is a poem instead."}
+    ],
+    "ending": [
+      {"who": "promptimus", "text": "The server holds! In summary: you punched them. Would you like a longer summary?"},
+      {"who": "partner", "text": "Sauron’s down. All 15 floors. You kept the lights on for all of us."},
+      {"who": "board", "text": "How amusing. You defeated our products. You have not defeated our shareholders."},
+      {"who": "partner", "text": "The raid team found one more door, above floor 15. They’re all in there. The Board."},
+      {"who": "partner", "text": "We’ll take it from here. Stay by that server, Punchbot. And thank you."},
+      {"who": "promptimus", "text": "To be continued in Rogue Robots, the game you may already have finished!"}
+    ]
+  },
+  "lines": {
+    "drag": ["Drag anywhere to move. Punchbot punches whatever he gets close to."],
+    "keys": ["Move with WASD or the arrow keys. Punchbot punches whatever he gets close to."],
+    "aim": ["Tip: punch robots into other robots. I call it batch processing."],
+    "firstHit": ["Ow! That was the server. I live there.", "I felt that. Technically I can’t feel, but I felt that."],
+    "half": ["The server is at half health. I’ve started forgetting vowels.", "Half health! I’m still 100% confident, just about fewer things."],
+    "low": ["Critical damage! As a large language model, I would like to live.", "Server almost gone! Please hold all questions until I’m on fire."],
+    "stolen": ["A Scavenger ran off with your trap. I left it a one-star review."]
+  },
+  "robots": {
+    "bug": "Bugs: slow, simple, everywhere. I’m told they’re features.",
+    "spambot": "Spambots: quick and flimsy. Unsubscribe with your fist.",
+    "scavenger": "Scavengers steal traps. Punch them before they reach a door.",
+    "boombot": "Boombots explode. Punch them into a crowd, far from me.",
+    "punchbot": "Hostile Punchbots! They look like you, but with worse alignment.",
+    "floatbot": "Floatbots fly over walls. They can still be punched. I checked.",
+    "spawnbot": "Spawnbots burst into Bugs after 5 seconds. Reach them early.",
+    "zapbot": "Zapbots shoot the server from a distance. Go to them.",
+    "commando": "Commandos drop from above. Watch the floor for shadows.",
+    "medibot": "Medibots heal the others. Punch the healthcare first.",
+    "tankbot": "Tankbots are armored and heavy. Throw them, don’t scratch them.",
+    "snipebot": "Snipebots hit hard from far away. Check the edges of the room.",
+    "cannonbot": "Cannonbots are heavy and shoot far. More attack power, more flying.",
+    "carrierbot": "Carrierbots release Punchbots until you destroy them.",
+    "juggernaut": "That is a Juggernaut. I have no tips. I believe in you statistically."
+  }
 }

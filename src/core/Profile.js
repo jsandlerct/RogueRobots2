@@ -10,6 +10,7 @@ export default class Profile {
     this.tokens = whole(saved.tokens);
     this.bestWave = whole(saved.bestWave);
     this.bestChain = whole(saved.bestChain);
+    this.seenIntro = saved.seenIntro === true;
     this.levels = Object.fromEntries(tuning.map(t => [t.id, Math.min(t.costs.length, whole(saved.levels?.[t.id]))]));
   }
 
@@ -18,8 +19,8 @@ export default class Profile {
   }
 
   save() {
-    const { tokens, bestWave, bestChain, levels } = this;
-    try { this.storage.setItem(PROFILE_KEY, JSON.stringify({ tokens, bestWave, bestChain, levels })); } catch { /* blocked: fine */ }
+    const { tokens, bestWave, bestChain, seenIntro, levels } = this;
+    try { this.storage.setItem(PROFILE_KEY, JSON.stringify({ tokens, bestWave, bestChain, seenIntro, levels })); } catch { /* blocked: fine */ }
   }
 
   // The price of the next level, or null at the top.
@@ -42,6 +43,11 @@ export default class Profile {
     this.bestWave = Math.max(this.bestWave, run.wave);
     this.record(run);
     return earned;
+  }
+
+  introSeen() {
+    this.seenIntro = true;
+    this.save();
   }
 
   record(run) {

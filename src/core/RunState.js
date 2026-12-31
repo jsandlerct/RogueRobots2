@@ -16,6 +16,8 @@ export default class RunState {
     this.points = 0;
     this.kills = 0;
     this.bestChain = 0;
+    this.met = new Set();              // robot types Promptimus has introduced
+    this.serverWasHit = false;
     this.ranks = { attackPower: 0, attackSpeed: 0, moveSpeed: 0, trapCapacity: 0, trapPower: 0 };
   }
 

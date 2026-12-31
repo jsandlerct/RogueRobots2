@@ -28,7 +28,10 @@ export default class WaveDirector {
   // spawn(type, door) returns false when the room is full, and the robot then waits outside.
   step(dt, spawn, alarm = () => {}) {
     this.time += dt;
-    while (this.alarms[0]?.at <= this.time) alarm(this.alarms.shift().door);
+    while (this.alarms[0]?.at <= this.time) {
+      const { door } = this.alarms.shift();
+      alarm(door, !this.alarms.length);
+    }
     while (this.queue[0]?.at <= this.time) {
       if (!spawn(this.queue[0].type, this.queue[0].door)) return;
       this.queue.shift();

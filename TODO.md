@@ -6,7 +6,14 @@
 - [x] Sprint 4, Prompts: stats, skill points, chat screen, upgrade prompts, results
 - [x] Sprint 5, Traps: slots, 1-of-3 offers, placement, 8 traps, Scavenger theft
 - [x] Sprint 6, Full run: remaining enemies, waves 6 to 15, tokens and Fine-Tuning
-- [ ] Sprint 7, Story and polish
+- [x] Sprint 7, Story and polish (still to do: play a full run on a real phone)
+
+Notes from sprint 7:
+
+- `systems/Chatter.js` decides who speaks during a wave. `story.json` has every line, at most 90 characters each.
+- The Board is only named from the last squad of wave 15 on, so the first game's secret keeps. A test checks this.
+- Music is the first game's three tracks at 80 kbit/s. `systems/music.js` is the one player all scenes share.
+- Not published to GitHub Pages: that makes the game public, so Jeff decides.
 
 Notes from sprint 6:
 

@@ -1,6 +1,7 @@
 // Between runs: spend tokens on upgrades that stay.
 import Phaser from 'phaser';
 import { CANVAS_W, COLOR, MIN_TEXT } from '../data/constants.js';
+import { music } from '../systems/music.js';
 import tuning from '../data/tuning.json';
 import { profile } from '../systems/profile.js';
 import Button, { label } from '../ui/Button.js';
@@ -11,6 +12,7 @@ export default class FineTuningScene extends Phaser.Scene {
   constructor() { super('FineTuningScene'); }
 
   create() {
+    music.play(this, 'title');
     label(this, PAD, 18, 'FINE-TUNING', 36, COLOR.accent);
     label(this, PAD, 66, 'Retrain Punchbot. These upgrades stay.', 24, COLOR.dim);
     this.tokens = label(this, CANVAS_W - PAD, 24, '', 28).setOrigin(1, 0);

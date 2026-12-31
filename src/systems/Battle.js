@@ -42,7 +42,7 @@ export default class Battle {
     this.punches.step(dt);
     this.traps.step(dt);
     this.enemies.step(dt);
-    this.director.step(dt, (type, door) => this.enemies.spawnAtDoor(type, door), door => this.emit({ type: 'alarm', door }));
+    this.director.step(dt, (type, door) => this.enemies.spawnAtDoor(type, door), (door, last) => this.emit({ type: 'alarm', door, last }));
   }
 
   #onAttack(enemy) {

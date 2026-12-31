@@ -134,6 +134,14 @@ export const CHAIN_RATINGS = [
 
 export const STICK = { deadPx: 8, fullPx: 56 };
 export const CHAT = { typeMs: 600, aboutChoice: 0.5 };   // share of replies about the stat or trap itself
+export const TALK = {
+  holdMs: 4500,                       // a line stays at least this long before the next one replaces it
+  typingMs: 1500, half: 0.5, low: 0.25,
+  gapMs: 900, readMsPerLetter: 30, firstMs: 300, skipGuardMs: 250,             // story scenes
+};
+export const MUSIC = {
+  volume: { title: 0.5, battle: 0.35, victory: 0.5 }, quiet: 0.35,       // quiet: share left while paused
+};
 export const CLEAR_NAMES = { C: 'Context', L: 'Limits', E: 'Example', A: 'Action', R: 'Result' };
 export const SAVE_KEY = 'rr2_settings';
 export const PROFILE_KEY = 'rr2_profile';

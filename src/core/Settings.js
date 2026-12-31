@@ -1,7 +1,7 @@
 // Player settings, kept in the browser when it allows storage.
 import { SAVE_KEY } from '../data/constants.js';
 
-const DEFAULTS = { sound: true, shake: true };
+const DEFAULTS = { sound: true, music: true, shake: true };
 
 export function loadSettings() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(SAVE_KEY)) }; } catch { return { ...DEFAULTS }; }

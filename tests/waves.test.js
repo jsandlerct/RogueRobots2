@@ -31,7 +31,7 @@ test('every wave has the right number of known robots, and an opening line that 
     assert.equal(w.wave, i + 1);
     assert.equal(Object.values(w.robots).reduce((a, b) => a + b), TOTALS[i]);
     for (const type of Object.keys(w.robots)) assert.ok(data.enemies[type], type);
-    assert.ok(story[w.ai].opening.length < 90);
+    assert.ok(story[w.ai].openings.every(line => line.length < 90));
   });
 });
 

@@ -10,7 +10,7 @@ export default class Promptimus {
   constructor(scene, y, lines, rng) {
     this.rng = rng;
     scene.add.circle(PAD + 30, y, 28, COLOR.button).setStrokeStyle(3, COLOR.rackEdge);
-    label(scene, PAD + 30, y, 'P', 30).setOrigin(0.5).setTint(COLOR.rackEdge);
+    label(scene, PAD + 30, y, '>_', 26).setOrigin(0.5).setTint(COLOR.rackEdge);
     this.words = label(scene, PAD + 76, y, fresh.pick(lines, rng), 24).setOrigin(0, 0.5).setAlign('left').setWordWrapWidth(CANVAS_W - PAD * 2 - 80);
   }
 

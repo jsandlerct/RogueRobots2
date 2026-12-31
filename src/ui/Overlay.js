@@ -7,9 +7,9 @@ const TAP_GUARD_MS = 350;              // ignore taps and keys left over from th
 
 export default class Overlay {
   // buttons: [{ text, onTap(button), main }]. Enter or Space presses the main one.
-  constructor(scene, { title, color = COLOR.accent, lines = [], note, buttons }) {
+  constructor(scene, { title, color = COLOR.accent, lines = [], notes = [], buttons }) {
     this.scene = scene;
-    const textH = lines.length * LINE_H + (note ? NOTE_H : 0);
+    const textH = lines.length * LINE_H + notes.length * NOTE_H;
     const h = 130 + textH + buttons.length * (BUTTON_H + GAP) + 10;
     const top = MID_Y - h / 2;
     const shade = scene.add.rectangle(CANVAS_W / 2, CANVAS_H / 2, CANVAS_W, CANVAS_H, COLOR.scrim, 0.6).setInteractive();
@@ -18,10 +18,10 @@ export default class Overlay {
     lines.forEach((text, i) => {
       this.parts.push(label(scene, CANVAS_W / 2, top + 120 + i * LINE_H, text, 26).setOrigin(0.5));
     });
-    if (note) {
-      this.parts.push(label(scene, CANVAS_W / 2, top + 110 + textH - NOTE_H / 2, note, MIN_TEXT, COLOR.dim)
-        .setOrigin(0.5).setWordWrapWidth(W - 50));
-    }
+    notes.forEach((text, i) => {
+      const y = top + 110 + lines.length * LINE_H + (i + 0.5) * NOTE_H;
+      this.parts.push(label(scene, CANVAS_W / 2, y, text, MIN_TEXT, COLOR.dim).setOrigin(0.5).setWordWrapWidth(W - 50));
+    });
     const readyAt = performance.now() + TAP_GUARD_MS;
     buttons.forEach(({ text, onTap, main }, i) => {
       const y = top + 120 + textH + i * (BUTTON_H + GAP);

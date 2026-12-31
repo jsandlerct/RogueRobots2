@@ -9,6 +9,7 @@ import { describeRange } from '../core/Stats.js';
 import { drawJailbreak, drawNormal, obstacle, send } from '../core/Upgrades.js';
 import { loadSettings } from '../core/Settings.js';
 import AudioSystem from '../systems/AudioSystem.js';
+import { music } from '../systems/music.js';
 import Button, { label } from '../ui/Button.js';
 import Composer from '../ui/Composer.js';
 import PromptCard from '../ui/PromptCard.js';
@@ -30,6 +31,7 @@ export default class PromptScene extends Phaser.Scene {
   }
 
   create() {
+    music.play(this, 'title');
     this.panel = new StatsPanel(this, this.run, stats);
     this.promptimus = new Promptimus(this, this.panel.bottom + 48, replies.hello, this.rng);
     const offers = Object.keys(stats).map(stat => drawNormal(prompts, stat, this.rng, fresh));

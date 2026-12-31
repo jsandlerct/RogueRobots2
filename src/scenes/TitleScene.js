@@ -1,6 +1,10 @@
 import Phaser from 'phaser';
-import { CANVAS_W, COLOR } from '../data/constants.js';
+import { CANVAS_W, COLOR, MIN_TEXT } from '../data/constants.js';
 import { profile } from '../systems/profile.js';
+import { music } from '../systems/music.js';
+import { loadSettings } from '../core/Settings.js';
+import { settingsButtons } from '../ui/settingsMenu.js';
+import Overlay from '../ui/Overlay.js';
 import Button, { label } from '../ui/Button.js';
 
 export default class TitleScene extends Phaser.Scene {
@@ -16,9 +20,30 @@ export default class TitleScene extends Phaser.Scene {
     label(this, mid, 660, 'Keep the robots away from the server for 15 waves.\nMove: WASD, arrow keys, or drag on the room.\nPunchbot punches on his own.', 22, COLOR.dim).setOrigin(0.5);
     const { bestWave, bestChain, tokens } = profile;
     if (bestWave) label(this, mid, 728, `Best wave cleared: ${bestWave}   Longest chain: ${bestChain}`, 22).setOrigin(0.5);
-    const start = () => this.scene.start('TrapScene', {});
-    new Button(this, mid - 200, 760, 400, 76, 'Start', start);
-    new Button(this, mid - 200, 850, 400, 66, `Fine-Tuning (${tokens} tokens)`, () => this.scene.start('FineTuningScene'));
-    this.input.keyboard.once('keydown-ENTER', start).once('keydown-SPACE', start);
+    const intro = { title: 'INCOMING CALL', lines: 'intro', button: 'Defend the server', next: { scene: 'TrapScene' } };
+    const start = () => {
+      if (this.menu) return;
+      if (profile.seenIntro) { this.scene.start('TrapScene', {}); return; }
+      profile.introSeen();
+      this.scene.start('StoryScene', intro);
+    };
+    new Button(this, mid - 240, 756, 480, 72, 'Start', start);
+    new Button(this, mid - 240, 838, 320, 62, `Fine-Tuning (${tokens} tokens)`, () => this.scene.start('FineTuningScene'));
+    new Button(this, mid + 94, 838, 146, 62, 'Settings', () => this.settings(intro));
+    label(this, mid, 932, 'Original music by Sophia Sandler', MIN_TEXT, COLOR.dim).setOrigin(0.5);
+    this.menu = null;
+    this.input.keyboard.on('keydown-ENTER', start).on('keydown-SPACE', start);
+    music.play(this, 'title');
+  }
+
+  settings(intro) {
+    if (this.menu) return;
+    const close = () => { this.menu.destroy(); this.time.delayedCall(0, () => { this.menu = null; }); };
+    this.menu = new Overlay(this, {
+      title: 'SETTINGS',
+      buttons: [...settingsButtons(this, loadSettings()),
+        { text: 'Watch the intro again', onTap: () => this.scene.start('StoryScene', intro) },
+        { text: 'Done', main: true, onTap: close }],
+    });
   }
 }

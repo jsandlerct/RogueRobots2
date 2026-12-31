@@ -5,6 +5,7 @@ import TitleScene from './scenes/TitleScene.js';
 import WaveScene from './scenes/WaveScene.js';
 import PromptScene from './scenes/PromptScene.js';
 import FineTuningScene from './scenes/FineTuningScene.js';
+import StoryScene from './scenes/StoryScene.js';
 import TrapScene from './scenes/TrapScene.js';
 import PlacementScene from './scenes/PlacementScene.js';
 
@@ -21,7 +22,7 @@ Promise.race([fontReady, giveUp]).then(() => {
     backgroundColor: COLOR.bg,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     input: { activePointers: 3 },
-    scene: [BootScene, TitleScene, PromptScene, FineTuningScene, TrapScene, PlacementScene, WaveScene],
+    scene: [BootScene, TitleScene, StoryScene, PromptScene, FineTuningScene, TrapScene, PlacementScene, WaveScene],
   });
   if (import.meta.env.DEV || location.hash === '#debug') window.game = game;
 });
