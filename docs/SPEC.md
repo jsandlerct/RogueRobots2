@@ -319,7 +319,7 @@ Punchbot has five stats. Clearing a wave gives 2 skill points, and 1 point buys 
 | Stat | Rank 0 | Each rank adds | Highest rank |
 | --- | --- | --- | --- |
 | Move speed | 4.0 tiles/s | 0.55 | 8: 8.4 tiles/s |
-| Attack speed | 1.0 punches/s | 0.35 | 8: 3.8 punches/s |
+| Attack speed | 1.0 punches/s | 0.5 | 8: 5.0 punches/s |
 | Attack power | 2 damage, launch speed 8 | 1 damage, 1.2 launch speed | 8: 10 damage, launch speed 17.6 |
 | Trap capacity | 2 slots | 1 slot | 4: 6 slots |
 | Trap power | ×1.0 | 0.4, and 15% more reach | 8: ×4.2, reach ×2.2 |
@@ -439,7 +439,7 @@ The joke must never hide the numbers. Every choice screen follows these rules.
 ```
 MODEL CARD: PUNCHBOT             Points: 2
 Attack power    3   5 dmg, launch 11.6
-Attack speed    2   1.7 punches/s
+Attack speed    2   2.0 punches/s
 Move speed      1   4.55 tiles/s
 Trap capacity   1   3 slots
 Trap power      0   x1.0

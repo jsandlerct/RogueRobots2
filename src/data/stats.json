@@ -1,7 +1,7 @@
 {
   "attackPower":  { "name": "Attack power",  "base": 2,   "perRank": 1,    "maxRank": 8, "unit": "dmg", "digits": 0,
                     "launchBase": 8, "launchPerRank": 1.2 },
-  "attackSpeed":  { "name": "Attack speed",  "base": 1, "perRank": 0.35, "maxRank": 8, "unit": "punches/s", "digits": 2 },
+  "attackSpeed":  { "name": "Attack speed",  "base": 1, "perRank": 0.5, "maxRank": 8, "unit": "punches/s", "digits": 2 },
   "moveSpeed":    { "name": "Move speed",    "base": 4,   "perRank": 0.55, "maxRank": 8, "unit": "tiles/s", "digits": 2 },
   "trapCapacity": { "name": "Trap capacity", "base": 2,   "perRank": 1,    "maxRank": 4, "unit": "slots", "digits": 0 },
   "trapPower":    { "name": "Trap power",    "base": 1,   "perRank": 0.4,  "maxRank": 8, "prefix": "x", "unit": "", "digits": 2,

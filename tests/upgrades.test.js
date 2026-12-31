@@ -90,7 +90,7 @@ test('a jailbreak joins about 1 screen in 3 from wave 3, and only when it can be
 
 test('the text shows the same numbers as the spec', () => {
   assert.equal(describe(stats.attackPower, 3), '5 dmg, launch 11.6');
-  assert.equal(describe(stats.attackSpeed, 2), '1.7 punches/s');
+  assert.equal(describe(stats.attackSpeed, 2), '2 punches/s');
   assert.equal(describe(stats.moveSpeed, 1), '4.55 tiles/s');
   assert.equal(describe(stats.trapPower, 2), 'x1.8, reach x1.3');
   assert.equal(describeRange(stats.attackPower, 3, 4), '5 > 6 dmg, launch 11.6 > 12.8');
