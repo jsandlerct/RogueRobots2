@@ -8,10 +8,10 @@
 - [x] Sprint 6, Full run: remaining enemies, waves 6 to 15, tokens and Fine-Tuning
 - [x] Sprint 7, Story and polish (still to do: play a full run on a real phone)
 
-Version 1.1, not public yet (`package.json` still says 1.0.0, because changing it deploys):
+Version 1.1 (released 2026-12-31). Changing `package.json` on `main` deploys, so raise the version only for a release:
 
 - Volume sliders, and the first game's attack sounds (`attackSound` in `enemies.json`).
-- More health for the seven robots that arrive from wave 9 on. Simulated full runs, 20 of each: won 8 to 11 without permanent upgrades, 17 to 20 with six of them.
+- More health for the seven robots that arrive from wave 9 on. Simulated full runs, 20 of each: won 8 to 11 without permanent upgrades, 17 to 20 with six of them. The Juggernaut then went to 400 (Jeff: "a lot more"), which left those win rates the same and makes its fight 4 to 13 seconds longer.
 - Test builds show their own label: `VITE_LABEL="v1.1 test" npm run build`.
 
 Notes from sprint 7:

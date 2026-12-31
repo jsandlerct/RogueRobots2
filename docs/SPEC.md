@@ -346,7 +346,7 @@ The game uses 15 robot types from the first game. Where possible, a type first a
 | Snipebot | 13 | 6 | 5 | 5 | 7 | 0 | 1.1 | 1 | Hits the server from near the door |
 | Cannonbot | 14 | 20 | 5 | 3 | 5 | 1 | 0.8 | 4 | Long-range server damage |
 | Carrierbot | 15 | 30 | 1 | 3 | 2 | 1 | 0.6 | 5 | Releases a hostile Punchbot every 10 s |
-| Juggernaut | 15 | 60 | 7 | 3 | 2 | 2 | 0.5 | 8 | The Board’s final attack, one only |
+| Juggernaut | 15 | 400 | 7 | 3 | 2 | 2 | 0.5 | 8 | The Board’s final attack, one only |
 
 Health rises 4% per wave after the first, rounded up. Range is measured to the edge of the server, and walls do not block shots.
 
