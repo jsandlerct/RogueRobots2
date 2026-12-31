@@ -6,7 +6,7 @@ import { prompts, replies } from '../data/prompts.json';
 import { fresh } from '../core/Fresh.js';
 import Rng from '../core/Rng.js';
 import { describeRange } from '../core/Stats.js';
-import { drawJailbreak, drawNormal, obstacle, send } from '../core/Upgrades.js';
+import { drawJailbreak, drawNormal, obstacle, send, mustSpend } from '../core/Upgrades.js';
 import { loadSettings } from '../core/Settings.js';
 import AudioSystem from '../systems/AudioSystem.js';
 import { music } from '../systems/music.js';
@@ -46,7 +46,7 @@ export default class PromptScene extends Phaser.Scene {
     this.composer = new Composer(this, COMPOSER_Y, COMPOSER_H);
     this.sendButton = new Button(this, PAD, BUTTONS_Y, 220, BUTTON_H, 'Send', () => this.send());
     this.nextButton = new Button(this, PAD + 220 + GAP, BUTTONS_Y, CANVAS_W - PAD * 2 - 220 - GAP, BUTTON_H, '',
-      () => this.scene.start('TrapScene', { run: this.run }));
+      () => this.next());
     label(this, CANVAS_W / 2, 938, 'Promptimus can make mistakes. Check important punches.', MIN_TEXT, COLOR.dim).setOrigin(0.5);
     this.audio = new AudioSystem(this, loadSettings());
     this.selected = null;
@@ -66,6 +66,11 @@ export default class PromptScene extends Phaser.Scene {
     this.selected = card;
     this.composer.show(card.prompt, this.#strip(card.prompt));
     this.refresh();
+  }
+
+  next() {
+    if (mustSpend(this.run, stats)) this.promptimus.say(replies.unspent);
+    else this.scene.start('TrapScene', { run: this.run });
   }
 
   send() {
@@ -106,8 +111,9 @@ export default class PromptScene extends Phaser.Scene {
       card.show(card.prompt, { title, blocked, reason, selected: card === this.selected });
     }
     this.panel.show(this.selected?.prompt.effect, { unsure: this.selected?.prompt.style === 'vague' });
-    const { points } = this.run;
-    this.nextButton.setText(points ? `Next: traps (save ${points} ${points === 1 ? 'point' : 'points'})` : 'Next: traps');
+    const { points } = this.run, held = mustSpend(this.run, stats);
+    this.nextButton.setText(held ? `Spend ${points} more ${points === 1 ? 'point' : 'points'} first` : 'Next: traps');
+    [this.nextButton.box, this.nextButton.text].forEach(p => p.setAlpha(held ? 0.4 : 1));
     this.sendButton.box.setAlpha(this.selected ? 1 : 0.4);
     this.sendButton.text.setAlpha(this.selected ? 1 : 0.4);
   }

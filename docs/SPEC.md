@@ -74,7 +74,7 @@ The jokes stay on the AI industry’s habits: over-apology, disclaimers, em dash
 
 A run is 15 waves. Spawning takes 11 min 15 s in total, and with the breaks a full run should last 20 to 30 minutes.
 
-1. **Upgrade prompts.** Spend skill points on stats, or save them. This step is skipped before wave 1.
+1. **Upgrade prompts.** Spend all skill points on stats before moving on. This step is skipped before wave 1.
 2. **Trap prompts.** For each empty trap slot, pick 1 of 3 random traps.
 3. **Placement.** Place the traps on the floor. There is no time limit. The doors that will open next are lit.
 4. **Wave.** Enemies spawn for 30, 45 or 60 seconds. You move, and Punchbot punches on his own. The wave ends when spawning is over and no enemy is left.

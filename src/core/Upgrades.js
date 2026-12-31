@@ -11,6 +11,9 @@ export function obstacle(run, stats, { effect }) {
   return run.points < U.cost ? 'points' : null;
 }
 
+// Points must be spent before moving on, unless every stat is at its top.
+export const mustSpend = (run, stats) => run.points >= U.cost && Object.entries(stats).some(([id, stat]) => run.ranks[id] < stat.maxRank);
+
 // Spends the point. Returns { outcome, effect } with what really happened, or null if it can't be sent.
 // Outcomes are 'worked', and for vague prompts also 'bonus' and 'misread'.
 export function send(run, stats, prompt, rng) {

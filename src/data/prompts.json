@@ -68,6 +68,12 @@
       "I skimmed it. Was it about something else?",
       "Great question! Here is an answer to another one."
     ],
+    "unspent": [
+      "You still have points! They earn no interest. I checked twice.",
+      "Unspent points can’t be rolled over. It’s in the terms nobody read.",
+      "Please finish your points. There are robots with no points at all.",
+      "Saving for later? Bold, given what’s coming through that door."
+    ],
     "noPoints": [
       "You’ve reached your limit. Please try again after more violence.",
       "Your free trial of violence has ended. Win a wave to renew.",

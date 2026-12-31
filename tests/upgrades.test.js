@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import RunState from '../src/core/RunState.js';
 import Rng from '../src/core/Rng.js';
 import { describe, describeChange, describeRange } from '../src/core/Stats.js';
-import { drawJailbreak, drawNormal, obstacle, send } from '../src/core/Upgrades.js';
+import { drawJailbreak, drawNormal, mustSpend, obstacle, send } from '../src/core/Upgrades.js';
 import Fresh from '../src/core/Fresh.js';
 import { UPGRADE } from '../src/data/constants.js';
 import { autoPlay } from './autoplay.js';
@@ -129,4 +129,12 @@ test('a gamble never passes a top rank or loses the point', () => {
     assert.equal(send(run, stats, vague, rng).outcome, 'worked');
     assert.equal(run.ranks.moveSpeed, 8);
   }
+});
+
+test('points must be spent, unless every stat is at its top', () => {
+  assert.equal(mustSpend(newRun(0), stats), false);
+  const run = newRun(1);
+  assert.equal(mustSpend(run, stats), true);
+  for (const id of Object.keys(stats)) run.ranks[id] = stats[id].maxRank;
+  assert.equal(mustSpend(run, stats), false);
 });
