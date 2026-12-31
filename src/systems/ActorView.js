@@ -21,7 +21,7 @@ export default class ActorView {
   #make(sheet) {
     const shadow = this.scene.add.image(0, 0, 'shadow').setTint(COLOR.shadow).setAlpha(0.35).setDepth(DEPTH.shadow);
     const sprite = this.scene.add.sprite(0, 0, sheet).setOrigin(0.5, ORIGIN_Y);
-    return { shadow, sprite, flash: 0, squash: 0, spin: 0, drop: 0, dir: 0 };
+    return { shadow, sprite, flash: 0, squash: 0, spin: 0, dir: 0 };
   }
 
   // Called when a robot is hit: flash white and squash along the blow.
@@ -32,13 +32,11 @@ export default class ActorView {
     v.dir = Math.atan2(dirY, dirX);
   }
 
-  dropIn(enemy) { this.#viewOf(enemy).drop = FX.dropInMs; }
-
   #viewOf(enemy) {
     let v = this.views.get(enemy);
     if (v) return v;
     v = this.spare.pop() ?? this.#make(enemy.stats.sheet);
-    Object.assign(v, { flash: 0, squash: 0, spin: 0, drop: 0 });
+    Object.assign(v, { flash: 0, squash: 0, spin: 0 });
     v.sprite.setTexture(enemy.stats.sheet).setVisible(true).setRotation(0);
     v.shadow.setVisible(true);
     this.views.set(enemy, v);
@@ -68,9 +66,10 @@ export default class ActorView {
     const scale = SPRITE.enemyScale * e.stats.scale;
     const speed = Math.hypot(e.vx, e.vy);
     const flying = isFlying(e);
-    v.flash -= ms; v.squash -= ms; v.drop = Math.max(0, v.drop - ms);
-    const fall = (v.drop / FX.dropInMs) ** 2 * FX.dropInPx;
-    this.#place(v, p, scale, (flying ? Math.min(1, speed / FX.liftSpeed) * FX.liftPx : 0) + fall);
+    v.flash -= ms; v.squash -= ms;
+    const lift = Math.max(flying ? Math.min(1, speed / FX.liftSpeed) * FX.liftPx : 0, e.floats ? FX.floatPx : 0);
+    this.#place(v, p, scale, lift);
+    if (e.floats) v.sprite.setDepth(v.sprite.depth + TILE_PX * 1.5);       // above the walls it crosses
 
     if (flying) {
       v.spin += Math.sign(e.vx || 1) * speed * FX.spinPerSpeed * ms / 1000;
@@ -84,7 +83,7 @@ export default class ActorView {
     const s = Math.max(0, v.squash / FX.squashMs) * FX.squash;
     const across = Math.abs(Math.cos(v.dir));
     v.sprite.setRotation(v.spin).setScale(scale * (1 + s * (1 - 2 * across)), scale * (1 - s * (1 - 2 * across)));
-    this.#tint(v.sprite, v.flash > 0, e.state === 'wreck' ? COLOR.wreck : COLOR.enemy);
+    this.#tint(v.sprite, v.flash > 0, e.state === 'wreck' ? COLOR.wreck : Number(e.stats.tint ?? COLOR.untinted));
   }
 
   #tint(sprite, flash, color) {

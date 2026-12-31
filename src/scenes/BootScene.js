@@ -3,13 +3,21 @@ import Phaser from 'phaser';
 import { SPRITE, ANIM } from '../data/constants.js';
 import { makeEffectTextures } from '../systems/effectTextures.js';
 import punchbotUrl from '../assets/punchbot.png';
+import hostileUrl from '../assets/hostile.png';
 import bugUrl from '../assets/bug.png';
+import scavengerUrl from '../assets/scavenger.png';
+import boombotUrl from '../assets/boombot.png';
+import floatbotUrl from '../assets/floatbot.png';
 import clangUrl from '../assets/clang.mp3';
 import crunchUrl from '../assets/crunch.mp3';
 import crashUrl from '../assets/crash.mp3';
 import explosionUrl from '../assets/explosion.mp3';
 
-const SHEETS = { punchbot: punchbotUrl, bug: bugUrl };
+const SHEETS = {
+  punchbot: punchbotUrl, hostile: hostileUrl, bug: bugUrl,
+  scavenger: scavengerUrl, boombot: boombotUrl, floatbot: floatbotUrl,
+};
+const ATTACK_FRAMES = [6, 7, 8, 9, 10];
 const SOUNDS = { clang: clangUrl, crunch: crunchUrl, crash: crashUrl, explosion: explosionUrl };
 
 const loadImage = url => new Promise((done, fail) => {
@@ -28,9 +36,9 @@ export default class BootScene extends Phaser.Scene {
     Promise.all(Object.entries(SHEETS).map(async ([key, url]) => {
       const cell = { frameWidth: SPRITE.cellW, frameHeight: SPRITE.cellH };
       this.textures.addSpriteSheet(key, await loadImage(url), cell);
-      const frames = (start, end) => this.anims.generateFrameNumbers(key, { start, end });
-      this.anims.create({ key: `${key}_walk`, frames: frames(0, 5), frameRate: ANIM.walkFps, repeat: -1 });
-      this.anims.create({ key: `${key}_attack`, frames: frames(6, 10), frameRate: ANIM.attackFps, repeat: -1 });
+      const frames = list => this.anims.generateFrameNumbers(key, { frames: list });
+      this.anims.create({ key: `${key}_walk`, frames: frames([0, 1, 2, 3, 4, 5]), frameRate: ANIM.walkFps, repeat: -1 });
+      this.anims.create({ key: `${key}_attack`, frames: frames(ANIM.attack[key] ?? ATTACK_FRAMES), frameRate: ANIM.attackFps, repeat: -1 });
     })).then(() => this.scene.start('TitleScene'));
   }
 

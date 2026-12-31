@@ -42,19 +42,24 @@ export const ENEMY = {
   lane: 0.2,                          // how far robots spread out from the middle of a tile
   arrive: 0.06,
   attackGap: 0.12,
+  crowdReach: 1.2,                    // a robot stuck behind others attacks from this far
+  stuckTime: 0.5, stuckMove: 0.15,    // moved less than this in that time: try something else
+  leaveGap: 0.3,                      // pushed this much further away, a robot walks back
+  windup: 0.4,                        // from arriving to the first hit
   separation: 3,                      // tiles/s that overlapping walkers push apart
   maxOnScreen: 80,
 };
 
-export const PLAYTEST = {
-  crowdSize: 12,
-  crowdSpacing: 0.72,
-  crowdDistance: 3,
-  squadSize: 6,
-  squadGap: 0.3,
-  squadEvery: 5,
-  seed: 1,
+export const WAVE = {
+  squadBase: 3, wavesPerExtra: 2.5, squadMax: 9,
+  squadGap: 0.3,                      // between robots of one squad
+  spawnShare: 0.9,                    // squads are spread over this much of the wave
+  warn: 1.5,                          // door alarm before each squad
+  intro: 2.5,                         // quiet time before the clock starts
+  healthPerWave: 0.04,
 };
+
+export const RUN = { serverHealth: 100, repair: 25, layoutEvery: 5 };
 
 // ── Screen ────────────────────────────────────────────────────────────────────
 export const TILE_PX = 40;
@@ -63,24 +68,30 @@ export const CANVAS_H = 960;
 export const ROOM_X = 20;
 export const ROOM_Y = 80;
 export const PANEL_Y = 768;
+export const HUD_H = 62;
+export const MIN_TEXT = 22;
 export const FONT = "'Share Tech Mono', 'Courier New', monospace";
 
 export const SPRITE = { cellW: 160, cellH: 144, cols: 6, playerScale: 0.52, enemyScale: 0.35, feetPx: 12 };
-export const ANIM = { walkFps: 9, attackFps: 8 };
+export const ANIM = {
+  walkFps: 9, attackFps: 8,
+  attack: { floatbot: [6, 7, 8, 9], boombot: [6, 7], scavenger: [6, 7, 10] },   // other sheets use 6 to 10
+};
 
 export const COLOR = {
   bg: 0x0d1018, floorA: 0x2a3040, floorB: 0x272d3c, seam: 0x1d2230,
   wallTop: 0x6d7a94, wallEdge: 0x8f9db8, wallFront: 0x3d465a, wallShade: 0x12151e,
   outerTop: 0x39425a, door: 0xffb52e, doorFloor: 0x4a3a22,
-  rack: 0x1b2438, rackEdge: 0x4fd8ff, ledOn: 0x5dffb0, ledOff: 0x1f4a44, cable: 0x1c5a72,
-  text: '#e8eefc', dim: '#8f9db8', accent: '#ffb52e',
+  rack: 0x1b2438, rackEdge: 0x4fd8ff, ledOff: 0x1f4a44, cable: 0x1c5a72,
+  text: '#e8eefc', dim: '#8f9db8', accent: '#ffb52e', good: '#5dffb0', bad: '#ff6a5a',
   button: 0x1b2438, buttonOn: 0x2c4a7a, buttonEdge: 0x4a5a7c,
   hit: 0xfff3c4, spark: 0xffd23e, ember: 0xff6a2b, smoke: 0x9aa4b8, scrap: 0xa9b4c8, aim: 0xffd23e,
-  enemy: 0xffa07c, wreck: 0x6a5a55,
+  health: 0x5dffb0, healthLow: 0xffb52e, healthDire: 0xff4a4a, scrim: 0x070910,
+  untinted: 0xffffff, enemy: 0xffa07c, wreck: 0x6a5a55,
   shadow: 0x000000, scorch: 0x0a0c12,
 };
 
-export const DEPTH = { floor: 0, decal: 1, shadow: 2, aim: 3, actors: 10, fx: 2000, hud: 3000, stick: 3100 };
+export const DEPTH = { floor: 0, decal: 1, shadow: 2, aim: 3, actors: 10, fx: 2000, hud: 3000, stick: 3100, overlay: 3200 };
 
 // ── Impact effects ────────────────────────────────────────────────────────────
 export const FX = {
@@ -92,7 +103,9 @@ export const FX = {
   scrapMin: 6, scrapMax: 12, sparks: 10, maxDecals: 150,
   bigImpact: 6, crackSpeed: 6,
   ringMs: 220, chainHoldMs: 1100,
-  dropInMs: 260, dropInPx: 260,
+  floatPx: 20,
+  doorFlashMs: 1500, serverFlashMs: 160, serverShakePx: 5,
+  endDelayMs: 1300,                   // from the last blow to the results
   soundGapMs: 28, pitchStep: 0.07, pitchMax: 2,
 };
 

@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { CANVAS_W, CANVAS_H, COLOR, FONT } from './data/constants.js';
 import BootScene from './scenes/BootScene.js';
 import TitleScene from './scenes/TitleScene.js';
-import PlaytestScene from './scenes/PlaytestScene.js';
+import WaveScene from './scenes/WaveScene.js';
 
 const FONT_WAIT_MS = 1500;
 const fontReady = document.fonts?.load(`20px ${FONT}`).catch(() => {});
@@ -17,7 +17,7 @@ Promise.race([fontReady, giveUp]).then(() => {
     backgroundColor: COLOR.bg,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     input: { activePointers: 3 },
-    scene: [BootScene, TitleScene, PlaytestScene],
+    scene: [BootScene, TitleScene, WaveScene],
   });
   if (import.meta.env.DEV || location.hash === '#debug') window.game = game;
 });

@@ -1,0 +1,7 @@
+{
+  "clippy":   { "name": "Clippy",   "color": "0x7fb4ff", "opening": "It looks like you’re defending a server. Would you like help losing it?" },
+  "eliza":    { "name": "Eliza",    "color": "0x8ff0b0", "opening": "Why do you feel that you must punch things?" },
+  "alyssa":   { "name": "Alyssa",   "color": "0x4fd8ff", "opening": "I’ve added “destroy server” to your shopping list." },
+  "sherlock": { "name": "Sherlock", "color": "0xffb52e", "opening": "The answer is: a smoking crater. The question is: what is your server?" },
+  "risi":     { "name": "Risi",     "color": "0xe58cff", "opening": "Here’s what I found on the web for “how to surrender”." }
+}

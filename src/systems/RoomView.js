@@ -1,30 +1,17 @@
-// Draws a layout: floor, doors, walls and the server.
-import { TILE_PX as T, ROOM_X, ROOM_Y, COLOR, DEPTH, COLS, ROWS, SERVER_MIN, SERVER_MAX } from '../data/constants.js';
+// Draws a layout: floor, doors and walls.
+import { TILE_PX as T, ROOM_X, ROOM_Y, COLOR, DEPTH, FX, COLS, ROWS } from '../data/constants.js';
 
 export const toPx = (x, y) => ({ x: ROOM_X + x * T, y: ROOM_Y + y * T });
 const WALL_LIFT = 14;                  // how tall walls look, in pixels
-const RACK_LIFT = 30;
 
 export default class RoomView {
   constructor(scene, field) {
     this.scene = scene;
-    this.parts = [];
-    this.leds = [];
     this.#floor(field);
     for (let y = 0; y < ROWS; y++) this.#wallRow(field, y);
-    this.#server();
   }
 
-  destroy() {
-    this.blink.remove();
-    this.parts.forEach(p => p.destroy());
-  }
-
-  #graphics(depth) {
-    const g = this.scene.add.graphics().setDepth(depth);
-    this.parts.push(g);
-    return g;
-  }
+  #graphics(depth) { return this.scene.add.graphics().setDepth(depth); }
 
   #floor(field) {
     const g = this.#graphics(DEPTH.floor);
@@ -82,26 +69,18 @@ export default class RoomView {
     }
   }
 
-  #server() {
-    const a = toPx(SERVER_MIN, SERVER_MIN), size = (SERVER_MAX - SERVER_MIN + 1) * T;
-    const g = this.#graphics(DEPTH.actors + a.y + size - 6);
-    g.fillStyle(COLOR.shadow, 0.35).fillRect(a.x - 4, a.y + 6, size + 8, size);
-    g.fillStyle(COLOR.rack).fillRect(a.x + 2, a.y - RACK_LIFT, size - 4, size + RACK_LIFT - 2);
-    g.lineStyle(2, COLOR.rackEdge, 0.9).strokeRect(a.x + 2, a.y - RACK_LIFT, size - 4, size - 28);
-    g.lineStyle(2, COLOR.rackEdge, 0.5).strokeRect(a.x + 2, a.y + size - RACK_LIFT - 28, size - 4, 56);
-    g.fillStyle(COLOR.rackEdge, 0.12).fillRect(a.x + 14, a.y - RACK_LIFT + 12, size - 28, size - 52);
-    g.fillStyle(COLOR.rackEdge, 0.35);
-    for (let i = 0; i < 5; i++) g.fillRect(a.x + 26, a.y - RACK_LIFT + 22 + i * 10, size - 52, 3);
-    for (let row = 0; row < 3; row++) for (let col = 0; col < 10; col++) {
-      const led = this.scene.add.rectangle(a.x + 15 + col * 10, a.y + size - 47 + row * 14, 6, 4, COLOR.ledOn)
-        .setDepth(g.depth + 1);
-      this.leds.push(led);
-      this.parts.push(led);
-    }
-    this.blink = this.scene.time.addEvent({ delay: 140, loop: true, callback: () => {
-      for (const led of this.leds) if (Math.random() < 0.18) {
-        led.setFillStyle(Math.random() < 0.6 ? COLOR.ledOn : COLOR.ledOff);
-      }
-    } });
+  // The door flashes until its squad arrives.
+  warn(door) {
+    const p = toPx(door.x + 0.5, door.y + 0.5);
+    const glow = this.scene.add.rectangle(p.x, p.y, T * 1.5, T * 1.5, COLOR.healthDire, 0.75)
+      .setDepth(DEPTH.decal + 0.5);
+    const inner = toPx(door.x + 0.5 + door.dir.x * 1.6, door.y + 0.5 + door.dir.y * 1.6);
+    const sign = this.scene.add.image(inner.x, inner.y, 'arrow').setTint(COLOR.healthDire)
+      .setDepth(DEPTH.fx).setRotation(Math.atan2(door.dir.y, door.dir.x));
+    const cycles = 4;
+    this.scene.tweens.add({
+      targets: [glow, sign], alpha: 0.1, yoyo: true, repeat: cycles - 1, duration: FX.doorFlashMs / cycles / 2,
+      onComplete: () => { glow.destroy(); sign.destroy(); },
+    });
   }
 }

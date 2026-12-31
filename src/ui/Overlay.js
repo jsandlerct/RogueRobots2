@@ -1,0 +1,36 @@
+// A panel over the room: wave results, winning, losing and pause.
+import { COLOR, CANVAS_W, CANVAS_H, ROOM_Y, DEPTH } from '../data/constants.js';
+import Button, { label } from './Button.js';
+
+const W = 560, MID_Y = ROOM_Y + 340, BUTTON_H = 76, GAP = 14, LINE_H = 40;
+const TAP_GUARD_MS = 350;              // ignore taps and keys left over from the fight
+
+export default class Overlay {
+  // buttons: [{ text, onTap(button), main }]. Enter or Space presses the main one.
+  constructor(scene, { title, color = COLOR.accent, lines = [], buttons }) {
+    this.scene = scene;
+    const h = 130 + lines.length * LINE_H + buttons.length * (BUTTON_H + GAP) + 10;
+    const top = MID_Y - h / 2;
+    const shade = scene.add.rectangle(CANVAS_W / 2, CANVAS_H / 2, CANVAS_W, CANVAS_H, COLOR.scrim, 0.6).setInteractive();
+    const box = scene.add.rectangle(CANVAS_W / 2, MID_Y, W, h, COLOR.bg, 0.96).setStrokeStyle(3, COLOR.buttonEdge);
+    this.parts = [shade, box, label(scene, CANVAS_W / 2, top + 55, title, 40, color).setOrigin(0.5)];
+    lines.forEach((text, i) => {
+      this.parts.push(label(scene, CANVAS_W / 2, top + 120 + i * LINE_H, text, 26).setOrigin(0.5));
+    });
+    const readyAt = performance.now() + TAP_GUARD_MS;
+    buttons.forEach(({ text, onTap, main }, i) => {
+      const y = top + 120 + lines.length * LINE_H + i * (BUTTON_H + GAP);
+      const tap = b => { if (performance.now() > readyAt) onTap(b); };
+      const button = new Button(scene, CANVAS_W / 2 - 190, y, 380, BUTTON_H, text, tap);
+      this.parts.push(button.box, button.text);
+      if (main) this.press = e => { if (!e.repeat) tap(button); };
+    });
+    this.parts.forEach((part, i) => part.setScrollFactor(0).setDepth(DEPTH.overlay + i * 0.01));
+    if (this.press) scene.input.keyboard.on('keydown-ENTER', this.press).on('keydown-SPACE', this.press);
+  }
+
+  destroy() {
+    this.parts.forEach(p => p.destroy());
+    if (this.press) this.scene.input.keyboard.off('keydown-ENTER', this.press).off('keydown-SPACE', this.press);
+  }
+}

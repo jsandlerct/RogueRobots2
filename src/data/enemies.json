@@ -2,6 +2,32 @@
   "bug": {
     "name": "Bug", "hp": 3, "dmg": 1, "range": 1, "armor": 0, "speed": 1.6,
     "attackEvery": 1, "weight": 1, "radius": 0.3, "behavior": null,
-    "sheet": "bug", "tint": null, "scale": 1
+    "sheet": "bug", "tint": "0xffa07c", "scale": 1
+  },
+  "spambot": {
+    "name": "Spambot", "hp": 2, "dmg": 1, "range": 1, "armor": 0, "speed": 2.4,
+    "attackEvery": 1, "weight": 0.8, "radius": 0.26, "behavior": null,
+    "sheet": "bug", "tint": "0xe58cff", "scale": 0.8
+  },
+  "scavenger": {
+    "name": "Scavenger", "hp": 1, "dmg": 1, "range": 1, "armor": 0, "speed": 2.6,
+    "attackEvery": 3, "weight": 0.7, "radius": 0.26, "behavior": "steal",
+    "sheet": "scavenger", "tint": null, "scale": 0.9
+  },
+  "boombot": {
+    "name": "Boombot", "hp": 3, "dmg": 10, "range": 1, "armor": 0, "speed": 2.4,
+    "attackEvery": 1, "weight": 1, "radius": 0.3, "behavior": "explode",
+    "blast": { "radius": 1.5, "damage": 10 },
+    "sheet": "boombot", "tint": null, "scale": 0.9
+  },
+  "punchbot": {
+    "name": "Punchbot", "hp": 5, "dmg": 2, "range": 1, "armor": 0, "speed": 1.6,
+    "attackEvery": 1, "weight": 1.5, "radius": 0.34, "behavior": null,
+    "sheet": "hostile", "tint": null, "scale": 1.3
+  },
+  "floatbot": {
+    "name": "Floatbot", "hp": 3, "dmg": 2, "range": 1, "armor": 0, "speed": 1.4,
+    "attackEvery": 1, "weight": 0.7, "radius": 0.3, "behavior": "float",
+    "sheet": "floatbot", "tint": null, "scale": 1.2
   }
 }

@@ -17,6 +17,13 @@ export default class InputSystem {
     scene.input.on('pointerupoutside', end);
   }
 
+  // Lets go of everything, so nothing is still held after a pause.
+  release() {
+    this.stick = null;
+    Object.values(this.keys).forEach(key => key.reset());
+    this.art.clear();
+  }
+
   vector() {
     const k = this.keys, on = (a, b) => (a.isDown || b.isDown ? 1 : 0);
     let x = on(k.D, k.RIGHT) - on(k.A, k.LEFT);

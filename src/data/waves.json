@@ -1,0 +1,12 @@
+[
+  { "wave": 1, "ai": "clippy", "seconds": 30, "doors": ["N"],
+    "robots": { "bug": 8, "spambot": 4 } },
+  { "wave": 2, "ai": "eliza", "seconds": 30, "doors": ["N", "E"],
+    "robots": { "bug": 9, "spambot": 4, "scavenger": 2 } },
+  { "wave": 3, "ai": "alyssa", "seconds": 30, "doors": ["N", "E", "S", "W"],
+    "robots": { "bug": 9, "spambot": 4, "scavenger": 1, "boombot": 4 } },
+  { "wave": 4, "ai": "sherlock", "seconds": 30, "doors": ["N", "E", "S", "W"],
+    "robots": { "bug": 10, "spambot": 5, "boombot": 2, "punchbot": 5 } },
+  { "wave": 5, "ai": "risi", "seconds": 30, "doors": ["N", "E", "S", "W"],
+    "robots": { "bug": 12, "spambot": 7, "boombot": 2, "punchbot": 3, "floatbot": 5 } }
+]

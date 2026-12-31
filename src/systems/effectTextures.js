@@ -14,6 +14,9 @@ export function makeEffectTextures(scene) {
   draw('shard', 14, 10, g => g.fillPoints([{ x: 0, y: 3 }, { x: 9, y: 0 }, { x: 14, y: 6 }, { x: 4, y: 10 }], true));
   draw('bolt', 8, 8, g => { g.fillRect(0, 0, 8, 8); g.fillStyle(0x777777); g.fillRect(3, 3, 2, 2); });
   draw('streak', 32, 4, g => g.fillTriangle(0, 2, 32, 0, 32, 4));
+  draw('arrow', 36, 36, g => g.fillPoints([
+    { x: 0, y: 11 }, { x: 16, y: 11 }, { x: 16, y: 0 }, { x: 36, y: 18 }, { x: 16, y: 36 }, { x: 16, y: 25 }, { x: 0, y: 25 },
+  ], true));
   draw('ring', 128, 128, g => { g.lineStyle(7, 0xffffff); g.strokeCircle(64, 64, 58); });
   draw('shadow', 48, 24, g => g.fillEllipse(24, 12, 46, 22));
   draw('scorch', 64, 48, g => {

@@ -47,7 +47,7 @@ export default class Physics {
     const r = body.radius;
     for (let ty = Math.floor(body.y - r); ty <= Math.floor(body.y + r); ty++) {
       for (let tx = Math.floor(body.x - r); tx <= Math.floor(body.x + r); tx++) {
-        if (!this.#solid(tx, ty, solidDoors)) continue;
+        if (!this.#solid(tx, ty, solidDoors) || (body.overWalls && this.#innerWall(tx, ty))) continue;
         const nearX = Math.max(tx, Math.min(body.x, tx + 1));
         const nearY = Math.max(ty, Math.min(body.y, ty + 1));
         let dx = body.x - nearX, dy = body.y - nearY;
@@ -69,7 +69,23 @@ export default class Physics {
     return c === '#' || c === '@' || (solidDoors && c !== '.');
   }
 
+  #innerWall(tx, ty) {
+    return tx > 0 && ty > 0 && tx < COLS - 1 && ty < ROWS - 1 && this.field.tile(tx, ty) === '#';
+  }
+
+  // A Floatbot punched while above a wall passes over it, until it is clear.
+  #aboveWall(body) {
+    const r = body.radius;
+    for (let ty = Math.floor(body.y - r); ty <= Math.floor(body.y + r); ty++) {
+      for (let tx = Math.floor(body.x - r); tx <= Math.floor(body.x + r); tx++) {
+        if (this.#innerWall(tx, ty)) return true;
+      }
+    }
+    return false;
+  }
+
   #launch(body, vx, vy, link, chain) {
+    body.overWalls = Boolean(body.floats);
     body.vx = vx;
     body.vy = vy;
     body.state = 'flying';
@@ -88,6 +104,7 @@ export default class Physics {
     body.y += body.vy * h;
     if (this.#leftRoom(body)) { this.#eject(body); return; }
 
+    if (body.overWalls) body.overWalls = this.#aboveWall(body);
     const wall = this.pushOut(body);
     if (wall) this.#bounceOff(body, wall);
     for (const other of bodies) {

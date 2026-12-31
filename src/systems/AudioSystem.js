@@ -8,6 +8,22 @@ export default class AudioSystem {
     this.last = {};
   }
 
+  // Two short beeps, made here because the first game has no alarm sound.
+  alarm() {
+    const ctx = this.scene.sound.context;
+    if (!this.settings.sound || !ctx || ctx.state !== 'running') return;
+    for (let i = 0; i < 2; i++) {
+      const at = ctx.currentTime + i * 0.2, tone = ctx.createOscillator(), gain = ctx.createGain();
+      tone.type = 'square';
+      tone.frequency.value = i ? 660 : 880;
+      gain.gain.setValueAtTime(0.05, at);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + 0.16);
+      tone.connect(gain).connect(this.scene.sound.masterVolumeNode ?? ctx.destination);
+      tone.start(at);
+      tone.stop(at + 0.17);
+    }
+  }
+
   play(key, volume = 1, link = 0) {
     const now = performance.now();
     if (!this.settings.sound || now - (this.last[key] ?? -Infinity) < FX.soundGapMs) return;

@@ -1,5 +1,5 @@
 // Turns simulation events into hit stop, shake, sparks, debris and sound.
-import { FX, COLOR, DEPTH } from '../data/constants.js';
+import { FX, COLOR, DEPTH, TILE_PX } from '../data/constants.js';
 import { toPx } from './RoomView.js';
 
 const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -34,7 +34,7 @@ export default class ImpactFx {
   }
 
   // ── Events ──────────────────────────────────────────────────────────────────
-  onPunch({ target, dir, speed, x, y }) {
+  #onPunch({ target, dir, speed, x, y }) {
     const p = toPx(x, y);
     this.actors.struck(target, dir.x, dir.y);
     this.freeze(FX.freezeHitMs);
@@ -47,6 +47,10 @@ export default class ImpactFx {
 
   onEvent(e) {
     const links = e.chain?.size ?? 1;
+    if (e.type === 'punch') this.#onPunch(e);
+    if (e.type === 'alarm') this.audio.alarm();
+    if (e.type === 'serverHit') this.#onServerHit(e);
+    if (e.type === 'blast') this.#blast(toPx(e.body.x, e.body.y), e.radius);
     if (e.type === 'hit') this.#onHit(e, links);
     if (e.type === 'wall') this.#onWall(e);
     if (e.type === 'kill') this.#onKill(e, links);
@@ -84,6 +88,33 @@ export default class ImpactFx {
     this.scraps.explode(FX.scrapMin + extra, p.x, p.y - 10);
     this.freeze(FX.freezeKillMs);
     this.audio.play('crash', 0.5, links - 1);
+  }
+
+  #onServerHit({ enemy, damage }) {
+    const p = toPx(enemy.x, enemy.y);
+    if (enemy.stats.blast) this.#blast(p, enemy.stats.blast.radius);
+    this.sparks.explode(5, p.x, p.y - 10);
+    this.rock(Math.min(FX.shakeMaxPx, damage));
+    this.audio.play('crunch', 0.35);
+  }
+
+  #blast(p, radius) {
+    this.fire.explode(40, p.x, p.y - 8);
+    this.smoke.explode(16, p.x, p.y - 8);
+    this.#ring(p, radius * TILE_PX / 64);
+    this.#star(p, radius * 0.9);
+    this.#decal('scorch', p, COLOR.scorch, 0.8, DEPTH.decal);
+    this.rock(FX.shakeMaxPx);
+    this.audio.play('explosion', 0.7);
+  }
+
+  // The server goes up: a few blasts across it.
+  serverDown(x, y) {
+    for (let i = 0; i < 6; i++) {
+      this.scene.time.delayedCall(i * 170, () => {
+        this.#blast(toPx(x + (Math.random() - 0.5) * 3, y + (Math.random() - 0.5) * 3), 1 + Math.random());
+      });
+    }
   }
 
   #onExplode(body, links) {
@@ -162,6 +193,4 @@ export default class ImpactFx {
       .setRotation(texture === 'scorch' ? 0 : Math.random() * Math.PI * 2);
     this.decals.push(image);
   }
-
-  clear() { this.decals.forEach(d => d.destroy()); this.decals = []; }
 }
