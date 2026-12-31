@@ -16,8 +16,8 @@ export default class AudioSystem {
       const at = ctx.currentTime + i * 0.2, tone = ctx.createOscillator(), gain = ctx.createGain();
       tone.type = 'square';
       tone.frequency.value = i ? 660 : 880;
-      gain.gain.setValueAtTime(0.05, at);
-      gain.gain.exponentialRampToValueAtTime(0.001, at + 0.16);
+      gain.gain.setValueAtTime(0.05 * this.settings.sound, at);
+      gain.gain.exponentialRampToValueAtTime(0.001 * this.settings.sound, at + 0.16);
       tone.connect(gain).connect(this.scene.sound.masterVolumeNode ?? ctx.destination);
       tone.start(at);
       tone.stop(at + 0.17);
@@ -30,6 +30,6 @@ export default class AudioSystem {
     if (!this.scene.cache.audio.exists(key)) return;
     this.last[key] = now;
     const pitch = Math.min(FX.pitchMax, 1 + link * FX.pitchStep) * (0.96 + Math.random() * 0.08);
-    this.scene.sound.play(key, { volume, rate: pitch });
+    this.scene.sound.play(key, { volume: volume * this.settings.sound, rate: pitch });
   }
 }

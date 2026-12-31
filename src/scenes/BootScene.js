@@ -23,6 +23,8 @@ import clangUrl from '../assets/clang.mp3';
 import crunchUrl from '../assets/crunch.mp3';
 import crashUrl from '../assets/crash.mp3';
 import explosionUrl from '../assets/explosion.mp3';
+import pewUrl from '../assets/pew.mp3';
+import laserUrl from '../assets/laser.mp3';
 
 const SHEETS = {
   punchbot: punchbotUrl, buddy: punchbotUrl, hostile: hostileUrl, bug: bugUrl,
@@ -30,7 +32,7 @@ const SHEETS = {
   soldier: soldierUrl, zapbot: zapbotUrl, gunner: gunnerUrl, tankbot: tankbotUrl, spawnbot: spawnbotUrl, cannonbot: cannonbotUrl,
 };
 const ATTACK_FRAMES = [6, 7, 8, 9, 10];
-const SOUNDS = { clang: clangUrl, crunch: crunchUrl, crash: crashUrl, explosion: explosionUrl,
+const SOUNDS = { clang: clangUrl, crunch: crunchUrl, crash: crashUrl, explosion: explosionUrl, pew: pewUrl, laser: laserUrl,
   music_title: titleMusicUrl, music_victory: victoryMusicUrl, music_battle: battleMusicUrl };
 
 const loadImage = url => new Promise((done, fail) => {

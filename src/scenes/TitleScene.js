@@ -4,7 +4,7 @@ import { CANVAS_W, COLOR, MIN_TEXT } from '../data/constants.js';
 import { profile, runSave } from '../systems/profile.js';
 import { music } from '../systems/music.js';
 import { loadSettings } from '../core/Settings.js';
-import { settingsButtons } from '../ui/settingsMenu.js';
+import { settingsRows } from '../ui/settingsMenu.js';
 import Overlay from '../ui/Overlay.js';
 import Button, { label } from '../ui/Button.js';
 
@@ -15,7 +15,7 @@ export default class TitleScene extends Phaser.Scene {
     const mid = CANVAS_W / 2;
     label(this, mid, 150, 'ROGUE ROBOTS 2', 34, COLOR.dim).setOrigin(0.5);
     label(this, mid, 235, "PUNCHBOT'S\nLAST STAND", 68, COLOR.accent).setOrigin(0.5);
-    label(this, CANVAS_W - 20, 16, `v${version.replace(/\.0$/, '')}`, MIN_TEXT, COLOR.dim).setOrigin(1, 0);
+    label(this, CANVAS_W - 20, 16, import.meta.env.VITE_LABEL ?? `v${version.replace(/\.0$/, '')}`, MIN_TEXT, COLOR.dim).setOrigin(1, 0);
     this.add.sprite(mid - 30, 480, 'punchbot', 8).setScale(2);
     const bug = this.add.sprite(mid + 215, 470, 'bug', 0).setTint(COLOR.enemy).setScale(0.9);
     this.tweens.add({ targets: bug, angle: 360, x: '+=30', y: '-=20', duration: 1600, repeat: -1, ease: 'Linear', yoyo: false });
@@ -54,7 +54,7 @@ export default class TitleScene extends Phaser.Scene {
     const close = () => { this.menu.destroy(); this.time.delayedCall(0, () => { this.menu = null; }); };
     this.menu = new Overlay(this, {
       title: 'SETTINGS',
-      buttons: [...settingsButtons(this, loadSettings()),
+      buttons: [...settingsRows(this, loadSettings()),
         { text: 'Watch the intro again', onTap: () => this.scene.start('StoryScene', intro) },
         { text: 'Done', main: true, onTap: close }],
     });

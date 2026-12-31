@@ -8,6 +8,11 @@
 - [x] Sprint 6, Full run: remaining enemies, waves 6 to 15, tokens and Fine-Tuning
 - [x] Sprint 7, Story and polish (still to do: play a full run on a real phone)
 
+Version 1.1, not public yet (`package.json` still says 1.0.0, because changing it deploys):
+
+- Volume sliders, and the first game's attack sounds (`attackSound` in `enemies.json`).
+- Test builds show their own label: `VITE_LABEL="v1.1 test" npm run build`.
+
 Notes from sprint 7:
 
 - `systems/Chatter.js` decides who speaks during a wave. `story.json` has every line, at most 90 characters each.

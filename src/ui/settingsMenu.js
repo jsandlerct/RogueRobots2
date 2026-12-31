@@ -1,20 +1,29 @@
-// The switches shown on the pause and title screens, as Overlay buttons.
+// The settings shown on the pause and title screens, as Overlay rows.
 import { saveSettings } from '../core/Settings.js';
+import AudioSystem from '../systems/AudioSystem.js';
 import { music } from '../systems/music.js';
 
-const SWITCHES = [['Sound effects', 'sound'], ['Music', 'music'], ['Shake and flash', 'shake']];
-
-export function settingsButtons(scene, settings) {
-  return SWITCHES.map(([name, key]) => {
-    const text = () => `${name}: ${settings[key] ? 'on' : 'off'}`;
-    return {
-      text: text(),
-      onTap: button => {
-        settings[key] = !settings[key];
-        saveSettings(settings);
-        if (key === 'music') music.setOn(scene, settings.music);
-        button.setText(text());
-      },
-    };
+export function settingsRows(scene, settings) {
+  const volume = (name, key, more) => ({
+    slider: true, name, value: settings[key], ...more,
+    onChange: value => {
+      settings[key] = value;
+      saveSettings(settings);
+      if (key === 'music') music.setLevel(value);
+    },
   });
+  const shake = () => `Shake and flash: ${settings.shake ? 'on' : 'off'}`;
+  const sample = new AudioSystem(scene, settings);
+  return [
+    volume('Sound effects', 'sound', { onRelease: () => sample.play('clang', 0.9) }),
+    volume('Music', 'music'),
+    {
+      text: shake(),
+      onTap: button => {
+        settings.shake = !settings.shake;
+        saveSettings(settings);
+        button.setText(shake());
+      },
+    },
+  ];
 }

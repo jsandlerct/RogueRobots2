@@ -125,6 +125,7 @@ export const FX = {
   floatPx: 20,
   doorFlashMs: 1500, serverFlashMs: 160, serverShakePx: 5,
   endDelayMs: 1300,                   // from the last blow to the results
+  attackVolume: { crunch: 0.35, clang: 0.15, pew: 0.45, laser: 0.3 },
   soundGapMs: 28, pitchStep: 0.07, pitchMax: 2,
 };
 
@@ -143,7 +144,7 @@ export const TALK = {
   gapMs: 900, readMsPerLetter: 30, firstMs: 300, skipGuardMs: 250,             // story scenes
 };
 export const MUSIC = {
-  volume: { title: 0.5, battle: 0.35, victory: 0.5 }, quiet: 0.35,       // quiet: share left while paused
+  volume: { title: 1, battle: 0.7, victory: 1 }, quiet: 0.35,       // quiet: share left while paused
 };
 export const CLEAR_NAMES = { C: 'Context', L: 'Limits', E: 'Example', A: 'Action', R: 'Result' };
 export const SAVE_KEY = 'rr2_settings';

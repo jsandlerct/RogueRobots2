@@ -144,7 +144,7 @@ export default class EnemySystem {
     if (e.timer > 0) return;
     e.timer = ENEMY.brawlEvery;
     if (e.stats.blast) { this.physics.damage(e, e.hp + e.armor); return; }     // it blows up among its friends
-    this.emit({ type: 'shove', body: foe });
+    this.emit({ type: 'shove', body: foe, by: e });
     this.physics.damage(foe, e.stats.dmg);
   }
 

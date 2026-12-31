@@ -55,7 +55,7 @@ export default class ImpactFx {
     if (e.type === 'serverHit') this.#onServerHit(e);
     if (e.type === 'trap') this.audio.play('clang', 0.7, 8);
     if (e.type === 'buddyLeft') { const p = toPx(e.x, e.y); this.smoke.explode(12, p.x, p.y - 10); }
-    if (e.type === 'shove') { this.actors.struck(e.body, 1, 0); this.audio.play('crunch', 0.4); }
+    if (e.type === 'shove') { this.actors.struck(e.body, 1, 0); if (e.by) this.#attackSound(e.by); else this.audio.play('crunch', 0.4); }
     if (e.type === 'blast') this.#blast(toPx(e.body.x, e.body.y), e.radius);
     if (e.type === 'hit') this.#onHit(e, links);
     if (e.type === 'wall') this.#onWall(e);
@@ -102,7 +102,13 @@ export default class ImpactFx {
     if (enemy.stats.range > 1) this.#shot(enemy, p, damage);
     this.sparks.explode(5, p.x, p.y - 10);
     this.rock(Math.min(FX.shakeMaxPx, damage));
-    this.audio.play('crunch', 0.35);
+    if (!enemy.stats.blast) this.#attackSound(enemy);         // a Boombot's blast has its own
+  }
+
+  // As in the first game: shooters fire, big guns boom and Punchbots clang. The rest crunch.
+  #attackSound({ stats }) {
+    const key = stats.attackSound ?? 'crunch';
+    this.audio.play(key, FX.attackVolume[key]);
   }
 
   // A tracer from a shooter to the nearest side of the server.

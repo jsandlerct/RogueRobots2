@@ -22,7 +22,7 @@ import AudioSystem from '../systems/AudioSystem.js';
 import InputSystem from '../systems/InputSystem.js';
 import Chatter from '../systems/Chatter.js';
 import { music } from '../systems/music.js';
-import { settingsButtons } from '../ui/settingsMenu.js';
+import { settingsRows } from '../ui/settingsMenu.js';
 import ChainCounter from '../ui/ChainCounter.js';
 import Hud from '../ui/Hud.js';
 import Overlay from '../ui/Overlay.js';
@@ -168,7 +168,7 @@ export default class WaveScene extends Phaser.Scene {
     this.tweens.pauseAll();
     this.menu = new Overlay(this, {
       title: 'PAUSED',
-      buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, ...settingsButtons(this, this.settings),
+      buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, ...settingsRows(this, this.settings),
         { text: 'Quit: this wave starts over', onTap: () => this.scene.start('TitleScene') }],
     });
   }

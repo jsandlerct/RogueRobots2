@@ -2,13 +2,13 @@
 import { MUSIC } from '../data/constants.js';
 import { loadSettings } from '../core/Settings.js';
 
-let wanted = null, playing = null, on = true, quiet = false;
+let wanted = null, playing = null, level = 1, quiet = false;
 
 const keyOf = track => `music_${track}`;
-const volumeOf = track => (on ? MUSIC.volume[track] * (quiet ? MUSIC.quiet : 1) : 0);
+const volumeOf = track => MUSIC.volume[track] * level * (quiet ? MUSIC.quiet : 1);
 
 function start(game) {
-  if (!on || !wanted || playing?.track === wanted || !game.cache.audio.exists(keyOf(wanted))) return;
+  if (!wanted || playing?.track === wanted || !game.cache.audio.exists(keyOf(wanted))) return;
   stop();
   const sound = game.sound.add(keyOf(wanted), { loop: wanted !== 'victory', volume: volumeOf(wanted) });
   sound.play();
@@ -22,7 +22,7 @@ function stop() {
 
 export const music = {
   play(scene, track) {
-    on = loadSettings().music;
+    level = loadSettings().music;
     quiet = false;
     const again = wanted === track;
     wanted = track;
@@ -32,9 +32,10 @@ export const music = {
   },
   // Called when a track has been decoded.
   ready(game) { start(game); },
-  setOn(scene, value) {
-    on = value;
-    if (on) start(scene.game); else stop();
+  // Also ends the pause menu's quiet, so that the slider is heard as it will sound in play.
+  setLevel(value) {
+    level = value;
+    this.setQuiet(false);
   },
   setQuiet(value) {
     quiet = value;
