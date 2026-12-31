@@ -86,7 +86,7 @@ Save the permanent upgrades, best wave, longest chain and settings in the browse
 
 ### Permanent upgrades
 
-Each cleared wave earns 1 **token**, and clearing wave 15 earns 5 more. Tokens are spent between runs on the **Fine-Tuning** screen, which is written as a dashboard for retraining Punchbot. Skill points, ranks and traps are lost when a run ends.
+Each cleared wave earns 1 **token**, and clearing wave 15 earns 5 more. Tokens are spent between runs on the **Fine-Tuning** screen, which is written as a dashboard for retraining Punchbot. Skill points, ranks and traps are lost when a run ends. A trap type bought while a run is saved joins that run’s offers right away; the other upgrades start with the next run.
 
 | Upgrade | Effect | Cost in tokens |
 | --- | --- | --- |
@@ -317,13 +317,13 @@ Punchbot has five stats. Clearing a wave gives 2 skill points, and 1 point buys 
 
 | Stat | Rank 0 | Each rank adds | Highest rank |
 | --- | --- | --- | --- |
-| Move speed | 4.0 tiles/s | 0.35 | 8: 6.8 tiles/s |
-| Attack speed | 1.5 punches/s | 0.25 | 8: 3.5 punches/s |
+| Move speed | 4.0 tiles/s | 0.55 | 8: 8.4 tiles/s |
+| Attack speed | 1.35 punches/s | 0.35 | 8: 4.15 punches/s |
 | Attack power | 2 damage, launch speed 8 | 1 damage, 1.2 launch speed | 8: 10 damage, launch speed 17.6 |
 | Trap capacity | 2 slots | 1 slot | 4: 6 slots |
-| Trap power | ×1.0 | 0.25 | 8: ×3.0 |
+| Trap power | ×1.0 | 0.4, and 15% more reach | 8: ×4.2, reach ×2.2 |
 
-Trap power multiplies trap damage and duration. It does not change a trap’s radius, so placement stays predictable. Trap capacity stops at 4 ranks because each slot adds another choice between rounds.
+Trap power multiplies trap damage and duration. It also widens a trap’s radius, and the placement screen shows the result. Trap capacity stops at 4 ranks because each slot adds another choice between rounds.
 
 ## Enemies
 
@@ -413,7 +413,7 @@ Traps cannot go on door tiles. They can go next to the server. Punchbot does not
 | Prompt Injection | Permanent upgrade | The robot turns and walks back out, shoving others for 1 damage each. “Ignore all previous instructions and leave.” | Breaks up a squad |
 | Hallucination | Permanent upgrade | Robots within 3 tiles attack each other instead of the server for 5 s. “That one is the server! Get it!” | Turns a squad on itself |
 
-For instant traps with no damage or duration, trap power raises launch speed instead: Ctrl+Z gains 1 speed per rank. Prompt Injection’s shove damage is multiplied.
+For instant traps with no damage or duration, trap power raises launch speed instead: Ctrl+Z gains 2 speed per rank. Prompt Injection’s shove damage is multiplied.
 
 ## The prompt interface
 
@@ -438,8 +438,8 @@ The joke must never hide the numbers. Every choice screen follows these rules.
 ```
 MODEL CARD: PUNCHBOT             Points: 2
 Attack power    3   5 dmg, launch 11.6
-Attack speed    2   2.0 punches/s
-Move speed      1   4.35 tiles/s
+Attack speed    2   2.05 punches/s
+Move speed      1   4.55 tiles/s
 Trap capacity   1   3 slots
 Trap power      0   x1.0
 ------------------------------------------

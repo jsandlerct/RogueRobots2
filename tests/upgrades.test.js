@@ -90,12 +90,12 @@ test('a jailbreak joins about 1 screen in 3 from wave 3, and only when it can be
 
 test('the text shows the same numbers as the spec', () => {
   assert.equal(describe(stats.attackPower, 3), '5 dmg, launch 11.6');
-  assert.equal(describe(stats.attackSpeed, 2), '2 punches/s');
-  assert.equal(describe(stats.moveSpeed, 1), '4.35 tiles/s');
-  assert.equal(describe(stats.trapPower, 0), 'x1');
+  assert.equal(describe(stats.attackSpeed, 2), '2.05 punches/s');
+  assert.equal(describe(stats.moveSpeed, 1), '4.55 tiles/s');
+  assert.equal(describe(stats.trapPower, 2), 'x1.8, reach x1.3');
   assert.equal(describeRange(stats.attackPower, 3, 4), '5 > 6 dmg, launch 11.6 > 12.8');
   assert.equal(describeChange(stats.attackPower, 2), '+2 dmg, +2.4');
-  assert.equal(describeChange(stats.moveSpeed, -1), '−0.35 tiles/s');
+  assert.equal(describeChange(stats.moveSpeed, -1), '−0.55 tiles/s');
 });
 
 test('clearing a wave pays 2 points, and each combat stat protects the server', () => {

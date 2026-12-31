@@ -79,6 +79,12 @@ export default class Profile {
   // What a new run starts with, in words.
   get headStart() { return this.tuning.filter(t => this.levels[t.id]).map(t => t.name + (t.costs.length > 1 ? ` ${this.levels[t.id]}` : '')); }
 
+  // Trap types bought so far. Read for every offer, so a purchase also counts in a run already under way.
+  get traps() {
+    this.refresh();
+    return this.tuning.filter(t => t.trap && this.levels[t.id]).map(t => t.trap);
+  }
+
   // Gives a new run its head start.
   applyTo(run) {
     this.refresh();
@@ -88,7 +94,6 @@ export default class Profile {
       if (t.rank) run.ranks[t.rank] += level;
       if (t.health) { run.maxHealth += t.health * level; run.health = run.maxHealth; }
       if (t.slots) run.extraSlots += t.slots * level;
-      if (t.trap) run.unlocked.push(t.trap);
     }
     return run;
   }

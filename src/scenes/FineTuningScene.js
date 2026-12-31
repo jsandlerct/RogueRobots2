@@ -15,7 +15,7 @@ export default class FineTuningScene extends Phaser.Scene {
     music.play(this, 'title');
     this.saved = runSave.load() !== null;
     label(this, PAD, 18, 'FINE-TUNING', 36, COLOR.accent);
-    label(this, PAD, 66, this.saved ? 'These upgrades stay. They start with your next run.' : 'Retrain Punchbot. These upgrades stay.', 24, COLOR.dim);
+    label(this, PAD, 66, this.saved ? 'New traps join this run. The rest wait for the next.' : 'Retrain Punchbot. These upgrades stay.', 24, COLOR.dim);
     this.tokens = label(this, CANVAS_W - PAD, 24, '', 28).setOrigin(1, 0);
     this.rows = tuning.map((item, i) => this.#row(item, ROWS_Y + i * (ROW_H + GAP)));
     this.note = label(this, PAD, NOTE_Y, 'Tap an upgrade, then Train.', MIN_TEXT, COLOR.dim).setAlign('left')

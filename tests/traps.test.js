@@ -58,17 +58,17 @@ test('offers are three different traps, and leave out the ones not unlocked', ()
   assert.ok(Array.from({ length: 100 }, () => drawOffer(data.traps, rng, new Fresh(), ['honeypot'])).flat().some(p => p.trap === 'honeypot'));
 });
 
-test('trap capacity adds slots, and trap power raises damage and time but not radius', () => {
+test('trap capacity adds slots, and trap power raises damage, time and reach', () => {
   const run = new RunState(['openPlan'], 5, new Rng(1));
   assert.equal(emptySlots(run, stats), 2);
   run.ranks.trapCapacity = 4;
   run.traps.push({ type: 'boomtrap', x: null, y: null });
   assert.equal(emptySlots(run, stats), 5);
   const top = id => trapEffect(types[id], stats, 8);
-  assert.deepEqual([top('boomtrap').damage, top('boomtrap').radius], [30, 2.5]);
-  assert.equal(top('kernelPanic').duration, 7.5);
-  assert.equal(top('ctrlZ').speed, 22);
-  assert.equal(top('promptInjection').shove, 3);
+  assert.deepEqual([top('boomtrap').damage, top('boomtrap').radius], [42, 5.5]);
+  assert.equal(top('kernelPanic').duration, 10.5);
+  assert.equal(top('ctrlZ').speed, 30);
+  assert.equal(top('promptInjection').shove, 4);
 });
 
 test('traps go on free floor only: not on doors, walls, other traps or beside the server', () => {
@@ -130,8 +130,8 @@ test('Context Window: pulls robots within 2.5 tiles into a clump for 2 s', () =>
   assert.ok(bugs.every(b => b.state === 'walking'));
 });
 
-test('Kernel Panic: stuns for 2.5 s, or 7.5 s at full trap power', () => {
-  for (const [trapPower, seconds] of [[0, 2.5], [8, 7.5]]) {
+test('Kernel Panic: stuns for 2.5 s, or 10.5 s at full trap power', () => {
+  for (const [trapPower, seconds] of [[0, 2.5], [8, 10.5]]) {
     const t = setup('kernelPanic', { trapPower }), bug = t.add('bug', 5.5, 5.5), near = t.add('bug', 7, 5.5);
     t.go(0.1);
     const x = near.x;

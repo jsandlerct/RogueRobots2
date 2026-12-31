@@ -9,8 +9,7 @@ export default class RunState {
     this.maxHealth = RUN.serverHealth;
     this.health = this.maxHealth;
     this.traps = [];                   // see core/Traps.js
-    this.extraSlots = 0;               // these two come from permanent upgrades
-    this.unlocked = [];
+    this.extraSlots = 0;               // from a permanent upgrade
     this.tokens = 0;                   // earned in this run
     this.points = 0;
     this.kills = 0;

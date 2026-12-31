@@ -57,7 +57,7 @@ export default class TrapScene extends Phaser.Scene {
   }
 
   #offer() {
-    this.offers = drawOffer(traps, this.rng, fresh, this.run.unlocked);
+    this.offers = drawOffer(traps, this.rng, fresh, profile.traps);
     this.selected = null;
     const slot = this.run.traps.length + 1, slots = slotCount(this.run, stats);
     this.composer.clear(`Trap slot ${slot} of ${slots}. Tap a trap to read its prompt.${this.#headStart()}`);

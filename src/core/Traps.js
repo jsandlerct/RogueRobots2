@@ -1,6 +1,6 @@
 // Trap slots, offers, placement rules and what trap power does. A trap is
 // { type, x, y, carrier }: x and y are its tile, or null while it is not on the floor.
-import { statValue } from './Stats.js';
+import { reachValue, statValue } from './Stats.js';
 import { TRAP } from '../data/constants.js';
 
 const tidy = value => String(Number(value.toFixed(1)));
@@ -9,11 +9,12 @@ export const slotCount = (run, stats) => statValue(stats.trapCapacity, run.ranks
 export const emptySlots = (run, stats) => slotCount(run, stats) - run.traps.length;
 export const isPlaced = trap => trap.x !== null;
 
-// One trap type's numbers at the player's trap power. Radius never changes.
+// One trap type's numbers at the player's trap power.
 export function trapEffect(type, stats, rank) {
   const power = statValue(stats.trapPower, rank), out = { ...type };
   for (const key of ['damage', 'shove']) if (type[key]) out[key] = Math.round(type[key] * power);
   for (const key of ['duration', 'burn']) if (type[key]) out[key] = type[key] * power;
+  if (type.radius) out.radius = type.radius * reachValue(stats.trapPower, rank);
   if (type.speed) out.speed = type.speed + type.speedPerRank * rank;
   return out;
 }
@@ -25,7 +26,7 @@ export function describeTrap(e) {
     e.shove && `${e.shove} damage per shove`,
     e.slow && `${e.slow * 100}% speed`,
     e.speed && `launch speed ${e.speed}`,
-    e.radius && `radius ${e.radius}`,
+    e.radius && `radius ${tidy(e.radius)}`,
     e.duration && `${tidy(e.duration)} s`,
   ].filter(Boolean).join(', ');
 }

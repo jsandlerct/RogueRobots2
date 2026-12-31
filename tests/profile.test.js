@@ -50,7 +50,15 @@ test('every upgrade changes how a run starts', () => {
   assert.deepEqual(run.ranks, { attackPower: 2, attackSpeed: 2, moveSpeed: 2, trapCapacity: 0, trapPower: 0 });
   assert.deepEqual([run.health, run.maxHealth], [150, 150]);
   assert.equal(emptySlots(run, stats), 3);
-  assert.deepEqual(run.unlocked.sort(), Object.keys(types).filter(id => !types[id].start).sort());
+  assert.deepEqual(profile.traps.sort(), Object.keys(types).filter(id => !types[id].start).sort());
+});
+
+test('a trap bought in the middle of a run is offered in that run', () => {
+  const profile = new Profile(tuning, memory({ rr2_profile: '{"tokens":4}' }));
+  profile.applyTo(newRun());
+  assert.deepEqual(profile.traps, []);
+  assert.ok(profile.buy('honeypot'));
+  assert.deepEqual(profile.traps, ['honeypot']);
 });
 
 test('a game left open elsewhere does not undo an upgrade', () => {
