@@ -34,13 +34,13 @@ export default class RunState {
 
   hurtServer(damage) { this.health = Math.max(0, this.health - damage); }
 
-  // After a cleared wave: repairs, pays skill points and moves on to the next wave.
+  // After a cleared wave: repairs, pays skill points moves on to the next wave and
+  // takes unused traps off the floor.
   advance() {
     const repaired = this.repair();
     this.points += RUN.pointsPerWave;
-    const room = this.layout;
     this.wave++;
-    if (this.layout !== room) for (const trap of this.traps) trap.x = trap.y = null;     // place them again
+    for (const trap of this.traps) trap.x = trap.y = null;     // unused traps go back to the tray
     return repaired;
   }
 

@@ -79,12 +79,9 @@ test('traps go on free floor only: not on doors, walls, other traps or beside th
   assert.equal(nearestPlace(field, taken, 8.5, 8.5, 1), null);
 });
 
-test('a new room keeps the traps but takes them off the floor', () => {
+test('unused traps go back to the tray after every wave', () => {
   const run = new RunState(['openPlan', 'cubicles'], 15, new Rng(1));
   run.traps = [{ type: 'boomtrap', x: 5, y: 5 }];
-  run.advance();
-  assert.equal(run.traps[0].x, 5);
-  run.wave = 5;
   run.advance();
   assert.deepEqual(run.traps, [{ type: 'boomtrap', x: null, y: null }]);
 });

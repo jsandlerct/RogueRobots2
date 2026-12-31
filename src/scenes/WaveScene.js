@@ -7,6 +7,7 @@ import stats from '../data/stats.json';
 import waves from '../data/waves.json';
 import traps from '../data/traps.json';
 import story from '../data/story.json';
+import { isPlaced } from '../core/Traps.js';
 import Rng from '../core/Rng.js';
 import { fresh } from '../core/Fresh.js';
 import { loadSettings } from '../core/Settings.js';
@@ -137,7 +138,7 @@ export default class WaveScene extends Phaser.Scene {
         title: 'ALL FLOORS CLEAR', lines: 'ending', track: 'victory', button: 'Fine-Tuning: spend tokens', next: { scene: 'FineTuningScene' },
       }) }],
     };
-    const before = run.health, title = `WAVE ${run.wave} CLEARED`, repaired = run.advance();
+    const before = run.health, title = `WAVE ${run.wave} CLEARED`, unused = run.traps.filter(isPlaced).length, repaired = run.advance();
     runSave.store(run, 'PromptScene');
     const scene = `afterWave${run.wave - 1}` in story.scenes ? `afterWave${run.wave - 1}` : null;
     const upgrade = { scene: 'PromptScene', data: { run } };
@@ -146,7 +147,8 @@ export default class WaveScene extends Phaser.Scene {
       title,
       lines: [`Robots destroyed: ${battle.kills}`, `Longest chain: ${battle.bestChain}`,
         `Server health: ${before}${repaired ? ` + ${repaired} repaired` : ''}`,
-        `Skill points: +${RUN.pointsPerWave}   Tokens: +${RUN.tokensPerWave}`],
+        `Skill points: +${RUN.pointsPerWave}   Tokens: +${RUN.tokensPerWave}`,
+        ...(unused ? [`Unused traps back in your tray: ${unused}`] : [])],
       notes: [parting, quote(story.partner, story.partner.nextWave.replace('{wave}', run.wave).replace('{ai}', next))],
       buttons: [{ text: scene ? 'Continue' : 'Upgrade Punchbot', main: true, onTap: () => {
         if (scene) this.scene.start('StoryScene', { title: 'INCOMING MESSAGE', lines: scene, button: 'Upgrade Punchbot', next: upgrade });

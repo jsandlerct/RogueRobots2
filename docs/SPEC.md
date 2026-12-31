@@ -115,7 +115,7 @@ Routes from the north · Both are the same length, · so each robot picks one ·
 
 ### Layouts
 
-There are six layouts. Each block of 5 waves draws one at random, with no repeats in a run, and the story presents it as the office being “rearranged for agility”. Changing only every 5 waves lets unused traps stay where the player put them. In these maps `#` is wall, `.` is floor, `@` is server, and the letters are doors.
+There are six layouts. Each block of 5 waves draws one at random, with no repeats in a run, and the story presents it as the office being “rearranged for agility”. Changing only every 5 waves gives the player time to learn a room. In these maps `#` is wall, `.` is floor, `@` is server, and the letters are doors.
 
 **Open Plan**
 
@@ -397,7 +397,7 @@ The simulation left out healing, trap theft and Boombots exploding when punched,
 
 A trap sits on one floor tile, fires once when an enemy steps on it, and is gone. Trap capacity sets how many slots the player has, and each slot holds one trap.
 
-Between rounds, every empty slot offers 3 different random traps, and the player picks 1. A trap that did not fire keeps its slot and stays armed on the floor. When the layout changes, unfired traps keep their slots but must be placed again.
+Between rounds, every empty slot offers 3 different random traps, and the player picks 1. A trap that did not fire goes back to the trap tray when the wave ends, so the player can place it somewhere better.
 
 Traps cannot go on door tiles. They can go next to the server. Punchbot does not set them off and is not affected by them.
 
