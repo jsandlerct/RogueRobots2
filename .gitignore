@@ -2,3 +2,6 @@ node_modules
 dist
 *.log
 .DS_Store
+
+# Not public until the band agrees. A copy is in the project files, under music/.
+src/assets/music_battle_gummies.mp3
