@@ -584,7 +584,7 @@ Reuse the first game’s sprite sheets. Its Punchbot sheet already has a full pu
 
 ### Sound
 
-Reuse the first game’s effects: metallic clang for punches, can crunch for collisions, metal crash for kills, and explosion for Boombots and Boomtraps. Reuse its three music tracks too, and keep Sophia Sandler’s music credit on the title screen. She wrote the title and between-waves music; the original battle track is AI-generated EDM. Robots keep their attack sounds from the first game: Zapbots and Snipebots fire a blaster, Cannonbots, Carrierbots and Juggernauts a heavy laser, Punchbots clang and Boombots explode. The rest, silent there, crunch. Music and effects each have a volume slider that starts at 50%.
+Reuse the first game’s effects: metallic clang for punches, can crunch for collisions, metal crash for kills, and explosion for Boombots and Boomtraps. Reuse its three music tracks too, and keep Sophia Sandler’s music credit on the title screen. She wrote the title and between-waves music; the original battle track and the victory track are AI-generated. Robots keep their attack sounds from the first game: Zapbots and Snipebots fire a blaster, Cannonbots, Carrierbots and Juggernauts a heavy laser, Punchbots clang and Boombots explode. The rest, silent there, crunch. Music and effects each have a volume slider that starts at 50%.
 
 ## Technical design
 
