@@ -18,7 +18,7 @@ Version 1.1 (released 2026-12-31). Changing `package.json` on `main` deploys, so
 Polish pass (on the private play-test link, not released):
 
 - The player's Punchbot has a white outline, a floor ring and an arrow (`systems/PlayerMarker.js`), drawn over robots, walls and sparks. The Sub-Agent gets none of them.
-- New title picture, a How to Play screen (`howto.json`, also in the pause menu) and a victory screen after wave 15. `ui/Stage.js` holds the puppets and effects all three pictures share.
+- New title picture, a six-page How to Play screen (`howto.json`, also in the pause menu) and a victory screen after wave 15. `ui/Stage.js` holds the puppets and effects all three pictures share.
 - Test builds have a "See victory" link on the title screen. It saves nothing.
 
 Notes from sprint 7:

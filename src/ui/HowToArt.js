@@ -2,6 +2,7 @@
 import { CANVAS_W, CANVAS_H, CLEAR_NAMES, COLOR, DEPTH, MARKER, MIN_TEXT, SPRITE } from '../data/constants.js';
 import stats from '../data/stats.json';
 import traps from '../data/traps.json';
+import waves from '../data/waves.json';
 import { statValue } from '../core/Stats.js';
 import { healthColor } from '../systems/ServerView.js';
 import { heading, label } from './Button.js';
@@ -17,7 +18,7 @@ export default class HowToArt {
     this.stage = new Stage(scene);
     const g = scene.add.graphics().setDepth(DEPTH.floor - 0.5);
     g.fillStyle(COLOR.rack).fillRect(LEFT, TOP, W, H);
-    if (show !== 'upgrade') this.stage.floor(FLOOR_Y, BOTTOM, W, { x: LEFT, tile: 68 });
+    if (!['upgrade', 'tokens'].includes(show)) this.stage.floor(FLOOR_Y, BOTTOM, W, { x: LEFT, tile: 68 });
     this[show]();
     // Covers whatever leaves the picture, and frames it.
     const edge = scene.add.graphics().setDepth(DEPTH.fx + 500);
@@ -136,41 +137,69 @@ export default class HowToArt {
   }
 
   async upgrade() {
-    const { scene, stage } = this, stat = stats.attackPower, half = W / 2;
-    const columns = [LEFT + half / 2, LEFT + half * 1.5];
-    scene.add.rectangle(MID, TOP + H / 2, 2, H - 40, COLOR.buttonEdge);
-    label(scene, columns[0], TOP + 34, 'Skill points: this run', 24, COLOR.accent).setOrigin(0.5);
-    label(scene, columns[1], TOP + 34, 'Tokens: every run', 24, COLOR.accent).setOrigin(0.5);
+    const { scene, stage } = this, stat = stats.attackPower, right = LEFT + W * 0.72;
     Object.entries(CLEAR_NAMES).forEach(([letter, name], i) => {
-      label(scene, LEFT + 66, TOP + 76 + i * 36, letter, 28, COLOR.accent);
-      label(scene, LEFT + 100, TOP + 78 + i * 36, name, 24);
+      label(scene, LEFT + 56, TOP + 62 + i * 54, letter, 40, COLOR.accent);
+      label(scene, LEFT + 100, TOP + 70 + i * 54, name, 28);
     });
-    const value = label(scene, columns[0], TOP + 288, '', 26).setOrigin(0.5);
-    const pips = [...Array(stat.maxRank)].map((_, i) => scene.add.rectangle(columns[0] - 119 + i * 34, TOP + 330, 28, 18, COLOR.button).setStrokeStyle(2, COLOR.buttonEdge));
-    const coins = [0, 1, 2, 3, 4].map(i => {
-      const coin = scene.add.circle(columns[1] - 96 + i * 48, TOP + 96, 19, COLOR.main).setStrokeStyle(4, COLOR.mainOn);
-      return [coin, label(scene, coin.x, coin.y, 'T', 24, COLOR.darkText).setOrigin(0.5)];
-    });
-    const bot = stage.robot('player', columns[1], TOP + 312, 1.15);
-    label(scene, columns[1], TOP + 346, 'Starts stronger next time', MIN_TEXT, COLOR.good).setOrigin(0.5);
+    const bot = stage.robot('player', right, TOP + 232, 1.25);
+    const value = label(scene, right, TOP + 284, '', 28).setOrigin(0.5);
+    const pips = [...Array(stat.maxRank)].map((_, i) => scene.add.rectangle(right - 119 + i * 34, TOP + 326, 28, 18, COLOR.button).setStrokeStyle(2, COLOR.buttonEdge));
     const show = rank => {
       value.setText(`${stat.name} ${statValue(stat, rank)}`);
       pips.forEach((pip, i) => pip.setFillStyle(i < rank ? COLOR.health : COLOR.button));
     };
     for (;;) {
       show(0);
-      coins.flat().forEach(part => part.setAlpha(1).setScale(1).setY(TOP + 96));
       for (let rank = 1; rank <= 5; rank++) {
         await stage.wait(700);
         show(rank);
         scene.tweens.add({ targets: value, scale: { from: 1.25, to: 1 }, duration: 160 });
-        scene.tweens.add({ targets: coins[rank - 1], y: bot.y - 90, scale: 0.3, alpha: 0, duration: 380, ease: 'Quad.easeIn' });
       }
-      await stage.wait(400);
-      bot.sprite.setFrame(7);
-      stage.hit(bot.x, bot.y - 110, 1);
-      await stage.wait(1300);
-      bot.sprite.setFrame(0);
+      await this.#cheer(bot);
+    }
+  }
+
+  async #cheer(bot) {
+    await this.stage.wait(400);
+    bot.sprite.setFrame(7);
+    this.stage.hit(bot.x, bot.y - 110, 1);
+    await this.stage.wait(1300);
+    bot.sprite.setFrame(0);
+  }
+
+  // Three runs, each getting further because of the tokens from the one before.
+  async tokens() {
+    const { scene, stage } = this, last = waves.length, barX = LEFT + 30, barW = 400, botX = LEFT + W - 110;
+    const runs = [5, 9, last].map((wave, i) => {
+      const y = TOP + 72 + i * 112;
+      scene.add.rectangle(barX, y, barW, 26, COLOR.bg).setOrigin(0, 0.5).setStrokeStyle(2, COLOR.buttonEdge);
+      return { wave, name: label(scene, barX, y - 46, `Run ${i + 1}`, 24, COLOR.dim), end: label(scene, barX + barW, y - 46, '', 24).setOrigin(1, 0),
+        bar: scene.add.rectangle(barX, y, barW, 22, COLOR.health).setOrigin(0, 0.5), y };
+    });
+    const bot = stage.robot('player', botX, TOP + 270, 1.2);
+    const level = label(scene, botX, TOP + 306, '', 24, COLOR.good).setOrigin(0.5);
+    for (;;) {
+      runs.forEach(run => { run.bar.setScale(0, 1); run.end.setText(''); run.name.setColor(COLOR.dim); });
+      level.setText('');
+      for (const [i, { wave, name, end, bar, y }] of runs.entries()) {
+        const won = wave === last;
+        name.setColor(COLOR.text);
+        bar.setFillStyle(COLOR.health);
+        await stage.tween(bar, { scaleX: wave / last, duration: 250 + wave * 70 });
+        end.setText(won ? 'You win!' : `Lost after wave ${wave}`).setColor(won ? COLOR.good : COLOR.bad);
+        if (won) { await this.#cheer(bot); break; }
+        bar.setFillStyle(COLOR.healthDire);
+        await stage.wait(500);
+        const coins = [0, 1, 2].map(n => [scene.add.circle(barX + 40 + n * 46, y, 19, COLOR.main).setStrokeStyle(4, COLOR.mainOn),
+          label(scene, barX + 40 + n * 46, y, 'T', 24, COLOR.darkText).setOrigin(0.5)]).flat();
+        await stage.tween(coins, { x: botX, y: bot.y - 80, scale: 0.4, duration: 600, ease: 'Quad.easeIn' });
+        coins.forEach(coin => coin.destroy());
+        stage.hit(botX, bot.y - 80, 0.7);
+        level.setText(`Upgrades: ${i + 1}`);
+        await stage.wait(500);
+      }
+      await stage.wait(900);
     }
   }
 }

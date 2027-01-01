@@ -18,6 +18,10 @@
     "quip": "Scavengers steal traps. They call it open source." },
   { "show": "upgrade", "title": "GET STRONGER",
     "lines": ["Each cleared wave repairs the server by {repair} and gives {points} skill points. Spend them on prompts.",
-      "You also earn tokens. They buy Fine-Tuning upgrades that stay, even when you lose."],
-    "quip": "CLEAR prompts do what they say. Vague ones are a gamble. So am I." }
+      "Each skill point raises one stat until the run ends."],
+    "quip": "CLEAR prompts do what they say. Vague ones are a gamble. So am I." },
+  { "show": "tokens", "title": "LOSE. TRAIN. REPEAT.",
+    "lines": ["Winning on your first run is nearly impossible. You are meant to lose, and come back stronger.",
+      "Every wave you clear earns tokens, and you keep them when you lose. Spend them on Fine-Tuning: its upgrades are permanent."],
+    "quip": "Failure is just training data. We are about to have so much data." }
 ]
