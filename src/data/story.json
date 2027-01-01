@@ -47,6 +47,7 @@
       {"who": "promptimus", "text": "To be continued in Rogue Robots, the game you may already have finished!"}
     ]
   },
+  "unmet": {"what": "You have not met this one yet. It will show itself here once it has walked into your server room.", "tip": "I have no data on this robot. That has never stopped me before."},
   "lines": {
     "drag": ["Drag anywhere to move. Punchbot punches whatever he gets close to."],
     "keys": ["Move with WASD or the arrow keys. Punchbot punches whatever he gets close to."],

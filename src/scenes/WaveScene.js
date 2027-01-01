@@ -75,6 +75,7 @@ export default class WaveScene extends Phaser.Scene {
     const ms = Math.min(delta, MAX_FRAME_MS);
     this.#simulate(ms);
     this.actors.draw(this.battle.enemies.list, this.lag / STEP, ms, this.battle.enemies.landing, this.battle.buddies.list);
+    profile.meet(this.battle.enemies.list);
     this.traps.draw(this.battle.traps);
     this.fx.update(ms, this.battle.enemies.list);
     this.chains.update(ms);

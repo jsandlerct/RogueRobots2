@@ -20,7 +20,7 @@ Polish pass (on the private play-test link, not released):
 - The player's Punchbot has a white outline, a floor ring and an arrow (`systems/PlayerMarker.js`), drawn over robots, walls and sparks. The Sub-Agent gets none of them.
 - New title picture, a six-page How to Play screen (`howto.json`, also in the pause menu) and a victory screen after wave 15. `ui/Stage.js` holds the puppets and effects all three pictures share.
 - Battle music choice (Jeff's request): tracks and credits are in `music.json`. A track appears once its file is in `src/assets`; with one track the setting stays hidden. The band agreed to the second track being in the public game (Jeff, 2027-01-01).
-- Robot guide (`GuideScene.js`), from the title and the pause menu. Its numbers come from `enemies.json` and `waves.json` through `core/Guide.js`; abilities are in `guide.json`.
+- Robot guide (`GuideScene.js`), from the title and the pause menu. Its numbers come from `enemies.json` and `waves.json` through `core/Guide.js`; abilities are in `guide.json`. A robot stays a dark shape until it has been in the room once, in any run (`Profile.met`, Jeff).
 - Punchbot's clang is half as loud (Jeff): `punchVolume` and `attackVolume.clang`.
 - Test builds have a "See victory" link on the title screen. It saves nothing.
 

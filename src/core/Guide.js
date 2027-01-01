@@ -4,6 +4,9 @@ import { ENEMY, WAVE } from '../data/constants.js';
 export const healthAt = (stats, wave) => Math.ceil(stats.hp * (1 + WAVE.healthPerWave * (wave - 1)));
 export const firstWave = (id, waves) => waves.find(wave => wave.robots[id]).wave;
 
+// Progress from before the guide existed counts too: whoever cleared a wave has met its robots.
+export const isMet = (id, { met, bestWave }, waves) => met.has(id) || firstWave(id, waves) <= bestWave;
+
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const weightName = w => (w < 1 ? 'Light' : w < 2 ? 'Normal' : w < 5 ? 'Heavy' : 'Very heavy');
 

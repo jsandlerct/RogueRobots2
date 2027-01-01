@@ -14,6 +14,7 @@ export default class Profile {
     this.bestWave = whole(saved.bestWave);
     this.bestChain = whole(saved.bestChain);
     this.seenIntro = saved.seenIntro === true;
+    this.met = new Set(Array.isArray(saved.met) ? saved.met : []);       // robot types seen in any run
     this.levels = Object.fromEntries(this.tuning.map(t => [t.id, Math.min(t.costs.length, whole(saved.levels?.[t.id]))]));
   }
 
@@ -29,8 +30,8 @@ export default class Profile {
   }
 
   save() {
-    const { tokens, bestWave, bestChain, seenIntro, levels } = this;
-    try { this.storage.setItem(PROFILE_KEY, JSON.stringify({ tokens, bestWave, bestChain, seenIntro, levels })); } catch { /* blocked: fine */ }
+    const { tokens, bestWave, bestChain, seenIntro, levels, met } = this;
+    try { this.storage.setItem(PROFILE_KEY, JSON.stringify({ tokens, bestWave, bestChain, seenIntro, levels, met: [...met] })); } catch { /* blocked: fine */ }
   }
 
   // Whether progress outlives the page.
@@ -62,6 +63,15 @@ export default class Profile {
     this.save();
     this.record(run);
     return earned;
+  }
+
+  // Called with every robot in the room, so it only saves when there is a new type.
+  meet(robots) {
+    const types = robots.map(robot => robot.type).filter(type => !this.met.has(type));
+    if (!types.length) return;
+    this.refresh();
+    types.forEach(type => this.met.add(type));
+    this.save();
   }
 
   introSeen() {

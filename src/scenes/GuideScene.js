@@ -6,7 +6,8 @@ import enemies from '../data/enemies.json';
 import guide from '../data/guide.json';
 import story from '../data/story.json';
 import waves from '../data/waves.json';
-import { ability, facts } from '../core/Guide.js';
+import { ability, facts, isMet } from '../core/Guide.js';
+import { profile } from '../systems/profile.js';
 import Button, { heading, label } from '../ui/Button.js';
 import Portrait from '../ui/Portrait.js';
 import Stage from '../ui/Stage.js';
@@ -26,6 +27,8 @@ export default class GuideScene extends Phaser.Scene {
   create() {
     this.scene.bringToTop();
     this.add.rectangle(MID, CANVAS_H / 2, CANVAS_W, CANVAS_H, COLOR.bg).setDepth(-1);
+    profile.refresh();
+    this.known = new Set(IDS.filter(id => isMet(id, profile, waves)));
     heading(this, MID, 44, 'KNOW YOUR ROBOTS', 46);
     this.add.rectangle(MID, BOX_Y + BOX_H / 2, W, BOX_H, COLOR.rack).setStrokeStyle(3, COLOR.buttonEdge);
     this.stage = new Stage(this);
@@ -49,7 +52,7 @@ export default class GuideScene extends Phaser.Scene {
     on(['DOWN', 'S'], () => this.step(COLS));
     on(['ESC', 'ENTER', 'SPACE'], e => { if (!e.repeat) this.close(); });
     this.robot = null;
-    this.select(IDS[0]);
+    this.select(IDS.find(id => this.known.has(id)) ?? IDS[0]);
   }
 
   #cell(id, i) {
@@ -57,24 +60,30 @@ export default class GuideScene extends Phaser.Scene {
     const box = this.add.rectangle(x + CELL_W / 2, y + CELL_H / 2, CELL_W, CELL_H, COLOR.button).setStrokeStyle(2, COLOR.buttonEdge)
       .setInteractive({ useHandCursor: true }).on('pointerdown', () => this.select(id));
     this.#show(id, x + CELL_W / 2, y + CELL_H - 30, 0.42);
-    label(this, x + CELL_W / 2, y + CELL_H - 16, enemies[id].name, MIN_TEXT).setOrigin(0.5);
+    label(this, x + CELL_W / 2, y + CELL_H - 16, this.known.has(id) ? enemies[id].name : '???', MIN_TEXT).setOrigin(0.5);
     return { id, box };
   }
 
-  // Every robot at the same height, whatever its size in the game.
-  #show(id, x, y, size) { return this.stage.robot(id, x, y, size / enemies[id].scale); }
+  // Every robot at the same height, whatever its size in the game. One not met yet is only a dark shape.
+  #show(id, x, y, size) {
+    const robot = this.stage.robot(id, x, y, size / enemies[id].scale);
+    if (!this.known.has(id)) robot.sprite.setTint(COLOR.scrim).setTintMode(Phaser.TintModes.FILL);
+    return robot;
+  }
 
   step(by) { this.select(IDS[(IDS.indexOf(this.selected) + by + IDS.length) % IDS.length]); }
 
   select(id) {
     if (this.selected === id && this.robot) return;
     this.selected = id;
+    const known = this.known.has(id);
     this.robot?.destroy();
-    this.robot = this.stage.march(this.#show(id, PAD + PICTURE_W / 2, FEET_Y, 1.45)).setDepth(DEPTH.hud);
-    this.name.setText(enemies[id].name);
-    facts(id, enemies[id], waves).forEach(([, value], i) => this.rows[i].setText(value));
-    this.what.setText(ability(guide[id], enemies[id]));
-    this.tip.setText(story.robots[id]);
+    this.robot = this.#show(id, PAD + PICTURE_W / 2, FEET_Y, 1.45).setDepth(DEPTH.hud);
+    if (known) this.stage.march(this.robot);
+    this.name.setText(known ? enemies[id].name : '???');
+    facts(id, enemies[id], waves).forEach(([, value], i) => this.rows[i].setText(known ? value : '?'));
+    this.what.setText(known ? ability(guide[id], enemies[id]) : story.unmet.what);
+    this.tip.setText(known ? story.robots[id] : story.unmet.tip);
     for (const cell of this.cells) {
       const chosen = cell.id === id;
       cell.box.setFillStyle(chosen ? COLOR.buttonOn : COLOR.button).setStrokeStyle(chosen ? 4 : 2, chosen ? COLOR.rackEdge : COLOR.buttonEdge);
