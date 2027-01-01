@@ -14,7 +14,7 @@ export function musicMenu(scene, settings, show, done) {
     title: 'BATTLE MUSIC', rowW: 510, rowH: 108,
     buttons: [
       ...battleTracks.map(track => ({
-        text: `${track.name}\nby ${track.by}${track === chosen ? ' (on)' : ''}`, lit: track === chosen,
+        text: `${track.name}\n${track.credit}${track === chosen ? ' (on)' : ''}`, lit: track === chosen,
         onTap: () => {
           settings.battleMusic = track.id;
           saveSettings(settings);

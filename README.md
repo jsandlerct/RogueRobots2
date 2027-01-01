@@ -14,7 +14,7 @@ The design is in `docs/SPEC.md`. Working rules are in `CLAUDE.md`. Progress is i
 To release, raise `version` in `package.json` and push to `main`. GitHub Actions tests, builds and deploys it.
 
 Game design by Jeff Sandler. Sprites and sound effects come from the first Rogue Robots.
-Original music by Sophia Sandler. Second battle track: "i took four melatonin gummies...and im not even tired!"
+Title and between-waves music by Sophia Sandler. The original battle track is AI-generated EDM. Second battle track: "i took four melatonin gummies...and im not even tired!"
 by sicktomystomach, used with the band's permission, all rights reserved.
 Headings use Russo One by Jovanny Lemonad (SIL Open Font License, `src/assets/russo-one-LICENSE.txt`).
 `tools/build_sprites.py` makes the small sprite sheets from the originals (needs numpy, Pillow and scipy).

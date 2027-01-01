@@ -48,7 +48,7 @@ export default class TitleScene extends Phaser.Scene {
     new Button(this, LEFT, 792, 384, 62, 'How to Play', open('HowToScene', {}));
     new Button(this, LEFT + 394, 792, 186, 62, 'Settings', () => this.settings(intro));
     new Button(this, LEFT, 864, WIDTH, 52, `Fine-Tuning (${tokens} tokens)`, open('FineTuningScene'));
-    label(this, mid, 938, 'Original music by Sophia Sandler', MIN_TEXT, COLOR.dim).setOrigin(0.5);
+    label(this, mid, 938, 'Title music by Sophia Sandler', MIN_TEXT, COLOR.dim).setOrigin(0.5);
     if (import.meta.env.VITE_LABEL) label(this, 16, 12, 'See victory', MIN_TEXT, COLOR.dim)      // test builds only
       .setInteractive({ useHandCursor: true }).on('pointerdown', open('VictoryScene', VICTORY_SAMPLE));
     this.menu = null;
