@@ -7,11 +7,11 @@ const W = 560, MID_Y = ROOM_Y + 340, BUTTON_H = 76, GAP = 14, LINE_H = 40, NOTE_
 const TAP_GUARD_MS = 350;              // ignore taps and keys left over from the fight
 
 export default class Overlay {
-  // buttons: [{ text, onTap(button), main }], or { slider: true, ... } for a Slider. Enter or Space presses the main one.
-  constructor(scene, { title, color = COLOR.accent, lines = [], notes = [], buttons }) {
+  // buttons: [{ text, onTap(button), main, lit }], or { slider: true, ... } for a Slider. Enter or Space presses the main one.
+  constructor(scene, { title, color = COLOR.accent, lines = [], notes = [], buttons, rowW = 380, rowH = BUTTON_H }) {
     this.scene = scene;
     const textH = lines.length * LINE_H + notes.length * NOTE_H;
-    const h = 130 + textH + buttons.length * (BUTTON_H + GAP) + 10;
+    const h = 130 + textH + buttons.length * (rowH + GAP) + 10;
     const top = MID_Y - h / 2;
     const shade = scene.add.rectangle(CANVAS_W / 2, CANVAS_H / 2, CANVAS_W, CANVAS_H, COLOR.scrim, 0.6).setInteractive();
     const box = scene.add.rectangle(CANVAS_W / 2, MID_Y, W, h, COLOR.bg, 0.96).setStrokeStyle(3, COLOR.buttonEdge);
@@ -25,10 +25,12 @@ export default class Overlay {
     });
     const readyAt = performance.now() + TAP_GUARD_MS;
     buttons.forEach((row, i) => {
-      const { text, onTap, main } = row, y = top + 120 + textH + i * (BUTTON_H + GAP);
-      if (row.slider) { this.parts.push(...new Slider(scene, CANVAS_W / 2 - 190, y, 380, BUTTON_H, row).parts); return; }
+      const { text, onTap, main } = row, y = top + 120 + textH + i * (rowH + GAP);
+      if (row.slider) { this.parts.push(...new Slider(scene, CANVAS_W / 2 - rowW / 2, y, rowW, rowH, row).parts); return; }
       const tap = b => { if (performance.now() > readyAt) onTap(b); };
-      const button = new Button(scene, CANVAS_W / 2 - 190, y, 380, BUTTON_H, text, tap, main);
+      const button = new Button(scene, CANVAS_W / 2 - rowW / 2, y, rowW, rowH, text, tap, main);
+      button.text.setWordWrapWidth(rowW - 20);
+      if (row.lit) button.box.setStrokeStyle(4, COLOR.health);
       this.parts.push(button.box, button.text);
       if (main) this.press = e => { if (!e.repeat) tap(button); };
     });

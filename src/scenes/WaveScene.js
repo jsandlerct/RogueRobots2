@@ -22,6 +22,7 @@ import AudioSystem from '../systems/AudioSystem.js';
 import InputSystem from '../systems/InputSystem.js';
 import Chatter from '../systems/Chatter.js';
 import { music } from '../systems/music.js';
+import { musicMenu } from '../ui/musicMenu.js';
 import { settingsRows } from '../ui/settingsMenu.js';
 import ChainCounter from '../ui/ChainCounter.js';
 import Hud from '../ui/Hud.js';
@@ -174,9 +175,14 @@ export default class WaveScene extends Phaser.Scene {
     this.tweens.pauseAll();
     this.menu = new Overlay(this, {
       title: 'PAUSED',
-      buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, { text: 'How to Play', onTap: () => this.#howTo() }, ...settingsRows(this, this.settings),
+      buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, { text: 'How to Play', onTap: () => this.#howTo() }, ...settingsRows(this, this.settings, () => this.#pickMusic()),
         { text: 'Quit: this wave starts over', onTap: () => this.scene.start('TitleScene') }],
     });
+  }
+
+  #pickMusic() {
+    const show = menu => { this.menu?.destroy(); this.menu = menu; };
+    musicMenu(this, this.settings, show, () => { show(null); this.pause(); });
   }
 
   // The wave and its pause menu wait underneath.

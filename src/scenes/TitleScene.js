@@ -5,6 +5,7 @@ import { profile, runSave } from '../systems/profile.js';
 import { music } from '../systems/music.js';
 import { loadSettings } from '../core/Settings.js';
 import { settingsRows } from '../ui/settingsMenu.js';
+import { musicMenu } from '../ui/musicMenu.js';
 import Overlay from '../ui/Overlay.js';
 import Button, { heading, label } from '../ui/Button.js';
 import TitleArt from '../ui/TitleArt.js';
@@ -57,12 +58,22 @@ export default class TitleScene extends Phaser.Scene {
 
   settings(intro) {
     if (this.menu) return;
+    const settings = loadSettings();
     const close = () => { this.menu.destroy(); this.time.delayedCall(0, () => { this.menu = null; }); };
     this.menu = new Overlay(this, {
       title: 'SETTINGS',
-      buttons: [...settingsRows(this, loadSettings()),
+      buttons: [...settingsRows(this, settings, () => this.#pickMusic(settings, intro)),
         { text: 'Watch the intro again', onTap: () => this.scene.start('StoryScene', intro) },
         { text: 'Done', main: true, onTap: close }],
+    });
+  }
+
+  #pickMusic(settings, intro) {
+    const show = menu => { this.menu?.destroy(); this.menu = menu; };
+    musicMenu(this, settings, show, () => {
+      show(null);
+      music.play(this, 'title');
+      this.settings(intro);
     });
   }
 }

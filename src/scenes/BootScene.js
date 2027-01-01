@@ -1,6 +1,7 @@
 // Decodes the bundled art and sound, and draws the small effect textures.
 import Phaser from 'phaser';
 import { SPRITE, ANIM, MARKER } from '../data/constants.js';
+import { decode } from '../systems/decode.js';
 import { music } from '../systems/music.js';
 import { outlined } from '../systems/outline.js';
 import { makeEffectTextures } from '../systems/effectTextures.js';
@@ -18,7 +19,6 @@ import boombotUrl from '../assets/boombot.png';
 import floatbotUrl from '../assets/floatbot.png';
 import boardUrl from '../assets/board.png';
 import titleMusicUrl from '../assets/music_title.mp3';
-import battleMusicUrl from '../assets/music_battle.mp3';
 import victoryMusicUrl from '../assets/music_victory.mp3';
 import clangUrl from '../assets/clang.mp3';
 import crunchUrl from '../assets/crunch.mp3';
@@ -34,7 +34,7 @@ const SHEETS = {
 };
 const ATTACK_FRAMES = [6, 7, 8, 9, 10];
 const SOUNDS = { clang: clangUrl, crunch: crunchUrl, crash: crashUrl, explosion: explosionUrl, pew: pewUrl, laser: laserUrl,
-  music_title: titleMusicUrl, music_victory: victoryMusicUrl, music_battle: battleMusicUrl };
+  music_title: titleMusicUrl, music_victory: victoryMusicUrl };
 
 const loadImage = url => new Promise((done, fail) => {
   const img = new Image();
@@ -72,14 +72,11 @@ export default class BootScene extends Phaser.Scene {
     })).then(() => this.scene.start('TitleScene'));
   }
 
-  // The build embeds sounds as data URLs. The dev server gives real URLs instead.
+  // The battle music is decoded by systems/music.js when it is first needed.
   async #sounds() {
     if (!this.sound.decodeAudio) return;           // no Web Audio: play on without sound
     const { game } = this;
     this.sound.on('decoded', () => music.ready(game));
-    for (const [key, url] of Object.entries(SOUNDS)) {
-      const data = url.startsWith('data:') ? url.split(',')[1] : await (await fetch(url)).arrayBuffer();
-      this.sound.decodeAudio(key, data);
-    }
+    for (const [key, url] of Object.entries(SOUNDS)) await decode(this.sound, key, url);
   }
 }

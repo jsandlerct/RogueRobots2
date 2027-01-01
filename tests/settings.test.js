@@ -10,14 +10,14 @@ const keep = {};
 globalThis.localStorage = { getItem: k => keep[k] ?? null, setItem: (k, v) => { keep[k] = v; } };
 
 test('volumes start at 50%, and are remembered', () => {
-  assert.deepEqual(loadSettings(), { sound: 0.5, music: 0.5, shake: true });
-  saveSettings({ sound: 0.2, music: 0, shake: false });
-  assert.deepEqual(loadSettings(), { sound: 0.2, music: 0, shake: false });
+  assert.deepEqual(loadSettings(), { sound: 0.5, music: 0.5, battleMusic: 'battle', shake: true });
+  saveSettings({ sound: 0.2, music: 0, battleMusic: 'gummies', shake: false });
+  assert.deepEqual(loadSettings(), { sound: 0.2, music: 0, battleMusic: 'gummies', shake: false });
 });
 
 test('the on and off of version 1.0 become volumes', () => {
   saveSettings({ sound: true, music: false, shake: true });
-  assert.deepEqual(loadSettings(), { sound: 0.5, music: 0, shake: true });
+  assert.deepEqual(loadSettings(), { sound: 0.5, music: 0, battleMusic: 'battle', shake: true });
 });
 
 test('sound effects follow the slider, and off is silent', () => {

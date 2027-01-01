@@ -1,9 +1,10 @@
-// The settings shown on the pause and title screens, as Overlay rows.
+// The settings shown on the pause and title screens, as Overlay rows. onMusic opens the battle music menu.
 import { saveSettings } from '../core/Settings.js';
 import AudioSystem from '../systems/AudioSystem.js';
+import { musicRow } from './musicMenu.js';
 import { music } from '../systems/music.js';
 
-export function settingsRows(scene, settings) {
+export function settingsRows(scene, settings, onMusic) {
   const volume = (name, key, more) => ({
     slider: true, name, value: settings[key], ...more,
     onChange: value => {
@@ -17,6 +18,7 @@ export function settingsRows(scene, settings) {
   return [
     volume('Sound effects', 'sound', { onRelease: () => sample.play('clang', 0.9) }),
     volume('Music', 'music'),
+    ...musicRow(onMusic),
     {
       text: shake(),
       onTap: button => {
