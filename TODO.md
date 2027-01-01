@@ -15,7 +15,7 @@ Version 1.1 (released 2026-12-31). Changing `package.json` on `main` deploys, so
 - Version 1.2 (released 2026-12-31): a health bar above the Juggernaut (`healthBar` in `enemies.json`).
 - Test builds show their own label: `VITE_LABEL="v1.1 test" npm run build`.
 
-Polish pass (on the private play-test link, not released):
+Polish pass (version 1.3, released 2027-01-01):
 
 - The player's Punchbot has a white outline, a floor ring and an arrow (`systems/PlayerMarker.js`), drawn over robots, walls and sparks. The Sub-Agent gets none of them.
 - New title picture, a six-page How to Play screen (`howto.json`, also in the pause menu) and a victory screen after wave 15. `ui/Stage.js` holds the puppets and effects all three pictures share.
