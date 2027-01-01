@@ -1,17 +1,17 @@
-// The bar above the room (wave, time, enemies, server health, pause) and the chat line below it.
-import { AI_SCREEN, COLOR, CANVAS_W, CANVAS_H, HUD_H, PANEL_Y, DEPTH, MIN_TEXT } from '../data/constants.js';
+// The bar above the room (wave, time, enemies, server health, menu) and the chat line below it.
+import { AI_SCREEN, COLOR, CANVAS_W, CANVAS_H, HUD_H, PANEL_Y, DEPTH, MENU_BUTTON, MIN_TEXT } from '../data/constants.js';
 import story from '../data/story.json';
 import { healthColor } from '../systems/ServerView.js';
-import Button, { label } from './Button.js';
+import { label } from './Button.js';
 import AiScreen from './AiScreen.js';
 import Portrait from './Portrait.js';
 
-const PAD = 20, PAUSE_W = 56, BAR_H = 22, BAR_Y = 36;
-const BAR_W = CANVAS_W - PAD * 3 - PAUSE_W;
+const PAD = 20, BAR_H = 22, BAR_Y = 36;
+const BAR_W = CANVAS_W - PAD * 2 - MENU_BUTTON.right - MENU_BUTTON.w;
 const FACE_R = 34, TEXT_X = PAD + FACE_R * 2 + 18, TEXT_END = AI_SCREEN.x - AI_SCREEN.size / 2 - 20;
 
 export default class Hud {
-  constructor(scene, { wave, lastWave, ai, onPause }) {
+  constructor(scene, { wave, lastWave, ai }) {
     const top = scene.add.rectangle(CANVAS_W / 2, HUD_H / 2, CANVAS_W, HUD_H, COLOR.bg);
     const back = scene.add.rectangle(PAD + BAR_W / 2, BAR_Y + BAR_H / 2, BAR_W, BAR_H, COLOR.button);
     this.bar = scene.add.rectangle(PAD, BAR_Y, BAR_W, BAR_H, COLOR.health).setOrigin(0, 0);
@@ -20,7 +20,6 @@ export default class Hud {
     this.time = label(scene, PAD + BAR_W / 2, 6, '', 24).setOrigin(0.5, 0);
     this.enemies = label(scene, PAD + BAR_W, 6, '', 24).setOrigin(1, 0);
     this.health = label(scene, PAD + BAR_W / 2, BAR_Y + BAR_H / 2, '', MIN_TEXT).setOrigin(0.5).setStroke('#0d1018', 5);
-    new Button(scene, CANVAS_W - PAD - PAUSE_W, 5, PAUSE_W, 52, 'II', onPause);
 
     this.ai = new AiScreen(scene, ai);
     this.attacker = story[ai];

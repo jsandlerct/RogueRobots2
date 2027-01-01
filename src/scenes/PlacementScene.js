@@ -12,6 +12,7 @@ import { runSave } from '../systems/profile.js';
 import RoomView, { toPx } from '../systems/RoomView.js';
 import ServerView from '../systems/ServerView.js';
 import Button, { label } from '../ui/Button.js';
+import MenuButton, { SAVED } from '../ui/MenuButton.js';
 import TrapIcon from '../ui/TrapIcon.js';
 
 const PAD = 20, SLOT = 74, SLOT_GAP = 12, BUTTON_H = 62;
@@ -34,8 +35,9 @@ export default class PlacementScene extends Phaser.Scene {
     this.selected = run.traps.find(t => !isPlaced(t)) ?? null;
 
     const moved = run.wave > 1 && (run.wave - 1) % RUN.layoutEvery === 0;
-    label(this, PAD, 6, moved ? `Wave ${run.wave}: the office was rearranged for agility` : `Before wave ${run.wave}`, 24, COLOR.accent);
-    label(this, PAD, 34, 'Tap a trap, then a tile. Tap a placed trap to pick it up.', MIN_TEXT);
+    label(this, PAD, 6, moved ? `Wave ${run.wave}: office rearranged for agility` : `Before wave ${run.wave}`, 24, COLOR.accent);
+    label(this, PAD, 34, 'Tap a trap, then a tile. Tap again to pick up.', MIN_TEXT);
+    new MenuButton(this, () => { runSave.store(run, 'PlacementScene'); return SAVED; });
     this.info = label(this, PAD, PANEL_Y + 86, '', MIN_TEXT).setAlign('left').setWordWrapWidth(CANVAS_W - PAD * 2);
     this.start = new Button(this, PAD, 960 - BUTTON_H - 8, CANVAS_W - PAD * 2, BUTTON_H, '', () => this.begin());
     this.cursor = this.add.rectangle(0, 0, T - 2, T - 2).setDepth(DEPTH.fx).setVisible(false);

@@ -1,4 +1,4 @@
-// A panel over the room: wave results, winning, losing and pause.
+// A panel over the room: wave results, settings and the game menu.
 import { COLOR, CANVAS_W, CANVAS_H, ROOM_Y, DEPTH, MIN_TEXT } from '../data/constants.js';
 import Button, { label } from './Button.js';
 import Slider from './Slider.js';

@@ -13,6 +13,7 @@ import { profile, runSave } from '../systems/profile.js';
 import { music } from '../systems/music.js';
 import Button, { label } from '../ui/Button.js';
 import Composer from '../ui/Composer.js';
+import MenuButton from '../ui/MenuButton.js';
 import PromptCard from '../ui/PromptCard.js';
 import StatsPanel from '../ui/StatsPanel.js';
 import Promptimus from '../ui/Promptimus.js';
@@ -35,6 +36,7 @@ export default class TrapScene extends Phaser.Scene {
     if (emptySlots(this.run, stats) <= 0) { this.#place(); return; }
     this.full = false;
     this.panel = new StatsPanel(this, this.run, stats);
+    new MenuButton(this);
     this.promptimus = new Promptimus(this, this.panel.bottom + 48, traps.replies.offer, this.rng);
     this.cards = [0, 1, 2].map(i => new PromptCard(this,
       { x: PAD, y: CARDS_Y + i * (CARD_H + GAP), w: CANVAS_W - PAD * 2, h: CARD_H }, c => this.select(c)));

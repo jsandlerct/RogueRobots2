@@ -4,6 +4,7 @@ import { CANVAS_W, COLOR, DEPTH, MIN_TEXT, TALK } from '../data/constants.js';
 import story from '../data/story.json';
 import { music } from '../systems/music.js';
 import Button, { label } from '../ui/Button.js';
+import MenuButton from '../ui/MenuButton.js';
 import Portrait from '../ui/Portrait.js';
 
 const PAD = 20, FACE = 30, TEXT_X = PAD + FACE * 2 + 18, TOP = 100, GAP = 18, BUTTON_Y = 878, BUTTON_H = 66;
@@ -27,7 +28,8 @@ export default class StoryScene extends Phaser.Scene {
     this.typing = null;
     this.readyAt = this.time.now + TALK.skipGuardMs;
     this.button = new Button(this, PAD, BUTTON_Y, CANVAS_W - PAD * 2, BUTTON_H, 'Skip', () => this.leave());
-    this.input.on('pointerdown', p => { if (p.y < BUTTON_Y) this.skip(); });
+    if (this.next.data?.run) new MenuButton(this);    // between waves
+    this.input.on('pointerdown', (p, hit) => { if (!hit.length) this.skip(); });
     const key = e => { if (!e.repeat) { if (this.done) this.leave(); else this.skip(); } };
     this.input.keyboard.on('keydown-ENTER', key).on('keydown-SPACE', key);
   }

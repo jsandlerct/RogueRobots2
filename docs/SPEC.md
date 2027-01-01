@@ -554,7 +554,7 @@ No real AI is called. All text ships in `prompts.json`. Lines on a CLEAR card ar
 
 The canvas is 720 × 960 and scales to fit any window. The room uses 40-pixel tiles, so it is 680 × 680.
 
-- **Top 80 px:** wave number, time left to spawn, enemies left, server health and pause.
+- **Top 80 px:** wave number, time left to spawn, enemies left, server health and the Menu button.
 - **Middle 680 px:** the room, with 20 px margins.
 - **Bottom 200 px:** the trap tray during placement, and lines from Promptimus and the attacking AI during waves.
 
@@ -568,7 +568,9 @@ Body text is at least 22 px on the canvas, which is about 12 px on a 390 px wide
 | Punch | Automatic | Automatic |
 | Place a trap | Click a trap, then a tile | Tap a trap, then a tile |
 | Remove a trap | Click an armed trap | Tap an armed trap |
-| Pause | Esc or P | Pause button |
+| Menu (pauses a wave) | Esc or P, or the Menu button | Menu button |
+
+The Menu button is in the top right corner during waves, on the results after a wave, and on every screen between waves.
 
 Pause the game when the browser tab loses focus.
 

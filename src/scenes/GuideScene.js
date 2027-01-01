@@ -1,5 +1,5 @@
 // The robot guide: every type with its numbers, its special ability and Promptimus's tip.
-// Opens from the title, or over a paused wave.
+// Opens from the title, or over the game menu.
 import Phaser from 'phaser';
 import { CANVAS_W, CANVAS_H, COLOR, DEPTH, MIN_TEXT } from '../data/constants.js';
 import enemies from '../data/enemies.json';

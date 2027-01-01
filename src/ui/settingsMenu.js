@@ -1,4 +1,4 @@
-// The settings shown on the pause and title screens, as Overlay rows. onMusic opens the battle music menu.
+// The settings shown in the game menu and on the title screen, as Overlay rows. onMusic opens the battle music menu.
 import { FX } from '../data/constants.js';
 import { saveSettings } from '../core/Settings.js';
 import AudioSystem from '../systems/AudioSystem.js';

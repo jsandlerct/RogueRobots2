@@ -87,6 +87,7 @@ export const ROOM_X = 20;
 export const ROOM_Y = 80;
 export const PANEL_Y = 768;
 export const HUD_H = 62;
+export const MENU_BUTTON = { w: 104, h: 52, right: 20, y: 5 };
 export const MIN_TEXT = 22;
 export const FONT = "'Share Tech Mono', 'Courier New', monospace";
 
@@ -121,7 +122,7 @@ export const MARKER = {
   ringW: 64, ringH: 32, pulseMs: 900,
   introMs: 1400, introFrom: 6,        // at the start of a wave a ring closes in on him from this many times its size
 };
-export const DEPTH = { floor: 0, decal: 1, shadow: 2, trap: 1.8, aim: 3, actors: 10, fx: 2000, hud: 3000, stick: 3100, overlay: 3200 };
+export const DEPTH = { floor: 0, decal: 1, shadow: 2, trap: 1.8, aim: 3, actors: 10, fx: 2000, hud: 3000, stick: 3100, overlay: 3200, menuButton: 3300 };
 
 // ── Impact effects ────────────────────────────────────────────────────────────
 export const FX = {

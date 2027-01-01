@@ -1,4 +1,4 @@
-// How to Play: short pages with a moving picture each. Opens from the title, or over a paused wave.
+// How to Play: short pages with a moving picture each. Opens from the title, or over the game menu.
 import Phaser from 'phaser';
 import { CANVAS_W, CANVAS_H, COLOR, MIN_TEXT, RUN, TRAP } from '../data/constants.js';
 import pages from '../data/howto.json';

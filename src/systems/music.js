@@ -31,6 +31,7 @@ function battleKey(game) {
 }
 
 export const music = {
+  get track() { return track; },
   play(scene, name) {
     level = loadSettings().music;
     quiet = false;

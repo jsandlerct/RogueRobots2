@@ -24,6 +24,7 @@ Polish pass (on the private play-test link, not released):
 - Punchbot's clang is half as loud (Jeff): `punchVolume` and `attackVolume.clang`.
 - Jeff: Carrierbots release a Punchbot every 5 s, and wave 15 lasts as long as the sicktomystomach song (105 s). Spreading the same 117 robots over that time made it far easier in simulation, so there are now 158, which brings the server damage back to about what it was.
 - Each wave's AI (Jeff: more visible) has a face drawn in code (`ui/faces.js`), an entrance with a taunt (`AiEntrance.js`) and a screen that stays beside the chat and reacts (`AiScreen.js`). `taunts` and `gloat` are in `story.json`.
+- A bright Menu button (Jeff: the pause button was easy to miss, and there was no menu between waves) is in the same corner on every screen of a run (`ui/MenuButton.js`). It opens `MenuScene.js`, which pauses the screen below it.
 - Test builds have a "See victory" link on the title screen. It saves nothing.
 
 Notes from sprint 7:

@@ -1,9 +1,9 @@
 // Punchbot's "model card": every stat with its rank and real value, plus a preview of a choice.
-import { COLOR, CANVAS_W, MIN_TEXT } from '../data/constants.js';
+import { COLOR, CANVAS_W, MENU_BUTTON, MIN_TEXT } from '../data/constants.js';
 import { describe, describeChange } from '../core/Stats.js';
 import { label } from './Button.js';
 
-const PAD = 20, TOP = 12, HEAD = 44, ROW = 31;
+const PAD = 20, TOP = 12, HEAD = 48, ROW = 31;
 const X = { name: 34, rank: 214, value: 252 };
 const UP = '#5dffb0', DOWN = '#ff6a5a';
 
@@ -14,7 +14,7 @@ export default class StatsPanel {
     this.bottom = TOP + h;
     scene.add.rectangle(CANVAS_W / 2, TOP + h / 2, CANVAS_W - PAD * 2, h, COLOR.button).setStrokeStyle(2, COLOR.buttonEdge);
     label(scene, X.name, TOP + 10, 'MODEL CARD: PUNCHBOT', 24, COLOR.accent);
-    this.points = label(scene, CANVAS_W - PAD - 14, TOP + 10, '', 24).setOrigin(1, 0);
+    this.points = label(scene, CANVAS_W - MENU_BUTTON.right - MENU_BUTTON.w - 20, TOP + 10, '', 24).setOrigin(1, 0);
     this.rows = Object.entries(stats).map(([id, stat], i) => {
       const y = TOP + HEAD + i * ROW;
       label(scene, X.name, y, stat.name, MIN_TEXT);

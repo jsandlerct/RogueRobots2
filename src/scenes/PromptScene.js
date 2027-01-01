@@ -13,6 +13,7 @@ import { runSave } from '../systems/profile.js';
 import { music } from '../systems/music.js';
 import Button, { label } from '../ui/Button.js';
 import Composer from '../ui/Composer.js';
+import MenuButton from '../ui/MenuButton.js';
 import PromptCard from '../ui/PromptCard.js';
 import Promptimus from '../ui/Promptimus.js';
 import StatsPanel from '../ui/StatsPanel.js';
@@ -35,6 +36,7 @@ export default class PromptScene extends Phaser.Scene {
     music.play(this, 'title');
     runSave.store(this.run, 'PromptScene');
     this.panel = new StatsPanel(this, this.run, stats);
+    new MenuButton(this);
     this.promptimus = new Promptimus(this, this.panel.bottom + 48, replies.hello, this.rng);
     const offers = Object.keys(stats).map(stat => drawNormal(prompts, stat, this.rng, fresh));
     const extra = drawJailbreak(prompts, stats, this.run, this.rng, fresh);

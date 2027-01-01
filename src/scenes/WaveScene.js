@@ -22,12 +22,11 @@ import AudioSystem from '../systems/AudioSystem.js';
 import InputSystem from '../systems/InputSystem.js';
 import Chatter from '../systems/Chatter.js';
 import { music } from '../systems/music.js';
-import { musicMenu } from '../ui/musicMenu.js';
-import { settingsRows } from '../ui/settingsMenu.js';
 import AiEntrance from '../ui/AiEntrance.js';
 import { faceTexture } from '../ui/AiFace.js';
 import ChainCounter from '../ui/ChainCounter.js';
 import Hud from '../ui/Hud.js';
+import MenuButton, { SAVED } from '../ui/MenuButton.js';
 import Overlay from '../ui/Overlay.js';
 
 const DATA = { layouts, enemies, stats, waves, traps };
@@ -55,9 +54,7 @@ export default class WaveScene extends Phaser.Scene {
     this.controls = new InputSystem(this);
     this.chains = new ChainCounter(this);
     const { ai, seconds } = waves[this.run.wave - 1];
-    this.hud = new Hud(this, {
-      wave: this.run.wave, lastWave: this.run.lastWave, ai, onPause: () => this.pause(),
-    });
+    this.hud = new Hud(this, { wave: this.run.wave, lastWave: this.run.lastWave, ai });
     this.ai = story[ai];
     this.chatter = new Chatter({
       run: this.run, story, ai: this.ai, rng: this.rng, seconds, touch: !this.sys.game.device.os.desktop,
@@ -67,15 +64,14 @@ export default class WaveScene extends Phaser.Scene {
     music.play(this, 'battle');
     this.lag = 0;
     this.over = false;
-    this.menu = null;
-    this.input.keyboard.on('keydown-ESC', () => this.togglePause()).on('keydown-P', () => this.togglePause());
-    const pause = () => this.pause();
+    this.menu = null;                              // the results
+    const button = new MenuButton(this, () => this.#menuOptions());
+    const pause = () => { if (!this.over) button.open(); };
     this.game.events.on('blur', pause).on('hidden', pause);
     this.events.once('shutdown', () => this.game.events.off('blur', pause).off('hidden', pause));
   }
 
   update(_, delta) {
-    if (this.menu && !this.over) return;           // paused
     const ms = Math.min(delta, MAX_FRAME_MS);
     this.#simulate(ms);
     this.actors.draw(this.battle.enemies.list, this.lag / STEP, ms, this.battle.enemies.landing, this.battle.buddies.list);
@@ -173,37 +169,12 @@ export default class WaveScene extends Phaser.Scene {
     };
   }
 
-  // ── Pause ───────────────────────────────────────────────────────────────────
-  togglePause() { if (this.menu) this.resume(); else this.pause(); }
-
-  pause() {
-    if (this.menu || this.over) return;
+  // ── Menu ────────────────────────────────────────────────────────────────────
+  // What the menu says, or null in the moment between the last robot and the results.
+  #menuOptions() {
+    if (this.over && !this.menu) return null;
     this.controls.release();
-    music.setQuiet(true);
-    this.tweens.pauseAll();
-    this.menu = new Overlay(this, {
-      title: 'PAUSED',
-      buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, [{ text: 'How to Play', onTap: () => this.#read('HowToScene') }, { text: 'Robots', onTap: () => this.#read('GuideScene') }], ...settingsRows(this, this.settings, () => this.#pickMusic()),
-        { text: 'Quit: this wave starts over', onTap: () => this.scene.start('TitleScene') }],
-    });
-  }
-
-  #pickMusic() {
-    const show = menu => { this.menu?.destroy(); this.menu = menu; };
-    musicMenu(this, this.settings, show, () => { show(null); this.pause(); });
-  }
-
-  // The wave and its pause menu wait underneath.
-  #read(screen) {
-    this.scene.launch(screen, { over: 'WaveScene' });
-    this.scene.pause();
-  }
-
-  resume() {
-    if (!this.menu || this.over) return;
-    this.menu.destroy();
-    this.menu = null;
-    music.setQuiet(false);
-    this.tweens.resumeAll();
+    if (this.over) return this.run.lost ? { ...SAVED, back: 'Back', quit: 'Quit to title' } : SAVED;
+    return { settings: this.settings, title: 'PAUSED', back: 'Resume', quit: 'Quit: this wave starts over', quiet: true };
   }
 }
