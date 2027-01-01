@@ -1,0 +1,17 @@
+{
+  "bug": "No tricks. There are just a lot of them.",
+  "spambot": "Fast and light, so it flies far when you punch it.",
+  "scavenger": "Goes for your armed traps before the server, and runs for a door with one. Destroy it and it drops the trap.",
+  "boombot": "Explodes at the server for {dmg} damage. Destroy it first and it does {blast.damage} damage to robots within {blast.radius} tiles.",
+  "punchbot": "Tougher than a Bug and hits harder. Orange, so you can tell him from you.",
+  "floatbot": "Ignores the walls and flies straight to the server.",
+  "spawnbot": "Bursts into {spawns.count} Bugs after {spawns.after} seconds. Destroy it before that and there are none.",
+  "zapbot": "Stops {range} tiles from the server and shoots it.",
+  "commando": "Skips the doors and drops in anywhere. A red ring shows where, {warn} second ahead.",
+  "medibot": "Never attacks. Heals a damaged robot within {range} tiles by {heal.amount} every {heal.every} seconds.",
+  "tankbot": "Its armor takes {armor} off every hit, and it is hard to send flying.",
+  "snipebot": "Shoots the server from up to {range} tiles away. Slow to fire, but it hurts.",
+  "cannonbot": "Armored, heavy, and hits the server hard from {range} tiles away.",
+  "carrierbot": "Releases a hostile Punchbot every {spawns.every} seconds until you destroy it.",
+  "juggernaut": "The boss. It comes in with the last squad, and has its own health bar."
+}

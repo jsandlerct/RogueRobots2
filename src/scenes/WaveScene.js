@@ -175,7 +175,7 @@ export default class WaveScene extends Phaser.Scene {
     this.tweens.pauseAll();
     this.menu = new Overlay(this, {
       title: 'PAUSED',
-      buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, { text: 'How to Play', onTap: () => this.#howTo() }, ...settingsRows(this, this.settings, () => this.#pickMusic()),
+      buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, [{ text: 'How to Play', onTap: () => this.#read('HowToScene') }, { text: 'Robots', onTap: () => this.#read('GuideScene') }], ...settingsRows(this, this.settings, () => this.#pickMusic()),
         { text: 'Quit: this wave starts over', onTap: () => this.scene.start('TitleScene') }],
     });
   }
@@ -186,8 +186,8 @@ export default class WaveScene extends Phaser.Scene {
   }
 
   // The wave and its pause menu wait underneath.
-  #howTo() {
-    this.scene.launch('HowToScene', { page: 0, over: 'WaveScene' });
+  #read(screen) {
+    this.scene.launch(screen, { over: 'WaveScene' });
     this.scene.pause();
   }
 

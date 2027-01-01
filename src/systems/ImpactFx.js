@@ -43,7 +43,7 @@ export default class ImpactFx {
     this.#star(p, 0.75 + speed / 40);
     this.#ring(p, 0.7);
     this.#cone(p, dir, FX.sparks + 6);
-    this.audio.play('clang', 0.9);
+    this.audio.play('clang', FX.punchVolume);
   }
 
   onEvent(e) {

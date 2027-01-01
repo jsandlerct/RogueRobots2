@@ -136,7 +136,7 @@ export const FX = {
   floatPx: 20,
   doorFlashMs: 1500, serverFlashMs: 160, serverShakePx: 5,
   endDelayMs: 1300,                   // from the last blow to the results
-  attackVolume: { crunch: 0.35, clang: 0.15, pew: 0.45, laser: 0.3 },
+  punchVolume: 0.45, attackVolume: { crunch: 0.35, clang: 0.075, pew: 0.45, laser: 0.3 },
   soundGapMs: 28, pitchStep: 0.07, pitchMax: 2,
 };
 

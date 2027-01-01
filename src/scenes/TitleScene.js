@@ -47,7 +47,8 @@ export default class TitleScene extends Phaser.Scene {
     const open = (scene, data) => () => { if (!this.menu) this.scene.start(scene, data); };
     new Button(this, LEFT, 792, 384, 62, 'How to Play', open('HowToScene', {}));
     new Button(this, LEFT + 394, 792, 186, 62, 'Settings', () => this.settings(intro));
-    new Button(this, LEFT, 864, WIDTH, 52, `Fine-Tuning (${tokens} tokens)`, open('FineTuningScene'));
+    new Button(this, LEFT, 864, 384, 52, `Fine-Tuning (${tokens} tokens)`, open('FineTuningScene'));
+    new Button(this, LEFT + 394, 864, 186, 52, 'Robots', open('GuideScene', {}));
     label(this, mid, 938, 'Title music by Sophia Sandler', MIN_TEXT, COLOR.dim).setOrigin(0.5);
     if (import.meta.env.VITE_LABEL) label(this, 16, 12, 'See victory', MIN_TEXT, COLOR.dim)      // test builds only
       .setInteractive({ useHandCursor: true }).on('pointerdown', open('VictoryScene', VICTORY_SAMPLE));
