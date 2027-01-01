@@ -12,7 +12,7 @@ import { autoPlay } from './autoplay.js';
 const json = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)));
 const data = { layouts: json('layouts'), enemies: json('enemies'), stats: json('stats'), waves: json('waves'), traps: json('traps') };
 const story = json('story');
-const TOTALS = [12, 15, 18, 22, 29, 38, 46, 52, 57, 66, 81, 97, 97, 113, 117];
+const TOTALS = [12, 15, 18, 22, 29, 38, 46, 52, 57, 66, 81, 97, 97, 113, 158];
 const STILL = { x: 0, y: 0 };
 
 // A battle with nobody in it yet, and Punchbot parked in a corner.
@@ -39,7 +39,7 @@ test('squads arrive whole, through one open door, in the first 90% of the wave, 
   for (const wave of data.waves) {
     const doors = wave.doors, spawned = [], alarms = [];
     const d = new WaveDirector(wave, new Rng(wave.wave));
-    while (d.waiting && d.time < 90) {
+    while (d.waiting && d.time < wave.seconds + 5) {
       d.step(STEP, (type, door) => spawned.push({ type, door, at: d.time }), door => alarms.push({ door, at: d.time }));
     }
     assert.equal(spawned.length, TOTALS[wave.wave - 1]);

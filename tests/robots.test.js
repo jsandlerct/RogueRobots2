@@ -68,10 +68,10 @@ test('Medibots heal 1 health every 3 s, never past full, and never attack', () =
   assert.equal(u.run.health, 100);
 });
 
-test('Carrierbots release a Punchbot every 10 s', () => {
+test('Carrierbots release a Punchbot every 5 s', () => {
   const t = empty(), e = t.enemies.spawn('carrierbot', 3.5, 3.5);
   t.enemies.stun(e, 99);
-  t.go(20.2);
+  t.go(10.2);
   assert.equal(t.enemies.list.filter(o => o.type === 'punchbot').length, 2);
 });
 

@@ -12,6 +12,6 @@
   "tankbot": {"name": "Tankbot", "hp": 16, "dmg": 2, "range": 1, "armor": 1, "speed": 0.9, "attackEvery": 1, "weight": 3, "radius": 0.38, "behavior": null, "sheet": "tankbot", "tint": null, "scale": 1.35},
   "snipebot": {"name": "Snipebot", "hp": 6, "dmg": 5, "range": 7, "armor": 0, "speed": 1.1, "attackEvery": 5, "attackSound": "pew", "weight": 1, "radius": 0.3, "behavior": null, "sheet": "gunner", "tint": "0x86c86a", "scale": 1.15},
   "cannonbot": {"name": "Cannonbot", "hp": 20, "dmg": 5, "range": 5, "armor": 1, "speed": 0.8, "attackEvery": 3, "attackSound": "laser", "weight": 4, "radius": 0.42, "behavior": null, "sheet": "cannonbot", "tint": null, "scale": 1.3},
-  "carrierbot": {"name": "Carrierbot", "hp": 30, "dmg": 1, "range": 2, "armor": 1, "speed": 0.6, "attackEvery": 3, "attackSound": "laser", "weight": 5, "radius": 0.45, "behavior": "carry", "spawns": {"type": "punchbot", "count": 1, "every": 10}, "sheet": "cannonbot", "tint": "0x9fb0ff", "scale": 1.8},
+  "carrierbot": {"name": "Carrierbot", "hp": 30, "dmg": 1, "range": 2, "armor": 1, "speed": 0.6, "attackEvery": 3, "attackSound": "laser", "weight": 5, "radius": 0.45, "behavior": "carry", "spawns": {"type": "punchbot", "count": 1, "every": 5}, "sheet": "cannonbot", "tint": "0x9fb0ff", "scale": 1.8},
   "juggernaut": {"name": "Juggernaut", "hp": 400, "dmg": 7, "range": 2, "armor": 2, "speed": 0.5, "attackEvery": 3, "attackSound": "laser", "weight": 8, "radius": 0.55, "behavior": null, "sheet": "cannonbot", "tint": "0xff7a6a", "scale": 2.5, "healthBar": true}
 }

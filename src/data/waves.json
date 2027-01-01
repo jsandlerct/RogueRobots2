@@ -13,5 +13,5 @@
   {"wave": 12, "ai": "sados", "seconds": 60, "doors": ["N", "E", "S", "W"], "robots": {"bug": 30, "spambot": 19, "scavenger": 3, "boombot": 6, "punchbot": 6, "floatbot": 6, "spawnbot": 10, "zapbot": 6, "commando": 4, "medibot": 3, "tankbot": 4}},
   {"wave": 13, "ai": "smyth", "seconds": 60, "doors": ["N", "E", "S", "W"], "robots": {"bug": 24, "spambot": 20, "boombot": 7, "punchbot": 7, "floatbot": 7, "spawnbot": 5, "zapbot": 7, "commando": 5, "medibot": 4, "tankbot": 5, "snipebot": 6}},
   {"wave": 14, "ai": "spaceNet", "seconds": 60, "doors": ["N", "E", "S", "W"], "robots": {"bug": 26, "spambot": 23, "scavenger": 3, "boombot": 8, "punchbot": 8, "floatbot": 8, "spawnbot": 5, "zapbot": 8, "commando": 5, "medibot": 4, "tankbot": 6, "snipebot": 3, "cannonbot": 6}},
-  {"wave": 15, "ai": "sauron", "seconds": 60, "doors": ["N", "E", "S", "W"], "robots": {"bug": 28, "spambot": 25, "boombot": 8, "punchbot": 8, "floatbot": 8, "spawnbot": 5, "zapbot": 8, "commando": 5, "medibot": 4, "tankbot": 6, "snipebot": 3, "cannonbot": 4, "carrierbot": 4, "juggernaut": 1}}
+  {"wave": 15, "ai": "sauron", "seconds": 105, "doors": ["N", "E", "S", "W"], "robots": {"bug": 38, "spambot": 34, "boombot": 11, "punchbot": 11, "floatbot": 11, "spawnbot": 7, "zapbot": 11, "commando": 7, "medibot": 5, "tankbot": 8, "snipebot": 4, "cannonbot": 5, "carrierbot": 5, "juggernaut": 1}}
 ]

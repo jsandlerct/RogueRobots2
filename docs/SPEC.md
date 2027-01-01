@@ -9,7 +9,7 @@ Punchbot’s Last Stand is a browser action game: you steer one Punchbot around 
 Jeff has confirmed these rules:
 
 - Enemy robots ignore Punchbot and attack only the server. He cannot be hurt.
-- Enemies spawn for 30, 45 or 60 seconds. A wave ends when the last one is destroyed.
+- Enemies spawn for 30, 45 or 60 seconds, and for 105 in wave 15, the length of the sicktomystomach song. A wave ends when the last one is destroyed.
 - When the server dies, the run restarts at wave 1. Some permanent upgrades carry over.
 - Between rounds, the player picks 1 of 3 traps for each trap slot.
 - Punchbot can punch anything, including Floatbots.
@@ -77,7 +77,7 @@ A run is 15 waves. Spawning takes 11 min 15 s in total, and with the breaks a fu
 1. **Upgrade prompts.** Spend all skill points on stats before moving on. This step is skipped before wave 1.
 2. **Trap prompts.** For each empty trap slot, pick 1 of 3 random traps.
 3. **Placement.** Place the traps on the floor. There is no time limit. The doors that will open next are lit.
-4. **Wave.** Enemies spawn for 30, 45 or 60 seconds. You move, and Punchbot punches on his own. The wave ends when spawning is over and no enemy is left.
+4. **Wave.** Enemies spawn for 30, 45 or 60 seconds, and for 105 in wave 15, the length of the sicktomystomach song. You move, and Punchbot punches on his own. The wave ends when spawning is over and no enemy is left.
 5. **Results.** Show robots destroyed, longest chain and server health, then a line from the partner. The server regains 25 health, and you earn 2 skill points.
 
 The server has 100 health and keeps its damage from wave to wave. The run is lost when it reaches 0, and won when wave 15 is cleared. Either way the player earns permanent upgrades and starts again at wave 1.
@@ -345,7 +345,7 @@ The game uses 15 robot types from the first game. Where possible, a type first a
 | Tankbot | 11 | 16 | 2 | 1 | 1 | 1 | 0.9 | 3 | Heavy, so it barely moves without attack power |
 | Snipebot | 13 | 6 | 5 | 5 | 7 | 0 | 1.1 | 1 | Hits the server from near the door |
 | Cannonbot | 14 | 20 | 5 | 3 | 5 | 1 | 0.8 | 4 | Long-range server damage |
-| Carrierbot | 15 | 30 | 1 | 3 | 2 | 1 | 0.6 | 5 | Releases a hostile Punchbot every 10 s |
+| Carrierbot | 15 | 30 | 1 | 3 | 2 | 1 | 0.6 | 5 | Releases a hostile Punchbot every 5 s |
 | Juggernaut | 15 | 400 | 7 | 3 | 2 | 2 | 0.5 | 8 | The Board’s final attack, one only |
 
 Health rises 4% per wave after the first, rounded up. Range is measured to the edge of the server, and walls do not block shots.
@@ -378,7 +378,7 @@ Enemies arrive in squads through one door at a time, not in a steady trickle. In
 | 12 | SaDOS | 60 | 30 Bug, 19 Spambot, 3 Scavenger, 6 Boombot, 6 Punchbot, 6 Floatbot, 10 Spawnbot, 6 Zapbot, 4 Commando, 3 Medibot, 4 Tankbot | 97 |
 | 13 | Agent Smyth | 60 | 24 Bug, 20 Spambot, 7 Boombot, 7 Punchbot, 7 Floatbot, 5 Spawnbot, 7 Zapbot, 5 Commando, 4 Medibot, 5 Tankbot, 6 Snipebot | 97 |
 | 14 | SpaceNet | 60 | 26 Bug, 23 Spambot, 3 Scavenger, 8 Boombot, 8 Punchbot, 8 Floatbot, 5 Spawnbot, 8 Zapbot, 5 Commando, 4 Medibot, 6 Tankbot, 3 Snipebot, 6 Cannonbot | 113 |
-| 15 | Sauron, then The Board | 60 | 28 Bug, 25 Spambot, 8 Boombot, 8 Punchbot, 8 Floatbot, 5 Spawnbot, 8 Zapbot, 5 Commando, 4 Medibot, 6 Tankbot, 3 Snipebot, 4 Cannonbot, 4 Carrierbot, 1 Juggernaut | 117 |
+| 15 | Sauron, then The Board | 105 | 38 Bug, 34 Spambot, 11 Boombot, 11 Punchbot, 11 Floatbot, 7 Spawnbot, 11 Zapbot, 7 Commando, 5 Medibot, 8 Tankbot, 4 Snipebot, 5 Cannonbot, 5 Carrierbot, 1 Juggernaut | 158 |
 
 Waves 8 and 12 introduce no new type. Deep Think brings extra Zapbots, and SaDOS brings extra Bugs and Spawnbots. HAL7200’s favorite in the first game was the Zap Tower, which cannot walk, so it introduces the Zapbot.
 
