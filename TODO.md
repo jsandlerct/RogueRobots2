@@ -23,6 +23,7 @@ Polish pass (on the private play-test link, not released):
 - Robot guide (`GuideScene.js`), from the title and the pause menu. Its numbers come from `enemies.json` and `waves.json` through `core/Guide.js`; abilities are in `guide.json`. A robot stays a dark shape until it has been in the room once, in any run (`Profile.met`, Jeff).
 - Punchbot's clang is half as loud (Jeff): `punchVolume` and `attackVolume.clang`.
 - Jeff: Carrierbots release a Punchbot every 5 s, and wave 15 lasts as long as the sicktomystomach song (105 s). Spreading the same 117 robots over that time made it far easier in simulation, so there are now 158, which brings the server damage back to about what it was.
+- Each wave's AI (Jeff: more visible) has a face drawn in code (`ui/faces.js`), an entrance with a taunt (`AiEntrance.js`) and a screen that stays beside the chat and reacts (`AiScreen.js`). `taunts` and `gloat` are in `story.json`.
 - Test builds have a "See victory" link on the title screen. It saves nothing.
 
 Notes from sprint 7:

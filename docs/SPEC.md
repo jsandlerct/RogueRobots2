@@ -45,7 +45,7 @@ In the first game, The Board reveals itself only after Sauron falls. This game m
 ### Who speaks
 
 - **Promptimus** is the Rebellion’s assistant AI, last updated in early 2025. It lives on the server you are defending. It is eager, flattering and slightly wrong: “Great question! You’re absolutely right to be terrified.”
-- **The attacking AI** gets one line when its wave starts and one when it loses.
+- **The attacking AI** cuts in with its face and a taunt when its wave starts, taunts twice more during the wave, and has a last line when it loses or destroys the server. Its screen stays beside the chat: it gloats when the server is hit and winces at a chain of 5 or more.
 - **The partner** is the human voice from the first game. They play it straight.
 
 ### Opening lines for each wave

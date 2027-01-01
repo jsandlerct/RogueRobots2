@@ -24,6 +24,8 @@ import Chatter from '../systems/Chatter.js';
 import { music } from '../systems/music.js';
 import { musicMenu } from '../ui/musicMenu.js';
 import { settingsRows } from '../ui/settingsMenu.js';
+import AiEntrance from '../ui/AiEntrance.js';
+import { faceTexture } from '../ui/AiFace.js';
 import ChainCounter from '../ui/ChainCounter.js';
 import Hud from '../ui/Hud.js';
 import Overlay from '../ui/Overlay.js';
@@ -52,14 +54,16 @@ export default class WaveScene extends Phaser.Scene {
     this.fx = new ImpactFx(this, this.actors, new AudioSystem(this, this.settings), this.settings);
     this.controls = new InputSystem(this);
     this.chains = new ChainCounter(this);
+    const { ai, seconds } = waves[this.run.wave - 1];
     this.hud = new Hud(this, {
-      wave: this.run.wave, lastWave: this.run.lastWave, onPause: () => this.pause(),
+      wave: this.run.wave, lastWave: this.run.lastWave, ai, onPause: () => this.pause(),
     });
-    this.ai = story[waves[this.run.wave - 1].ai];
+    this.ai = story[ai];
     this.chatter = new Chatter({
-      run: this.run, story, ai: this.ai, rng: this.rng, touch: !this.sys.game.device.os.desktop,
+      run: this.run, story, ai: this.ai, rng: this.rng, seconds, touch: !this.sys.game.device.os.desktop,
       say: (speaker, text) => this.hud.say(speaker, text),
     });
+    new AiEntrance(this, ai, this.run.wave, this.chatter.opening);
     music.play(this, 'battle');
     this.lag = 0;
     this.over = false;
@@ -80,6 +84,7 @@ export default class WaveScene extends Phaser.Scene {
     this.fx.update(ms, this.battle.enemies.list);
     this.chains.update(ms);
     if (!this.over) this.chatter.update(ms, this.battle.enemies.list);
+    this.hud.ai.update(ms);
     this.controls.draw();
     this.hud.update(this.battle);
     if (!this.over && (this.run.lost || this.battle.cleared)) this.#finish();
@@ -105,6 +110,7 @@ export default class WaveScene extends Phaser.Scene {
     if (event.chain) this.chains.show(event.chain);
     this.traps.onEvent(event);
     this.chatter.onEvent(event);
+    this.hud.ai.onEvent(event);
     if (event.type === 'alarm') this.room.warn(event.door);
     if (event.type === 'serverHit') this.server.hurt(this.run.health / this.run.maxHealth);
     if (event.type === 'serverHeal') this.server.heal(this.run.health / this.run.maxHealth, event.amount);
@@ -138,11 +144,12 @@ export default class WaveScene extends Phaser.Scene {
     const { run, battle } = this;
     if (run.lost) profile.record(run);
     else profile.waveCleared(run);
+    const { ai } = waves[run.wave - 1], face = mood => faceTexture(this, ai, mood);
     const tokens = `Tokens earned: ${run.tokens} (you have ${profile.tokens})`;
     const again = (text, main) => ({ text, main, onTap: () => this.scene.start('TrapScene', {}) });
     const tune = { text: 'Fine-Tuning: spend tokens', main: true, onTap: () => this.scene.start('FineTuningScene') };
     if (run.lost) return {
-      title: 'SERVER DESTROYED', color: COLOR.bad,
+      title: 'SERVER DESTROYED', color: COLOR.bad, face: face('gloat'), notes: [quote(this.ai, this.ai.gloat)],
       lines: [`You reached wave ${run.wave}`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`, tokens],
       buttons: [tune, again('Try again from wave 1')],
     };
@@ -153,7 +160,7 @@ export default class WaveScene extends Phaser.Scene {
     const upgrade = { scene: 'PromptScene', data: { run } };
     const next = story[waves[run.wave - 1].ai].name;
     return {
-      title,
+      title, face: face('hurt'),
       lines: [`Robots destroyed: ${battle.kills}`, `Longest chain: ${battle.bestChain}`,
         `Server health: ${before}${repaired ? ` + ${repaired} repaired` : ''}`,
         `Skill points: +${RUN.pointsPerWave}   Tokens: +${RUN.tokensPerWave}`,

@@ -159,6 +159,10 @@ export const TALK = {
   typingMs: 1500, half: 0.5, low: 0.25,
   gapMs: 900, readMsPerLetter: 30, firstMs: 300, skipGuardMs: 250,             // story scenes
 };
+// The attacking AI: its screen beside the chat, its entrance across the room, and when it taunts again (shares of the wave).
+export const AI_SCREEN = { x: 628, y: PANEL_Y + 10, size: 138, moodMs: 1100, talkMs: 1800, hurtChain: 5 };
+export const AI_ENTRANCE = { y: 496, h: 206, face: 170, inMs: 260, holdMs: 3300, outMs: 240 };
+export const TAUNT_AT = [0.35, 0.7];
 export const MUSIC = {
   volume: { title: 1, battle: 0.7, victory: 1 }, quiet: 0.35,       // quiet: share left while paused
 };

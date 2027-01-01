@@ -4,12 +4,13 @@ import Button, { label } from './Button.js';
 import Slider from './Slider.js';
 
 const W = 560, MID_Y = ROOM_Y + 340, BUTTON_H = 76, GAP = 14, LINE_H = 40, NOTE_H = 84;
+const FACE = 104, FACE_LIFT = 62;       // a face looks over the top edge of the panel
 const TAP_GUARD_MS = 350;              // ignore taps and keys left over from the fight
 
 export default class Overlay {
   // buttons: [{ text, onTap(button), main, lit }], or { slider: true, ... } for a Slider. A list
   // of buttons shares one row. Enter or Space presses the main one.
-  constructor(scene, { title, color = COLOR.accent, lines = [], notes = [], buttons, rowW = 380, rowH = BUTTON_H }) {
+  constructor(scene, { title, color = COLOR.accent, lines = [], notes = [], buttons, face = null, rowW = 380, rowH = BUTTON_H }) {
     this.scene = scene;
     const textH = lines.length * LINE_H + notes.length * NOTE_H;
     const h = 130 + textH + buttons.length * (rowH + GAP) + 10;
@@ -17,6 +18,10 @@ export default class Overlay {
     const shade = scene.add.rectangle(CANVAS_W / 2, CANVAS_H / 2, CANVAS_W, CANVAS_H, COLOR.scrim, 0.6).setInteractive();
     const box = scene.add.rectangle(CANVAS_W / 2, MID_Y, W, h, COLOR.bg, 0.96).setStrokeStyle(3, COLOR.buttonEdge);
     this.parts = [shade, box, label(scene, CANVAS_W / 2, top + 55, title, 40, color).setOrigin(0.5)];
+    if (face) {
+      this.parts.push(scene.add.image(CANVAS_W / 2, top - FACE_LIFT + 6, face).setDisplaySize(FACE, FACE),
+        scene.add.rectangle(CANVAS_W / 2, top - FACE_LIFT + 6, FACE, FACE).setStrokeStyle(3, COLOR.buttonEdge));
+    }
     lines.forEach((text, i) => {
       this.parts.push(label(scene, CANVAS_W / 2, top + 120 + i * LINE_H, text, 26).setOrigin(0.5));
     });
