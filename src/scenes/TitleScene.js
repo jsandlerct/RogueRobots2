@@ -6,23 +6,25 @@ import { music } from '../systems/music.js';
 import { loadSettings } from '../core/Settings.js';
 import { settingsRows } from '../ui/settingsMenu.js';
 import Overlay from '../ui/Overlay.js';
-import Button, { label } from '../ui/Button.js';
+import Button, { heading, label } from '../ui/Button.js';
+import TitleArt from '../ui/TitleArt.js';
+import { VICTORY_SAMPLE } from './VictoryScene.js';
+
+const LEFT = 70, WIDTH = 580;
 
 export default class TitleScene extends Phaser.Scene {
   constructor() { super('TitleScene'); }
 
   create() {
     const mid = CANVAS_W / 2;
-    label(this, mid, 150, 'ROGUE ROBOTS 2', 34, COLOR.dim).setOrigin(0.5);
-    label(this, mid, 235, "PUNCHBOT'S\nLAST STAND", 68, COLOR.accent).setOrigin(0.5);
-    label(this, CANVAS_W - 20, 16, import.meta.env.VITE_LABEL ?? `v${version.replace(/\.0$/, '')}`, MIN_TEXT, COLOR.dim).setOrigin(1, 0);
-    this.add.sprite(mid - 30, 480, 'punchbot', 8).setScale(2);
-    const bug = this.add.sprite(mid + 215, 470, 'bug', 0).setTint(COLOR.enemy).setScale(0.9);
-    this.tweens.add({ targets: bug, angle: 360, x: '+=30', y: '-=20', duration: 1600, repeat: -1, ease: 'Linear', yoyo: false });
-    label(this, mid, 660, 'Keep the robots away from the server for 15 waves.\nMove: WASD, arrow keys, or drag on the room.\nPunchbot punches on his own.', 22, COLOR.dim).setOrigin(0.5);
+    new TitleArt(this);
+    label(this, mid, 44, 'ROGUE ROBOTS 2', 30).setOrigin(0.5);
+    const logo = [heading(this, mid, 112, 'PUNCHBOT’S', 92), heading(this, mid, 208, 'LAST STAND', 92)];
+    logo.forEach((line, i) => this.tweens.add({ targets: line, scale: { from: 1.6, to: 1 }, alpha: { from: 0, to: 1 }, delay: i * 180, duration: 260, ease: 'Quad.easeIn' }));
+    label(this, CANVAS_W - 16, 12, import.meta.env.VITE_LABEL ?? `v${version.replace(/\.0$/, '')}`, MIN_TEXT, COLOR.dim).setOrigin(1, 0);
     profile.refresh();
     const { bestWave, bestChain, tokens } = profile;
-    if (bestWave) label(this, mid, 728, `Best wave cleared: ${bestWave}   Longest chain: ${bestChain}`, 22).setOrigin(0.5);
+    label(this, mid, 678, bestWave ? `Best wave cleared: ${bestWave}   Longest chain: ${bestChain}` : '15 waves. One server. One very large fist.', 24).setOrigin(0.5);
     const intro = { title: 'INCOMING CALL', lines: 'intro', button: 'Defend the server', next: { scene: 'TrapScene' } };
     const start = () => {
       if (this.menu) return;
@@ -33,17 +35,21 @@ export default class TitleScene extends Phaser.Scene {
     const saved = runSave.load();
     const go = () => { if (!this.menu) this.scene.start(saved.scene, { run: saved.run }); };
     if (saved) {
-      new Button(this, mid - 240, 756, 320, 72, `Continue wave ${saved.run.wave}`, go);
+      new Button(this, LEFT, 706, 384, 76, `Continue wave ${saved.run.wave}`, go, true);
       let asked = false;                 // a new run replaces the saved one, so the first tap only asks
-      new Button(this, mid + 94, 756, 146, 72, 'New run', button => {
+      new Button(this, LEFT + 394, 706, 186, 76, 'New run', button => {
         if (asked) start();
         asked = true;
         button.setText('End old run?');
       });
-    } else new Button(this, mid - 240, 756, 480, 72, 'Start', start);
-    new Button(this, mid - 240, 838, 320, 62, `Fine-Tuning (${tokens} tokens)`, () => this.scene.start('FineTuningScene'));
-    new Button(this, mid + 94, 838, 146, 62, 'Settings', () => this.settings(intro));
-    label(this, mid, 932, 'Original music by Sophia Sandler', MIN_TEXT, COLOR.dim).setOrigin(0.5);
+    } else new Button(this, LEFT, 706, WIDTH, 76, 'Start', start, true);
+    const open = (scene, data) => () => { if (!this.menu) this.scene.start(scene, data); };
+    new Button(this, LEFT, 792, 384, 62, 'How to Play', open('HowToScene', {}));
+    new Button(this, LEFT + 394, 792, 186, 62, 'Settings', () => this.settings(intro));
+    new Button(this, LEFT, 864, WIDTH, 52, `Fine-Tuning (${tokens} tokens)`, open('FineTuningScene'));
+    label(this, mid, 938, 'Original music by Sophia Sandler', MIN_TEXT, COLOR.dim).setOrigin(0.5);
+    if (import.meta.env.VITE_LABEL) label(this, 16, 12, 'See victory', MIN_TEXT, COLOR.dim)      // test builds only
+      .setInteractive({ useHandCursor: true }).on('pointerdown', open('VictoryScene', VICTORY_SAMPLE));
     this.menu = null;
     this.input.keyboard.on('keydown-ENTER', saved ? go : start).on('keydown-SPACE', saved ? go : start);
     music.play(this, 'title');

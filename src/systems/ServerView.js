@@ -15,7 +15,7 @@ export default class ServerView {
     this.leds = [];
     const a = toPx(SERVER_MIN, SERVER_MIN), size = (SERVER_MAX - SERVER_MIN + 1) * T;
     const depth = DEPTH.actors + a.y + size - 6;
-    this.#rack(scene.add.graphics().setDepth(depth), a, size);
+    drawRack(scene.add.graphics().setDepth(depth), a, size);
     for (let row = 0; row < 3; row++) for (let col = 0; col < 10; col++) {
       this.leds.push(scene.add.rectangle(a.x + 15 + col * 10, a.y + size - 47 + row * 14, 6, 4, healthColor(share))
         .setDepth(depth + 1));
@@ -51,14 +51,15 @@ export default class ServerView {
       led.setFillStyle(Math.random() < 0.6 ? healthColor(this.share) : COLOR.ledOff);
     }
   }
+}
 
-  #rack(g, a, size) {
-    g.fillStyle(COLOR.shadow, 0.35).fillRect(a.x - 4, a.y + 6, size + 8, size);
-    g.fillStyle(COLOR.rack).fillRect(a.x + 2, a.y - RACK_LIFT, size - 4, size + RACK_LIFT - 2);
-    g.lineStyle(2, COLOR.rackEdge, 0.9).strokeRect(a.x + 2, a.y - RACK_LIFT, size - 4, size - 48);
-    g.lineStyle(2, COLOR.rackEdge, 0.5).strokeRect(a.x + 2, a.y + size - 58, size - 4, 56);
-    g.fillStyle(COLOR.rackEdge, 0.12).fillRect(a.x + 14, a.y - RACK_LIFT + 12, size - 28, size - 72);
-    g.fillStyle(COLOR.rackEdge, 0.35);
-    for (let i = 0; i < 5; i++) g.fillRect(a.x + 26, a.y - RACK_LIFT + 22 + i * 10, size - 52, 3);
-  }
+// The rack itself, with its top left corner at a. The title and How to Play pictures use it too.
+export function drawRack(g, a, size) {
+  g.fillStyle(COLOR.shadow, 0.35).fillRect(a.x - 4, a.y + 6, size + 8, size);
+  g.fillStyle(COLOR.rack).fillRect(a.x + 2, a.y - RACK_LIFT, size - 4, size + RACK_LIFT - 2);
+  g.lineStyle(2, COLOR.rackEdge, 0.9).strokeRect(a.x + 2, a.y - RACK_LIFT, size - 4, size - 48);
+  g.lineStyle(2, COLOR.rackEdge, 0.5).strokeRect(a.x + 2, a.y + size - 58, size - 4, 56);
+  g.fillStyle(COLOR.rackEdge, 0.12).fillRect(a.x + 14, a.y - RACK_LIFT + 12, size - 28, size - 72);
+  g.fillStyle(COLOR.rackEdge, 0.35);
+  for (let i = 0; i < 5; i++) g.fillRect(a.x + 26, a.y - RACK_LIFT + 22 + i * 10, size - 52, 3);
 }

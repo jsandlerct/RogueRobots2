@@ -14,6 +14,7 @@ export default class RunState {
     this.points = 0;
     this.kills = 0;
     this.bestChain = 0;
+    this.chainToBeat = null;           // the record when the run began. Null: not known
     this.met = new Set();              // robot types Promptimus has introduced
     this.serverWasHit = false;
     this.ranks = { attackPower: 0, attackSpeed: 0, moveSpeed: 0, trapCapacity: 0, trapPower: 0 };
@@ -28,6 +29,7 @@ export default class RunState {
 
   get layout() { return this.layouts[Math.floor((this.wave - 1) / RUN.layoutEvery)]; }
   get lost() { return this.health <= 0; }
+  get newBestChain() { return Number.isInteger(this.chainToBeat) && this.bestChain > this.chainToBeat; }
   get isLastWave() { return this.wave === this.lastWave; }
 
   hurtServer(damage) { this.health = Math.max(0, this.health - damage); }

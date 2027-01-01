@@ -30,6 +30,9 @@ import Overlay from '../ui/Overlay.js';
 const DATA = { layouts, enemies, stats, waves, traps };
 const SERVER_MID = (SERVER_MIN + SERVER_MAX + 1) / 2;
 
+// Quotation marks inside the line become single ones.
+const quote = (who, text) => `${who.name}: “${text.replace(/“/g, '‘').replace(/”/g, '’')}”`;
+
 export default class WaveScene extends Phaser.Scene {
   constructor() { super('WaveScene'); }
 
@@ -113,7 +116,20 @@ export default class WaveScene extends Phaser.Scene {
       this.server.destroyed();
       this.fx.serverDown(SERVER_MID, SERVER_MID);
     }
-    this.time.delayedCall(FX.endDelayMs, () => { this.menu = new Overlay(this, this.#results()); });
+    this.time.delayedCall(FX.endDelayMs, () => {
+      if (!this.run.lost && this.run.isLastWave) this.#win();
+      else this.menu = new Overlay(this, this.#results());
+    });
+  }
+
+  #win() {
+    const { run } = this;
+    profile.waveCleared(run);
+    runSave.clear();
+    this.scene.start('VictoryScene', {
+      kills: run.kills, bestChain: run.bestChain, newBest: run.newBestChain, health: run.health, maxHealth: run.maxHealth,
+      tokens: run.tokens, owned: profile.tokens, ranks: run.ranks, quote: quote(this.ai, fresh.pick(this.ai.closings, this.rng)),
+    });
   }
 
   #results() {
@@ -128,17 +144,7 @@ export default class WaveScene extends Phaser.Scene {
       lines: [`You reached wave ${run.wave}`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`, tokens],
       buttons: [tune, again('Try again from wave 1')],
     };
-    const quote = (who, text) => `${who.name}: “${text.replace(/“/g, '‘').replace(/”/g, '’')}”`, parting = quote(this.ai, fresh.pick(this.ai.closings, this.rng));
-    if (run.isLastWave) runSave.clear();
-    if (run.isLastWave) return {
-      title: 'THE SERVER HOLDS', color: COLOR.good,
-      lines: [`You cleared all ${run.lastWave} waves`, `Robots destroyed: ${run.kills}`, `Longest chain: ${run.bestChain}`,
-        `Server health: ${run.health}`, tokens],
-      notes: [parting],
-      buttons: [{ text: 'Continue', main: true, onTap: () => this.scene.start('StoryScene', {
-        title: 'ALL FLOORS CLEAR', lines: 'ending', track: 'victory', button: 'Fine-Tuning: spend tokens', next: { scene: 'FineTuningScene' },
-      }) }],
-    };
+    const parting = quote(this.ai, fresh.pick(this.ai.closings, this.rng));
     const before = run.health, title = `WAVE ${run.wave} CLEARED`, unused = run.traps.filter(isPlaced).length, repaired = run.advance();
     runSave.store(run, 'PromptScene');
     const scene = `afterWave${run.wave - 1}` in story.scenes ? `afterWave${run.wave - 1}` : null;
@@ -168,9 +174,15 @@ export default class WaveScene extends Phaser.Scene {
     this.tweens.pauseAll();
     this.menu = new Overlay(this, {
       title: 'PAUSED',
-      buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, ...settingsRows(this, this.settings),
+      buttons: [{ text: 'Resume', main: true, onTap: () => this.resume() }, { text: 'How to Play', onTap: () => this.#howTo() }, ...settingsRows(this, this.settings),
         { text: 'Quit: this wave starts over', onTap: () => this.scene.start('TitleScene') }],
     });
+  }
+
+  // The wave and its pause menu wait underneath.
+  #howTo() {
+    this.scene.launch('HowToScene', { page: 0, over: 'WaveScene' });
+    this.scene.pause();
   }
 
   resume() {

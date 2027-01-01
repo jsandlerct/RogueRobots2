@@ -14,4 +14,5 @@ The design is in `docs/SPEC.md`. Working rules are in `CLAUDE.md`. Progress is i
 To release, raise `version` in `package.json` and push to `main`. GitHub Actions tests, builds and deploys it.
 
 Game design by Jeff Sandler. Sprites and sound effects come from the first Rogue Robots.
+Headings use Russo One by Jovanny Lemonad (SIL Open Font License, `src/assets/russo-one-LICENSE.txt`).
 `tools/build_sprites.py` makes the small sprite sheets from the originals (needs numpy, Pillow and scipy).

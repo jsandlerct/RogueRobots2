@@ -17,6 +17,10 @@ export function makeEffectTextures(scene) {
   draw('arrow', 36, 36, g => g.fillPoints([
     { x: 0, y: 11 }, { x: 16, y: 11 }, { x: 16, y: 0 }, { x: 36, y: 18 }, { x: 16, y: 36 }, { x: 16, y: 25 }, { x: 0, y: 25 },
   ], true));
+  draw('pointer', 30, 24, g => {
+    g.fillStyle(0x0d1018).fillTriangle(0, 0, 30, 0, 15, 24);
+    g.fillStyle(0xffffff).fillTriangle(6, 3.5, 24, 3.5, 15, 18);
+  });
   draw('ring', 128, 128, g => { g.lineStyle(7, 0xffffff); g.strokeCircle(64, 64, 58); });
   draw('shadow', 48, 24, g => g.fillEllipse(24, 12, 46, 22));
   draw('scorch', 64, 48, g => {

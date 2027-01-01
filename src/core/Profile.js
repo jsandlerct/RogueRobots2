@@ -88,6 +88,7 @@ export default class Profile {
   // Gives a new run its head start.
   applyTo(run) {
     this.refresh();
+    run.chainToBeat = this.bestChain;
     for (const t of this.tuning) {
       const level = this.levels[t.id];
       if (!level) continue;

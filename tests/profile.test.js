@@ -97,3 +97,15 @@ test('the retired Regenerate Response is paid back once', () => {
   assert.ok(profile.buy('hallucination'));
   assert.deepEqual([new Profile(tuning, storage).tokens, profile.levels.power], [2, 1]);
 });
+
+test('a run has a new best chain only when it beats the record it started with', () => {
+  const profile = new Profile(tuning, memory()), first = profile.applyTo(newRun());
+  first.bestChain = 9;
+  profile.waveCleared(first);                            // the record goes up during the run
+  assert.ok(first.newBestChain);
+  const second = profile.applyTo(newRun());
+  second.bestChain = 9;
+  assert.equal(second.newBestChain, false);
+  const old = RunState.restore({ ...newRun().toJSON(), bestChain: 30, chainToBeat: undefined });
+  assert.equal(old.newBestChain, false);                 // saved before runs knew the record
+});

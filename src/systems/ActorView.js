@@ -4,6 +4,7 @@ import { SPRITE, DEPTH, COLOR, FX, TILE_PX, PUNCH, ENEMY, BOSS_BAR, CANVAS_W } f
 import { healthColor } from './ServerView.js';
 import { isFlying } from '../core/Physics.js';
 import { toPx } from './RoomView.js';
+import PlayerMarker from './PlayerMarker.js';
 
 const ORIGIN_Y = 0.55;                 // near a robot's middle, so it spins in place
 const PUNCH_FRAME = { windup: 7, hit: 8 };
@@ -18,6 +19,7 @@ export default class ActorView {
     this.aim = scene.add.graphics().setDepth(DEPTH.aim);
     this.falling = scene.add.graphics().setDepth(DEPTH.shadow);
     this.player = this.#make('punchbot');
+    this.marker = new PlayerMarker(scene, ORIGIN_Y);
     this.buddies = new Map();          // buddy → its sprites
     this.bars = scene.add.graphics().setDepth(DEPTH.fx);
     this.timers = scene.add.graphics().setDepth(DEPTH.shadow);
@@ -59,6 +61,7 @@ export default class ActorView {
       this.spare.push(v);
     }
     this.#drawBot(this.bot, this.player, part);
+    this.marker.draw(this.player, ms);
     this.#drawBuddies(buddies, part);
     this.#drawAim(part);
   }

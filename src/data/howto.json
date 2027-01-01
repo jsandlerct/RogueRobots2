@@ -1,0 +1,23 @@
+[
+  { "show": "goal", "title": "GUARD THE SERVER",
+    "lines": ["Robots come through the doors and attack the server. They ignore you.",
+      "If its health reaches 0, the run is over. Hold out for {waves} waves to win."],
+    "quip": "I live on that server. No pressure. Some pressure." },
+  { "show": "move", "title": "MOVE, AND HE PUNCHES",
+    "keys": "Move with WASD or the arrow keys.", "touch": "Drag anywhere on the room to move.",
+    "lines": ["{move} Get close and Punchbot punches by himself.",
+      "You are the blue one with the white outline and the arrow."],
+    "quip": "Punching is fully automated. You are the steering wheel." },
+  { "show": "chain", "title": "START A CHAIN",
+    "lines": ["A punched robot flies along the dotted line and damages everything it hits.",
+      "Stand so that the line points into a crowd. Walls and the server make them bounce."],
+    "quip": "One robot is a target. Nine robots are a bowling alley." },
+  { "show": "trap", "title": "SET YOUR TRAPS",
+    "lines": ["Before a wave, pick 1 of {offers} traps for each empty slot, then tap a tile to place it.",
+      "A trap goes off once, when a robot steps on it. Unused ones come back to you."],
+    "quip": "Scavengers steal traps. They call it open source." },
+  { "show": "upgrade", "title": "GET STRONGER",
+    "lines": ["Each cleared wave repairs the server by {repair} and gives {points} skill points. Spend them on prompts.",
+      "You also earn tokens. They buy Fine-Tuning upgrades that stay, even when you lose."],
+    "quip": "CLEAR prompts do what they say. Vague ones are a gamble. So am I." }
+]

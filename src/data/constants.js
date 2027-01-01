@@ -90,6 +90,8 @@ export const HUD_H = 62;
 export const MIN_TEXT = 22;
 export const FONT = "'Share Tech Mono', 'Courier New', monospace";
 
+export const TITLE_FONT = 'Russo One';      // headings only, bundled with the game
+
 export const SPRITE = { cellW: 160, cellH: 144, cols: 6, playerScale: 0.52, enemyScale: 0.35, feetPx: 12 };
 export const ANIM = {
   walkFps: 9, attackFps: 8,
@@ -106,11 +108,19 @@ export const COLOR = {
   hit: 0xfff3c4, spark: 0xffd23e, ember: 0xff6a2b, smoke: 0x9aa4b8, scrap: 0xa9b4c8, aim: 0xffd23e,
   health: 0x5dffb0, healthLow: 0xffb52e, healthDire: 0xff4a4a, scrim: 0x070910,
   stunned: 0x7fb4ff, deluded: 0xff7ad9, slowed: 0xb8c4d8, lit: 0xffd23e, route: 0xffb52e,
+  player: 0xffffff, playerGlow: 0xbfe9ff, darkText: '#0d1018', main: 0xffb52e, mainOn: 0xffd98a,
   untinted: 0xffffff, enemy: 0xffa07c, wreck: 0x6a5a55,
   shadow: 0x000000, scorch: 0x0a0c12,
 };
 
 export const BOSS_BAR = { w: 130, h: 14, edge: 3, gap: -20, minY: ROOM_Y + 6 };
+// What sets the player's Punchbot apart. The outline and arrow are drawn over every robot and wall.
+export const MARKER = {
+  outline: 9,                         // thickness in sprite sheet pixels
+  arrowGap: 6, arrowBob: 4, minY: HUD_H + 8,
+  ringW: 64, ringH: 32, pulseMs: 900,
+  introMs: 1400, introFrom: 6,        // at the start of a wave a ring closes in on him from this many times its size
+};
 export const DEPTH = { floor: 0, decal: 1, shadow: 2, trap: 1.8, aim: 3, actors: 10, fx: 2000, hud: 3000, stick: 3100, overlay: 3200 };
 
 // ── Impact effects ────────────────────────────────────────────────────────────
@@ -129,6 +139,11 @@ export const FX = {
   attackVolume: { crunch: 0.35, clang: 0.15, pew: 0.45, laser: 0.3 },
   soundGapMs: 28, pitchStep: 0.07, pitchMax: 2,
 };
+
+// ── Title, How to Play and victory pictures ───────────────────────────────────
+export const STAGE = { windupMs: 130, poseMs: 240, flyMs: 520, spins: 2.5, hopPx: 70 };
+export const TITLE = { crowdGapMs: 500, stepMs: 900, darkTint: 0x56627c };
+export const VICTORY = { rays: 14, raySpeed: 9, countMs: 900, rowGapMs: 380, firstRowMs: 900, confetti: 45 };
 
 export const CHAIN_RATINGS = [
   { at: 12, text: "I'm sorry, I can't assist with that" },

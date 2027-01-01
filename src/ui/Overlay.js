@@ -28,7 +28,7 @@ export default class Overlay {
       const { text, onTap, main } = row, y = top + 120 + textH + i * (BUTTON_H + GAP);
       if (row.slider) { this.parts.push(...new Slider(scene, CANVAS_W / 2 - 190, y, 380, BUTTON_H, row).parts); return; }
       const tap = b => { if (performance.now() > readyAt) onTap(b); };
-      const button = new Button(scene, CANVAS_W / 2 - 190, y, 380, BUTTON_H, text, tap);
+      const button = new Button(scene, CANVAS_W / 2 - 190, y, 380, BUTTON_H, text, tap, main);
       this.parts.push(button.box, button.text);
       if (main) this.press = e => { if (!e.repeat) tap(button); };
     });

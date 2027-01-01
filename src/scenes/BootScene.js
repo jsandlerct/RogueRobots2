@@ -1,7 +1,8 @@
 // Decodes the bundled art and sound, and draws the small effect textures.
 import Phaser from 'phaser';
-import { SPRITE, ANIM } from '../data/constants.js';
+import { SPRITE, ANIM, MARKER } from '../data/constants.js';
 import { music } from '../systems/music.js';
+import { outlined } from '../systems/outline.js';
 import { makeEffectTextures } from '../systems/effectTextures.js';
 import punchbotUrl from '../assets/punchbot.png';
 import hostileUrl from '../assets/hostile.png';
@@ -63,6 +64,8 @@ export default class BootScene extends Phaser.Scene {
       const cell = { frameWidth: SPRITE.cellW, frameHeight: SPRITE.cellH };
       const img = await loadImage(url);
       this.textures.addSpriteSheet(key, key === 'buddy' ? greened(img) : img, cell);
+      if (key === 'punchbot') this.textures.addSpriteSheet('outline', outlined(img, cell, MARKER.outline),
+        { frameWidth: cell.frameWidth + MARKER.outline * 2, frameHeight: cell.frameHeight + MARKER.outline * 2 });
       const frames = list => this.anims.generateFrameNumbers(key, { frames: list });
       this.anims.create({ key: `${key}_walk`, frames: frames([0, 1, 2, 3, 4, 5]), frameRate: ANIM.walkFps, repeat: -1 });
       this.anims.create({ key: `${key}_attack`, frames: frames(ANIM.attack[key] ?? ATTACK_FRAMES), frameRate: ANIM.attackFps, repeat: -1 });

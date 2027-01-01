@@ -577,6 +577,7 @@ Pause the game when the browser tab loses focus.
 Reuse the first game’s sprite sheets. Its Punchbot sheet already has a full punch animation with an extended fist. The robots are drawn from the side, so flip them left or right, and use rotation only for flying robots.
 
 - Hostile Punchbots need the orange enemy tint so they are not confused with the player.
+- The player's Punchbot has a white outline, a ring on the floor and an arrow overhead. They show through crowds, walls and sparks. The green Sub-Agent has only its timer ring.
 - Some robots share a sheet: Bug and Spambot; Punchbot and Commando; Zapbot, Medibot and Snipebot; Cannonbot, Carrierbot and Juggernaut. Tell them apart by tint and size: Spambot at 80%, Carrierbot at 140%, Juggernaut at 200%.
 - The server is drawn in code as a rack with blinking lights, because the first game’s base sheet shows a factory. The Board already has a picture, `the board.png`.
 - New art needed: seven trap icons, floor and wall tiles, and small portraits for Promptimus and the 15 AIs. Use drawn shapes and initials until Jeff supplies them.
